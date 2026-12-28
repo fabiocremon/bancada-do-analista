@@ -19,7 +19,8 @@ input:focus-visible,button:focus-visible,a:focus-visible{outline:3px solid var(-
 .topo nav a.at:hover{background:#fff}
 .topo nav a.cheio{background:var(--p);color:#fff;border-color:var(--p)}
 .topo nav a.cheio:hover{background:var(--pd)}
-.topo .temas{margin-left:4px}
+.tema-bx{display:flex;flex-direction:column;align-items:center;gap:3px;margin-left:4px}
+.tema-tx{font-size:12px;color:var(--mut);white-space:nowrap}
 .temas{display:flex;gap:6px;align-items:center}
 .temas button{width:30px;height:30px;border-radius:50%;cursor:pointer;border:3px solid transparent;box-shadow:inset 0 0 0 3px #fff}
 .temas button[aria-pressed=true]{border-color:currentColor}
@@ -110,10 +111,10 @@ body.em-ferr{overflow:hidden}
 <img class="logo" src="assets/logo.svg" alt="">
 <div class="marca"><b>Bancada do Analista</b><span>Ferramentas feitas por analistas para analistas</span></div>
 <nav aria-label="Seções"><a class="at" href="#links"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg>Links úteis</a><a class="at" href="#duvidas"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 0 1 4.9.7c0 1.7-2.4 2.3-2.4 3.8M12 17h.01"/></svg>Dúvidas</a><a class="at cheio" href="https://docs.google.com/forms/d/e/1FAIpQLSdL5Wbnzg3V4DuukFbSzZMXlJhJpZ0EfkqeskDk6gIFH3y30w/viewform" target="_blank" rel="noopener"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v11H8l-4 4z"/></svg>Fale comigo</a>
-<div class="temas" role="group" aria-label="Cor do tema">
+<div class="tema-bx"><span class="tema-tx">Deixe a Bancada com a sua cara</span><div class="temas" role="group" aria-label="Cor do tema">
 <button data-c="verde" style="background:#2E5E3E;color:#2E5E3E" aria-label="Verde"></button>
 <button data-c="marrom" style="background:#5C3820;color:#5C3820" aria-label="Marrom"></button>
-<button data-c="azul" style="background:#1F4E79;color:#1F4E79" aria-label="Azul"></button></div></nav>
+<button data-c="azul" style="background:#1F4E79;color:#1F4E79" aria-label="Azul"></button></div></div></nav>
 </header>
 <main>
 <section class="in inicio">
@@ -170,7 +171,7 @@ let sel=0;
 const ver=i=>i.v?'Versão '+i.v:'Sem número de versão';
 const visiveis=()=>itens.map((i,k)=>k);
 const desenhaDock=()=>{const v=visiveis();if(v.length&&!v.includes(sel))sel=v[0];
- dock.innerHTML=v.map(k=>{const i=itens[k];return `<button type="button" data-k="${k}" aria-pressed="${k===sel}"><span class="ic" style="background:${tons[k]}"><svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${icones[k]}"/></svg></span><span class="nm">${esc(i.n)}</span><span class="tg">${esc(i.t[0])}</span></button>`}).join('')';
+ dock.innerHTML=v.map(k=>{const i=itens[k];return `<button type="button" data-k="${k}" aria-pressed="${k===sel}"><span class="ic" style="background:${tons[k]}"><svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${icones[k]}"/></svg></span><span class="nm">${esc(i.n)}</span><span class="tg">${esc(i.t[0])}</span></button>`}).join('');
  desenhaPainel();desenhaLinks()};
 const desenhaPainel=()=>{const i=itens[sel],t=$('mk-'+sel);
  det.innerHTML=`<span class="meta">${esc(ver(i))} · ${esc(i.t.join(' · '))}</span><h2>${esc(i.n)}</h2><p>${esc(i.f)}</p>${i.o?`<p class="obs">${esc(i.o)}</p>`:''}<div class="acoes"><button type="button" class="btn" id="abrir">${esc(i.b)}</button><a class="lnk" href="${esc(i.p)}" target="_blank" rel="noopener">Abrir em nova aba</a></div><h3>Como usar</h3><ol>${i.u.map(x=>`<li>${esc(x)}</li>`).join('')}</ol>${i.ur?'<p class="rasc">Rascunho: passos montados a partir do programa, ainda a conferir com quem usa.</p>':''}${t?`<div class="print">${t.innerHTML}<span class="cap">Esboço da tela, com dados fictícios</span></div>`:''}`;
