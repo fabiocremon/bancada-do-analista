@@ -1,0 +1,12 @@
+# Evita enviar por engano arquivos que podem ter dados de segurados
+*.pdf
+!documentos/modelo_periodo_concomitante.pdf
+*.png
+*.jpg
+*.jpeg
+*.xlsx
+*.xls
+*.csv
+*.pabtbt
+*.pabtbtx
+__pycache__/

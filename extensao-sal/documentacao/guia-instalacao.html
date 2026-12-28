@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Guia de instalação - Planilha Salarial</title>
+<style>
+  :root {
+    --azul: #003366;
+    --azul-claro: #e6eef7;
+    --amarelo: #ffcc00;
+    --vermelho: #d62828;
+    --verde: #1e7e34;
+    --texto: #1b2733;
+    --borda: #c9d3dd;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: #f4f6f9;
+    color: var(--texto);
+    font-family: "Segoe UI", Arial, sans-serif;
+    font-size: 19px;
+    line-height: 1.5;
+  }
+  .pagina { max-width: 900px; margin: 0 auto; padding: 24px 20px 48px; }
+  header { background: var(--azul); color: #fff; border-radius: 14px; padding: 26px 28px; margin-bottom: 22px; }
+  header h1 { margin: 0 0 6px; font-size: 30px; line-height: 1.2; }
+  header p { margin: 0; font-size: 19px; opacity: .92; }
+  .caixa { background: #fff; border: 2px solid var(--borda); border-radius: 14px; padding: 18px 22px; margin-bottom: 22px; }
+  .caixa h2 { margin: 0 0 8px; font-size: 22px; color: var(--azul); }
+  .caixa ul, .caixa ol { margin: 6px 0 0; padding-left: 26px; }
+  .caixa li { margin-bottom: 6px; }
+  .aviso { border-color: var(--amarelo); background: #fff9db; }
+  .perigo { border-color: var(--vermelho); background: #fdecec; }
+  .ok { border-color: var(--verde); background: #eaf6ec; }
+  .passo { background: #fff; border: 2px solid var(--borda); border-radius: 14px; padding: 20px 22px 22px; margin-bottom: 22px; }
+  .passo-topo { display: flex; align-items: center; gap: 16px; margin-bottom: 8px; }
+  .numero {
+    flex: none; width: 52px; height: 52px; border-radius: 50%;
+    background: var(--azul); color: #fff; font-size: 28px; font-weight: 700;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .passo h2 { margin: 0; font-size: 25px; color: var(--azul); line-height: 1.25; }
+  .passo p { margin: 8px 0; }
+  .figura { margin: 14px 0 6px; }
+  .figura svg { width: 100%; height: auto; display: block; border-radius: 10px; }
+  .legenda { font-size: 15px; color: #52606d; margin: 4px 0 0; }
+  code, .tecla {
+    font-family: Consolas, "Courier New", monospace; background: var(--azul-claro);
+    padding: 1px 7px; border-radius: 6px; font-weight: 700; font-size: .95em; white-space: nowrap;
+  }
+  .duas { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  .duas .caixa { margin: 0; }
+  table { border-collapse: collapse; width: 100%; font-size: 17px; }
+  th, td { text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--borda); vertical-align: top; }
+  th { color: var(--azul); }
+  footer { text-align: center; font-size: 16px; color: #52606d; margin-top: 30px; }
+  /* Elementos dos desenhos */
+  .anel { fill: none; stroke: var(--vermelho); stroke-width: 5; }
+  .seta { stroke: var(--vermelho); stroke-width: 5; fill: none; marker-end: url(#ponta); }
+  .rotulo { font: 700 19px "Segoe UI", Arial, sans-serif; fill: var(--vermelho); }
+  .ui { font: 15px "Segoe UI", Arial, sans-serif; fill: #3c4650; }
+  .ui-forte { font: 700 16px "Segoe UI", Arial, sans-serif; fill: #1b2733; }
+  .mono { font: 700 18px Consolas, "Courier New", monospace; fill: #1b2733; }
+  @media (max-width: 640px) { .duas { grid-template-columns: 1fr; } body { font-size: 18px; } }
+  @media print {
+    body { background: #fff; font-size: 14px; }
+    .pagina { padding: 0; max-width: none; }
+    .passo, .caixa { break-inside: avoid; border-width: 1px; }
+    header { border-radius: 8px; }
+  }
+</style>
+</head>
+<body>
+<!-- Ponta das setas, usada por todos os desenhos (SVG fora da tela, mas sempre renderizado) -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs><marker id="ponta" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto" markerUnits="strokeWidth"><path d="M0,0 L8,4 L0,8 z" fill="#d62828"/></marker></defs>
+</svg>
+<div class="pagina">
+
+<header>
+  <h1>Como instalar a extensão<br>Planilha Salarial - Diferenças INSS</h1>
+  <p>Passo a passo para Google Chrome e Microsoft Edge. Leva uns 5 minutos e você faz isso uma única vez.</p>
+</header>
+
+<div class="caixa aviso">
+  <h2>Antes de começar</h2>
+  <ul>
+    <li>Você precisa da <strong>pasta da extensão</strong> (ela se chama <code>Planilha-Salarial</code> ou parecido). Ela foi enviada a você por um colega, às vezes dentro de um arquivo <strong>.zip</strong>.</li>
+    <li>Use o <strong>Google Chrome</strong> ou o <strong>Microsoft Edge</strong>. No Firefox ainda não funciona.</li>
+    <li>Os passos são os mesmos nos dois navegadores. Onde algo muda, o guia avisa.</li>
+  </ul>
+</div>
+
+<!-- PASSO 1 -->
+<section class="passo">
+  <div class="passo-topo"><div class="numero">1</div><h2>Guarde a pasta num lugar fixo</h2></div>
+  <p>Se a pasta veio dentro de um arquivo <strong>.zip</strong>: clique nele com o botão direito do mouse e escolha <strong>Extrair tudo</strong>. Depois guarde a pasta extraída em <strong>Documentos</strong>.</p>
+  <p>Abra a pasta e confira: dentro dela precisa existir um arquivo chamado <code>manifest.json</code>.</p>
+  <div class="figura">
+    <svg viewBox="0 0 640 230" role="img" aria-label="Pasta Planilha-Salarial aberta, mostrando os itens manifest.json, README.md, src, dados e icons">
+      <rect x="2" y="2" width="636" height="226" rx="10" fill="#fff" stroke="#b8c2cc" stroke-width="2"/>
+      <rect x="2" y="2" width="636" height="40" rx="10" fill="#e8edf2"/>
+      <text x="20" y="28" class="ui-forte">Documentos  &gt;  Planilha-Salarial</text>
+      <g class="ui-forte">
+        <rect x="26" y="58" width="26" height="20" rx="3" fill="#f2b632"/><text x="64" y="74">src</text>
+        <rect x="26" y="90" width="26" height="20" rx="3" fill="#f2b632"/><text x="64" y="106">dados</text>
+        <rect x="26" y="122" width="26" height="20" rx="3" fill="#f2b632"/><text x="64" y="138">icons</text>
+        <rect x="28" y="154" width="22" height="26" rx="3" fill="#dfe6ee" stroke="#9aa7b5"/><text x="64" y="172">README.md</text>
+        <rect x="28" y="188" width="22" height="26" rx="3" fill="#dfe6ee" stroke="#9aa7b5"/><text x="64" y="206">manifest.json</text>
+      </g>
+      <rect x="18" y="184" width="250" height="34" rx="8" class="anel"/>
+      <path d="M440,201 L276,201" class="seta"/>
+      <text x="300" y="150" class="rotulo">Este arquivo precisa estar aqui</text>
+    </svg>
+    <p class="legenda">Ilustração: o aspecto da janela pode variar um pouco no seu computador.</p>
+  </div>
+  <div class="caixa perigo" style="margin:14px 0 0">
+    <strong>Importante:</strong> depois de instalar, <strong>não apague, não renomeie e não mova</strong> essa pasta. A extensão funciona lendo os arquivos dela.
+  </div>
+</section>
+
+<!-- PASSO 2 -->
+<section class="passo">
+  <div class="passo-topo"><div class="numero">2</div><h2>Abra a página de extensões do navegador</h2></div>
+  <p>Abra o navegador. Clique na barra de endereço (a barra comprida no alto), digite o endereço abaixo e aperte a tecla <span class="tecla">Enter</span>:</p>
+  <div class="duas">
+    <div class="caixa"><strong>Google Chrome</strong><br><code>chrome://extensions</code></div>
+    <div class="caixa"><strong>Microsoft Edge</strong><br><code>edge://extensions</code></div>
+  </div>
+  <div class="figura">
+    <svg viewBox="0 0 640 170" role="img" aria-label="Barra de endereço do navegador com o texto chrome://extensions">
+      <rect x="2" y="2" width="636" height="166" rx="10" fill="#fff" stroke="#b8c2cc" stroke-width="2"/>
+      <rect x="2" y="2" width="636" height="46" rx="10" fill="#e8edf2"/>
+      <rect x="14" y="10" width="190" height="38" rx="9" fill="#fff"/>
+      <text x="30" y="35" class="ui">Nova guia</text>
+      <rect x="14" y="58" width="612" height="40" rx="20" fill="#f1f3f4" stroke="#b8c2cc" stroke-width="2"/>
+      <text x="42" y="85" class="mono">chrome://extensions</text>
+      <rect x="8" y="54" width="624" height="48" rx="24" class="anel"/>
+      <path d="M560,150 L560,110" class="seta"/>
+      <text x="530" y="150" class="rotulo" text-anchor="end">Digite aqui e aperte Enter</text>
+    </svg>
+    <p class="legenda">Ilustração. No Edge, o texto digitado é <code>edge://extensions</code>.</p>
+  </div>
+</section>
+
+<!-- PASSO 3 -->
+<section class="passo">
+  <div class="passo-topo"><div class="numero">3</div><h2>Ligue o "Modo do desenvolvedor"</h2></div>
+  <p>Na página que abriu, procure o interruptor <strong>Modo do desenvolvedor</strong> e clique nele. Ele deve ficar <strong>azul</strong>.</p>
+  <ul>
+    <li><strong>Chrome:</strong> fica no canto <strong>superior direito</strong> da página.</li>
+    <li><strong>Edge:</strong> fica na coluna do <strong>lado esquerdo</strong> da página.</li>
+  </ul>
+  <div class="figura">
+    <svg viewBox="0 0 640 190" role="img" aria-label="Página de extensões com o interruptor Modo do desenvolvedor ligado, em azul">
+      <rect x="2" y="2" width="636" height="186" rx="10" fill="#f1f3f4" stroke="#b8c2cc" stroke-width="2"/>
+      <rect x="2" y="2" width="636" height="64" rx="10" fill="#fff"/>
+      <text x="26" y="42" font-family="Segoe UI, Arial, sans-serif" font-size="24" font-weight="700" fill="#1b2733">Extensões</text>
+      <text x="338" y="40" class="ui-forte">Modo do desenvolvedor</text>
+      <rect x="560" y="24" width="56" height="30" rx="15" fill="#1a73e8"/>
+      <circle cx="601" cy="39" r="11" fill="#fff"/>
+      <rect x="326" y="14" width="302" height="50" rx="12" class="anel"/>
+      <path d="M200,130 L318,80" class="seta"/>
+      <text x="26" y="150" class="rotulo">Clique e deixe azul</text>
+    </svg>
+    <p class="legenda">Ilustração do Chrome. No Edge o interruptor está do lado esquerdo.</p>
+  </div>
+  <div class="caixa aviso" style="margin:14px 0 0">
+    O navegador pode mostrar um aviso sobre o modo do desenvolvedor. Isso é normal, pode continuar.
+  </div>
+</section>
+
+<!-- PASSO 4 -->
+<section class="passo">
+  <div class="passo-topo"><div class="numero">4</div><h2>Clique em "Carregar sem compactação"</h2></div>
+  <p>Com o modo ligado, aparecem botões novos. Clique no primeiro:</p>
+  <ul>
+    <li><strong>Chrome:</strong> <strong>Carregar sem compactação</strong></li>
+    <li><strong>Edge:</strong> <strong>Carregar descompactada</strong></li>
+  </ul>
+  <div class="figura">
+    <svg viewBox="0 0 640 150" role="img" aria-label="Botões que aparecem com o modo do desenvolvedor ligado: Carregar sem compactação, Compactar extensão e Atualizar">
+      <rect x="2" y="2" width="636" height="146" rx="10" fill="#f1f3f4" stroke="#b8c2cc" stroke-width="2"/>
+      <rect x="22" y="30" width="232" height="42" rx="21" fill="#fff" stroke="#8ab4f8" stroke-width="2"/>
+      <text x="40" y="57" class="ui-forte" fill="#1a73e8" style="fill:#1a73e8">Carregar sem compactação</text>
+      <rect x="268" y="30" width="188" height="42" rx="21" fill="#fff" stroke="#c9d3dd" stroke-width="2"/>
+      <text x="290" y="57" class="ui">Compactar extensão</text>
+      <rect x="470" y="30" width="110" height="42" rx="21" fill="#fff" stroke="#c9d3dd" stroke-width="2"/>
+      <text x="496" y="57" class="ui">Atualizar</text>
+      <rect x="14" y="22" width="248" height="58" rx="29" class="anel"/>
+      <path d="M140,128 L140,90" class="seta"/>
+      <text x="168" y="124" class="rotulo">Clique neste</text>
+    </svg>
+    <p class="legenda">Ilustração. Se esses botões não aparecerem, volte ao passo 3: o modo do desenvolvedor está desligado.</p>
+  </div>
+</section>
+
+<!-- PASSO 5 -->
+<section class="passo">
+  <div class="passo-topo"><div class="numero">5</div><h2>Escolha a pasta da extensão</h2></div>
+  <p>Abre uma janela do Windows. Encontre a pasta <code>Planilha-Salarial</code> (a que você guardou em Documentos), clique <strong>uma vez</strong> sobre ela para selecionar e depois clique em <strong>Selecionar pasta</strong>.</p>
+  <div class="figura">
+    <svg viewBox="0 0 640 250" role="img" aria-label="Janela de seleção de pasta com a pasta Planilha-Salarial marcada e o botão Selecionar pasta">
+      <rect x="2" y="2" width="636" height="246" rx="10" fill="#fff" stroke="#b8c2cc" stroke-width="2"/>
+      <rect x="2" y="2" width="636" height="40" rx="10" fill="#e8edf2"/>
+      <text x="20" y="28" class="ui-forte">Selecionar a pasta da extensão</text>
+      <text x="24" y="68" class="ui">Documentos</text>
+      <rect x="24" y="78" width="330" height="40" rx="8" fill="#cde1fb" stroke="#1a73e8" stroke-width="2"/>
+      <rect x="36" y="88" width="26" height="20" rx="3" fill="#f2b632"/>
+      <text x="74" y="104" class="ui-forte">Planilha-Salarial</text>
+      <rect x="24" y="122" width="330" height="36" rx="8" fill="#fff"/>
+      <rect x="36" y="130" width="26" height="20" rx="3" fill="#f2b632"/>
+      <text x="74" y="146" class="ui">Outra pasta qualquer</text>
+      <rect x="18" y="74" width="344" height="48" rx="10" class="anel"/>
+      <path d="M470,98 L372,98" class="seta"/>
+      <text x="400" y="80" class="rotulo">1. Clique aqui</text>
+      <rect x="440" y="196" width="170" height="38" rx="19" fill="#1a73e8"/>
+      <text x="462" y="221" class="ui-forte" style="fill:#fff">Selecionar pasta</text>
+      <rect x="432" y="190" width="186" height="50" rx="25" class="anel"/>
+      <text x="300" y="190" class="rotulo" text-anchor="end">2. Depois clique aqui</text>
+    </svg>
+    <p class="legenda">Ilustração: o botão pode se chamar "Selecionar pasta" ou "Escolher pasta".</p>
+  </div>
+  <div class="caixa perigo" style="margin:14px 0 0">
+    <strong>Escolha a pasta certa:</strong> é a pasta que tem o arquivo <code>manifest.json</code> logo dentro dela. Não entre nas subpastas (<code>src</code>, <code>dados</code>, <code>icons</code>) e não escolha a pasta de cima. Se o navegador reclamar do arquivo "manifest", você escolheu a pasta errada: repita o passo 4.
+  </div>
+</section>
+
+<!-- PASSO 6 -->
+<section class="passo">
+  <div class="passo-topo"><div class="numero">6</div><h2>Confira se a extensão foi instalada</h2></div>
+  <p>A extensão aparece na lista, como um quadro com o nome <strong>Planilha Salarial - Diferenças INSS</strong>. O interruptor dela deve estar <strong>azul</strong> (ligado).</p>
+  <div class="figura">
+    <svg viewBox="0 0 640 190" role="img" aria-label="Quadro da extensão Planilha Salarial - Diferenças INSS, versão 2.1, com o interruptor ligado em azul">
+      <rect x="2" y="2" width="636" height="186" rx="10" fill="#f1f3f4" stroke="#b8c2cc" stroke-width="2"/>
+      <rect x="22" y="22" width="360" height="146" rx="12" fill="#fff" stroke="#c9d3dd" stroke-width="2"/>
+      <rect x="38" y="38" width="48" height="48" rx="10" fill="#003366"/>
+      <text x="62" y="71" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="26" font-weight="700" fill="#ffcc00">$</text>
+      <text x="100" y="56" class="ui-forte">Planilha Salarial - Diferenças INSS</text>
+      <text x="100" y="78" class="ui">Versão 2.1</text>
+      <text x="38" y="124" class="ui">Calcula as diferenças e envia ao SAL.</text>
+      <rect x="318" y="132" width="52" height="28" rx="14" fill="#1a73e8"/>
+      <circle cx="355" cy="146" r="10" fill="#fff"/>
+      <text x="38" y="152" class="ui">Detalhes     Remover</text>
+      <rect x="312" y="126" width="64" height="40" rx="14" class="anel"/>
+      <path d="M470,146 L388,146" class="seta"/>
+      <text x="480" y="140" class="rotulo">Azul = ligada</text>
+    </svg>
+    <p class="legenda">Ilustração. Não clique em "Remover".</p>
+  </div>
+</section>
+
+<!-- PASSO 7 -->
+<section class="passo">
+  <div class="passo-topo"><div class="numero">7</div><h2>Deixe o ícone sempre à vista</h2></div>
+  <p>Para abrir a extensão com um clique, fixe o ícone na barra do navegador:</p>
+  <ol>
+    <li>Clique no ícone de <strong>peça de quebra-cabeça</strong> (Extensões), no canto superior direito.</li>
+    <li>Na lista, ache <strong>Planilha Salarial - Diferenças INSS</strong> e clique no desenho do <strong>alfinete</strong> ao lado do nome.</li>
+  </ol>
+  <div class="figura">
+    <svg viewBox="0 0 640 250" role="img" aria-label="Barra do navegador com o ícone de peça de quebra-cabeça e a lista de extensões com o alfinete ao lado de Planilha Salarial">
+      <rect x="2" y="2" width="636" height="246" rx="10" fill="#fff" stroke="#b8c2cc" stroke-width="2"/>
+      <rect x="2" y="2" width="636" height="50" rx="10" fill="#e8edf2"/>
+      <rect x="14" y="10" width="420" height="34" rx="17" fill="#f1f3f4" stroke="#b8c2cc" stroke-width="2"/>
+      <path d="M560,16 h14 a6,6 0 0 1 12,0 h14 v14 a6,6 0 0 0 0,12 v4 h-40 z" fill="#5f6b76"/>
+      <rect x="552" y="8" width="62" height="40" rx="10" class="anel"/>
+      <path d="M520,72 L552,52" class="seta"/>
+      <text x="360" y="86" class="rotulo">1. Clique aqui</text>
+      <rect x="300" y="96" width="330" height="140" rx="10" fill="#fff" stroke="#9aa7b5" stroke-width="2"/>
+      <text x="318" y="124" class="ui-forte">Extensões</text>
+      <rect x="312" y="136" width="306" height="42" rx="8" fill="#eef3fb"/>
+      <rect x="322" y="144" width="26" height="26" rx="6" fill="#003366"/>
+      <text x="360" y="163" class="ui">Planilha Salarial - Diferen...</text>
+      <g transform="translate(592 157) rotate(38)" fill="#1a73e8" stroke="#1a73e8">
+        <rect x="-5" y="-15" width="10" height="17" rx="3" stroke="none"/>
+        <rect x="-10" y="1" width="20" height="5" rx="2.5" stroke="none"/>
+        <path d="M0,6 L0,17" stroke-width="3" stroke-linecap="round" fill="none"/>
+      </g>
+      <rect x="570" y="138" width="44" height="38" rx="10" class="anel"/>
+      <path d="M470,206 L558,176" class="seta"/>
+      <text x="318" y="224" class="rotulo">2. Clique no alfinete</text>
+    </svg>
+    <p class="legenda">Ilustração. Depois disso, o ícone da extensão fica ao lado da peça de quebra-cabeça.</p>
+  </div>
+</section>
+
+<section class="caixa ok">
+  <h2>Pronto, a extensão está instalada</h2>
+  <p>Para usar, abra o <strong>SAL</strong> na tela <strong>Cálculo de Diferenças de Valor Devido</strong> e clique no ícone da extensão. As instruções de uso estão no arquivo <code>README.md</code>, dentro da pasta da extensão.</p>
+</section>
+
+<section class="caixa perigo">
+  <h2>O aviso que aparece de tempos em tempos</h2>
+  <p>De vez em quando o Chrome ou o Edge mostra uma mensagem sobre <strong>extensões do modo do desenvolvedor</strong>, pedindo para desativá-las. <strong>É normal</strong>: acontece porque a extensão foi instalada por esse caminho.</p>
+  <ul>
+    <li>Clique no botão que <strong>mantém</strong> a extensão (em geral <strong>Cancelar</strong> ou <strong>Manter</strong>).</li>
+    <li><strong>Nunca</strong> clique em Remover. Se clicar em Desativar sem querer, não tem problema: volte à página de extensões (passo 2) e ligue de novo o interruptor da extensão.</li>
+  </ul>
+</section>
+
+<section class="caixa">
+  <h2>Se alguma coisa não deu certo</h2>
+  <table>
+    <tr><th>O que aconteceu</th><th>O que fazer</th></tr>
+    <tr><td>Não aparece o botão "Carregar sem compactação"</td><td>O modo do desenvolvedor está desligado. Volte ao passo 3 e deixe o interruptor azul.</td></tr>
+    <tr><td>O navegador diz que o arquivo "manifest" não foi encontrado</td><td>Você escolheu a pasta errada. Repita o passo 4 e escolha a pasta que tem o <code>manifest.json</code> logo dentro dela.</td></tr>
+    <tr><td>A extensão sumiu ou aparece com erro</td><td>A pasta foi apagada, renomeada ou movida. Coloque a pasta de volta em Documentos e refaça os passos 4 e 5.</td></tr>
+    <tr><td>Chegou uma versão nova da extensão</td><td>Substitua os arquivos da pasta pelos novos. Na página de extensões, clique no ícone de <strong>seta circular</strong> (atualizar) no quadro da extensão.</td></tr>
+    <tr><td>A extensão não envia nada ao SAL</td><td>Confira se o SAL está aberto na tela <strong>Cálculo de Diferenças de Valor Devido</strong>. Veja o <code>README.md</code> para as demais mensagens.</td></tr>
+  </table>
+</section>
+
+<footer>
+  Planilha Salarial - Diferenças INSS, versão 2.1<br>
+  Dúvidas: use o <a href="https://docs.google.com/forms/d/e/1FAIpQLSdL5Wbnzg3V4DuukFbSzZMXlJhJpZ0EfkqeskDk6gIFH3y30w/viewform" target="_blank" rel="noopener noreferrer">Fale comigo</a> da Bancada do Analista
+</footer>
+
+</div>
+</body>
+</html>

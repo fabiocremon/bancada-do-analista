@@ -1,0 +1,1120 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; form-action 'none'; base-uri 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1"><title>Calculadora de Complementos de Valores</title>
+<style>
+:root{--azul:#0f3050;--azul2:#175a96;--fundo:#f4f6f8;--linha:#d5dee6;--campo:#768795;--texto:#17232e;--suave:#4a5b6a;--aviso:#714600;--avisof:#fff4d6;--avisoc:#9a6200;--erro:#98141f;--errof:#fdecee;--erroc:#b3202e;--ok:#14573a;--okf:#e6f4ec;--sel:#e5f0fa;--foco:#b45f00}
+*{box-sizing:border-box}html{scroll-padding:16px 0 90px}body{margin:0;font:15px/1.5 "Segoe UI Variable Text","Segoe UI",system-ui,sans-serif;background:var(--fundo);color:var(--texto)}
+:focus-visible{outline:3px solid var(--foco);outline-offset:2px}h2:focus{outline:none}header :focus-visible{outline-color:#ffd666}
+header{background:var(--azul);color:#fff;padding:6px 16px;min-height:56px;display:flex;align-items:center;gap:6px 12px;flex-wrap:wrap}
+header h1{margin:0;font-size:18px;line-height:1.3}header small{opacity:.85;display:block;font-size:12px}.selo{background:#ffd666;color:#4a3300;border-radius:20px;padding:2px 12px;font-size:12px;font-weight:600}
+.menu{margin-left:auto;display:flex;gap:8px;align-items:center;flex-wrap:wrap}.menu span{font-size:13px;opacity:.85}header .b{background:transparent;color:#fff;border-color:#9fb6cc}
+nav{display:flex;gap:8px;max-width:1120px;margin:6px auto 0;padding:0 16px}
+nav button{flex:1;border:0;border-bottom:4px solid var(--linha);background:none;padding:6px 4px;text-align:left;color:var(--suave);font:inherit;cursor:pointer}
+nav button.feito{border-color:var(--ok)}nav button.atual{border-color:var(--azul2);color:var(--azul);font-weight:600}nav button:disabled{cursor:default;color:#6b7a88}
+main{max-width:1120px;margin:0 auto;padding:12px 16px}
+.cartao{background:#fff;border:1px solid var(--linha);border-radius:8px;padding:20px;margin-bottom:12px}.cartao h2{margin:0 0 4px;font-size:18px;color:var(--azul)}.cartao h3{margin:14px 0 6px;font-size:13px;color:var(--azul);text-transform:uppercase;letter-spacing:.04em}.dica{color:var(--suave);margin:0 0 12px;font-size:14px}
+.grade{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px;align-items:start}.grade.telas{grid-template-columns:repeat(auto-fit,minmax(320px,1fr))}.grade.ident{grid-template-columns:1fr 2fr 110px}
+label{display:block;font-size:13px;font-weight:600;color:var(--suave)}input,select,textarea{width:100%;margin-top:4px;padding:8px 10px;min-height:40px;border:1px solid var(--campo);border-radius:6px;font:inherit;color:var(--texto);background:#fff}
+textarea{resize:vertical}textarea.tela{height:140px;font:13px/1.4 "Cascadia Mono",Consolas,monospace}input[type=checkbox],input[type=radio]{width:18px;height:18px;min-height:0;margin:0 8px 0 0}.marca{display:flex;align-items:center;flex-wrap:wrap;color:var(--texto);font-weight:400;font-size:14px;min-height:32px}
+.tem-erro input,.tem-erro select,.tem-erro textarea,textarea[aria-invalid]{border:2px solid var(--erroc);background:var(--errof)}.tem-aviso input,.tem-aviso select,.tem-aviso textarea{border:2px solid var(--avisoc);background:var(--avisof)}
+.nota{display:block;font-size:12px;font-weight:400;margin-top:3px}.marca .nota{margin:0 0 0 8px}.nota.erro{color:var(--erro)}.nota.aviso{color:var(--aviso)}.nota.ok{color:var(--ok)}
+.opcoes{display:grid;grid-template-columns:1fr 1fr;gap:12px}.opcao{border:2px solid var(--campo);border-radius:8px;padding:12px 14px;cursor:pointer;background:#fff;text-align:left;font:inherit;color:var(--texto)}.opcao b{display:block;color:var(--azul)}.opcao.sel{border:3px solid var(--azul2);padding:11px 13px;background:var(--sel);color:var(--azul)}
+.cartao.solto{background:transparent;border:0;box-shadow:none;padding:4px 0}
+.finalidade{display:flex;flex-wrap:wrap;align-items:center;gap:12px 20px}.finalidade h2{margin:0}.finalidade .opcoes{grid-template-columns:repeat(2,auto);gap:10px}.finalidade .opcao{padding:6px 14px;font-size:12px;line-height:1.35}.finalidade .opcao b{font-size:13px}.finalidade .opcao.sel{padding:5px 13px}
+.botoes{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px;align-items:center}
+.b{display:inline-flex;align-items:center;min-height:40px;border:1px solid var(--azul2);background:#fff;color:var(--azul2);border-radius:6px;padding:6px 18px;font-family:inherit;font-size:14px;font-weight:600;text-decoration:none;cursor:pointer}.b.pri{background:var(--azul2);color:#fff}.b:disabled{background:#e3e8ed;border-color:#e3e8ed;color:var(--suave);cursor:not-allowed}
+button.link{border:0;background:none;color:var(--azul2);text-decoration:underline;cursor:pointer;font-family:inherit;font-size:13px;padding:4px 0}#bRestaurar{color:var(--erro)}
+.barra{position:sticky;bottom:0;z-index:3;display:flex;gap:10px;align-items:center;flex-wrap:wrap;background:#fff;border:1px solid var(--linha);border-radius:8px;box-shadow:0 -4px 14px #0f30501f;padding:10px 14px}.barra .fim{margin-left:auto}.barra span{font-size:14px;color:var(--suave)}.barra span b{color:var(--azul);font-size:17px}
+.faixa{background:var(--sel);color:var(--azul);border-radius:6px;padding:8px 14px;margin-bottom:12px;font-size:14px}
+.resumo{border-left:4px solid var(--avisoc);padding:12px 16px}.resumo.comErro{border-left-color:var(--erroc)}.resumo div{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px;align-items:center}.ir{font-family:inherit;font-size:13px;border-radius:20px;padding:4px 12px;cursor:pointer;border:1px solid var(--avisoc);background:var(--avisof);color:var(--aviso)}.ir.erro{border-color:var(--erroc);background:var(--errof);color:var(--erro)}
+.msg{border-radius:6px;border-left:4px solid;padding:10px 14px;margin:8px 0;font-size:14px}.msg.erro{background:var(--errof);color:var(--erro);border-color:var(--erroc)}.msg.aviso{background:var(--avisof);color:var(--aviso);border-color:var(--avisoc)}.msg.ok{background:var(--okf);color:var(--ok);border-color:var(--ok)}div.msg.erro::before{content:"✕ Erro: ";font-weight:700}div.msg.aviso::before{content:"⚠ Aviso: ";font-weight:700}div.msg.ok::before{content:"✓ ";font-weight:700}#dcbBox .msg::before{content:"⚠ "}
+.totais{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px;margin-bottom:12px}.tot{background:#fff;border:1px solid var(--linha);border-radius:8px;padding:12px 16px}.tot span{font-size:13px;color:var(--suave)}.tot b{display:block;font-size:24px}.tot.p{background:var(--azul);color:#fff}.tot.p span{color:#cfe0ef}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}th,td{padding:7px 9px;text-align:right;white-space:nowrap}th{font-size:12px;color:var(--suave)}th:first-child,td:first-child{text-align:left}
+#tabela th,#tabela td{height:36px;padding:3px 9px;border-bottom:1px solid var(--linha)}#tabela thead th{position:sticky;top:0;background:#fff;z-index:2;box-shadow:0 2px 0 var(--linha)}#tabela tr.destaque{background:#f2f7fc}#tabela tr.ano-novo td{border-top:3px solid var(--campo)}
+.abre{border:0;background:none;font:inherit;color:var(--azul2);cursor:pointer;padding:4px 2px}.abre i{font-style:normal}
+tr.mes{cursor:pointer;scroll-margin-top:48px}#tabela tr.mes:hover{background:var(--sel)}#tabela tr.exp td{text-align:left;white-space:normal;background:#f7fafc;font-size:13px;padding:8px 14px}tfoot td{font-weight:700}
+.oculto{display:none!important}
+.nota-pagina{max-width:1120px;margin:0 auto;padding:4px 16px 20px;font-size:12px;color:var(--suave)}
+.inclui13{display:flex;flex-wrap:wrap;align-items:center;gap:12px 16px}.inclui13 h2{margin:0}.inclui13 .dica{margin:0}.simnao{display:flex;gap:8px}
+.escolha{min-height:40px;min-width:84px;padding:0 20px;border:2px solid var(--campo);border-radius:6px;background:#fff;color:var(--texto);font:inherit;cursor:pointer}.escolha[aria-pressed=true]{border:3px solid var(--azul2);background:var(--sel);color:var(--azul);font-weight:700}.escolha:disabled{cursor:not-allowed;color:var(--suave)}.escolha:disabled[aria-pressed=false]{border-color:var(--linha);background:#e3e8ed}
+#c13{margin-top:14px}.tab13{margin-top:14px}
+.lin13{display:grid;grid-template-columns:60px 70px minmax(0,175px) minmax(0,175px) minmax(0,1fr);gap:16px;align-items:center;padding:10px 0;border-top:1px solid var(--linha)}.lin13.cab{border:0;padding:0 0 6px;font-size:12px;font-weight:600;color:var(--suave)}.lin13 select{margin:0}.lin13 .rot{display:none}.ano13{font-size:16px;color:var(--azul)}.avos13{background:var(--sel);color:var(--azul);border-radius:6px;padding:4px 10px;font-size:16px;white-space:nowrap}.res13 b{display:block}.res13 .porque{display:block;font-size:12px;color:var(--suave)}
+.tit{position:relative;display:flex;align-items:center;gap:8px;margin-bottom:4px}.cartao .tit h2{margin:0}summary[data-ajuda]{position:relative}summary .ajuda{margin-left:8px;vertical-align:middle}
+.ajuda>button{display:inline-flex;align-items:center;justify-content:center;width:24px;height:24px;padding:0;border:1.5px solid var(--azul2);border-radius:50%;background:#fff;color:var(--azul2);font:italic 700 14px/1 Georgia,"Times New Roman",serif;cursor:help}.ajuda>button[aria-expanded=true]{background:var(--azul2);color:#fff}
+.balao{position:absolute;left:0;top:100%;z-index:10;width:max-content;min-width:min(340px,100%);max-width:min(420px,100%);background:var(--azul);color:#fff;border-radius:6px;box-shadow:0 8px 24px #0f305040;padding:10px 14px;font-size:14px;font-weight:400;line-height:1.45;text-align:left;white-space:normal;cursor:auto}.balao[hidden]{display:none}
+.tem-falta input,.tem-falta select{border:2px dashed var(--campo)}.nota.falta{color:var(--suave)}
+.abre{scroll-margin-top:56px;scroll-margin-bottom:96px}.etq{font-size:11px;font-weight:600;color:var(--azul);border:1px solid var(--azul2);border-radius:10px;padding:0 7px;margin-left:6px;background:#fff}
+.fecho{break-inside:avoid}#folha .ref{font-size:9.5px;margin-top:10px;font-weight:700}.soImpressao{display:none}
+#folha{font-family:"Segoe UI",system-ui,sans-serif;background:#fff;color:#111;padding:22px;border:1px solid #dbe3ea;font-size:11px;line-height:1.35}
+#folha h2{margin:0;color:#12395b;font-size:17px}#folha h3{color:#12395b;font-size:12px;margin:10px 0 3px}#folha th,#folha td{padding:2.5px 6px;border-bottom:1px solid #dbe3ea}#folha tr.idp th{text-align:left}#folha th{background:#12395b;color:#fff;font-size:10px;vertical-align:bottom}#folha table.id td{text-align:left;white-space:normal}#folha table.id td.r{background:#f2f5f8;font-weight:700;width:14%}
+.rodape{display:grid;grid-template-columns:2fr 3fr;gap:24px;break-inside:avoid}.rodape ul{margin:0;padding-left:14px;font-size:9.5px;word-break:break-word}
+dialog{width:min(600px,94vw);border:0;border-radius:8px;padding:22px;color:var(--texto);box-shadow:0 20px 60px #0005}dialog::backdrop{background:#0b1d2e99}dialog h2{margin:0 0 6px;color:var(--azul);font-size:18px}dialog ol{padding-left:20px}
+@media(min-width:1400px){body[data-passo="3"] main,body[data-passo="3"] nav{max-width:1280px}}
+@media(max-width:760px){.rolar{overflow-x:auto}#tabela thead th{position:static}#tabela td:first-child,#tabela th:first-child{position:sticky;left:0;background:#fff;z-index:1}.grade.ident{grid-template-columns:1fr}.barra{position:static}}
+@media screen and (max-width:800px){header{padding:6px 12px}header small,#situacao{display:none}header h1{font-size:16px}.menu{margin-left:0}header .b{min-height:34px;padding:3px 10px}.barra{padding:6px 10px}}
+@media(max-width:820px){.lin13{grid-template-columns:1fr 1fr;gap:10px}.lin13.cab{display:none}.lin13 .rot{display:block}.res13{grid-column:1/-1}}
+@media(max-width:700px){.opcoes,.finalidade .opcoes,.rodape,.grade.telas{grid-template-columns:1fr}}
+@page{size:A4 landscape;margin:10mm}
+@media print{body{background:#fff;line-height:1.5;font-size:15px}header,nav,footer,dialog,.ajuda,.naoimprime,.barra,.faixa,.resumo{display:none!important}main{max-width:none;padding:0}.cartao{border:0;padding:0;margin:0}#folha{border:0;padding:0;font-size:9.5px;line-height:1.28}#folha th,#folha td{padding:1.8px 6px}.rodape ul{font-size:8.8px}#folha .ref{margin-top:6px;font-size:8.8px}.rolar{overflow:visible}.rodape{grid-template-columns:2fr 3fr}*{-webkit-print-color-adjust:exact;print-color-adjust:exact}thead{display:table-header-group}tfoot{display:table-row-group}tr{break-inside:avoid}}
+@media print{body:not([data-passo="4"]) main{display:none}body:not([data-passo="4"]) .soImpressao{display:block;padding:20px}.rolar{overflow:visible}}
+/* situação do índice de correção (topo) e faixa de lembrete */
+#situacao{border-radius:20px;padding:2px 12px;font-weight:600;opacity:1}.menu #situacao{opacity:1}#situacao.sit-ok{background:var(--okf);color:var(--ok)}#situacao.sit-aviso{background:var(--avisof);color:var(--aviso)}#situacao.sit-atrasado{background:var(--errof);color:var(--erro)}
+.faixaIndice{display:flex;align-items:center;gap:8px 16px;flex-wrap:wrap;background:var(--errof);color:var(--erro);border-bottom:3px solid var(--erroc);padding:8px 16px;font-size:14px}.faixaIndice .acoes{margin-left:auto;display:flex;gap:8px}.faixaIndice .b{min-height:34px;padding:3px 12px}
+</style></head><body>
+<header><div class="titulo"><h1>Calculadora de Complementos de Valores</h1></div><span class="selo">Versão 0.6.12 · em teste · conferir antes de usar</span>
+<div class="menu"><span id="situacao"></span><a class="b" id="bPagina" target="_blank" rel="noopener noreferrer" href="https://www.gov.br/previdencia/pt-br/assuntos/previdencia-social/legislacao/indice-de-atualizacao-dos-beneficios-pagos-com-atraso">Página de índices ↗</a><button type="button" class="b" id="bIndices">Atualizar índices</button></div></header>
+<div id="faixaIndice" class="faixaIndice oculto" role="status"><span id="faixaTexto"></span><span class="acoes"><button type="button" class="b" id="bFaixaIndices">Atualizar índices</button><button type="button" class="b" id="bFaixaFecha">Fechar</button></span></div>
+<dialog id="janela" aria-labelledby="tJanela">
+ <h2 id="tJanela">Atualizar índices</h2><p id="atual"></p>
+ <ol><li>Clique em <b>Página de índices</b> no menu.</li><li>Na lista do ano atual, clique no mês mais recente para baixar a planilha.</li><li>Clique em <b>Escolher planilha</b> e selecione o arquivo salvo, em geral na pasta <b>Downloads</b>.</li><li>Confira o resultado e clique em <b>Confirmar atualização</b>.</li></ol>
+ <p class="dica">Só os índices ficam salvos neste navegador. Isso não atualiza salário mínimo, teto, reajuste anual nem meses do 13º.</p>
+ <input type="file" id="arquivo" accept=".xlsx" class="oculto">
+ <div id="resultado" role="status"></div>
+ <div class="botoes"><button type="button" class="b pri" id="bEscolher">Escolher planilha</button><button type="button" class="b pri oculto" id="bConfirmar">Confirmar atualização</button><button type="button" class="b" id="bFechar">Fechar</button></div>
+ <div class="botoes"><button type="button" class="link oculto" id="bRestaurar">Apagar as planilhas importadas neste navegador</button></div>
+</dialog>
+<nav id="passos" aria-label="Etapas"></nav>
+<p class="soImpressao">Para imprimir a planilha, volte à calculadora e use <b>Montar PDF</b>.</p>
+<main>
+<div id="faixa" class="faixa oculto"></div>
+<section id="p1">
+ <div class="cartao solto"><div class="finalidade"><h2 tabindex="-1">Para que é o cálculo?</h2>
+  <div class="opcoes" id="gFin"><button type="button" class="opcao" data-fin="pagamento" aria-pressed="false"><b>COMPLEMENTO POSITIVO - CP</b>Valores que a pessoa não recebeu.</button><button type="button" class="opcao" data-fin="consignacao" aria-pressed="false"><b>COMPLEMENTO NEGATIVO - CN</b>Valores recebidos indevidamente.</button></div></div><div id="erroFin" role="alert"></div></div>
+ <div class="cartao"><h2 data-ajuda="O programa lê o CONBAS e o INFBEN e preenche os campos. Também é possível digitar.">Cole as telas do SIBE</h2><p class="dica">Em cada tela, selecione tudo, copie e cole aqui. Depois da leitura, o texto é apagado destas caixas.</p>
+  <div class="grade telas"><div><label>CONBAS<textarea class="tela" id="txCon" spellcheck="false" autocomplete="off"></textarea></label><div id="erroCon" role="alert"></div></div><div><label>INFBEN<textarea class="tela" id="txInf" spellcheck="false" autocomplete="off"></textarea></label><div id="erroInf" role="alert"></div></div></div>
+  <div id="erro1" role="alert"></div><div id="diag1"></div>
+  <div class="botoes"><button type="button" class="b pri" id="bLer">Ler telas</button><button type="button" class="b" id="bManual">Digitar manualmente</button><button type="button" class="b" id="bExemplo">Preencher com exemplo fictício</button></div></div>
+</section>
+<section id="p2" class="oculto">
+ <div id="resumo" class="cartao resumo oculto" tabindex="-1"></div>
+ <div id="leitura"></div>
+ <div class="cartao"><h2 tabindex="-1" data-ajuda="A espécie define as regras, a DIB os reajustes e a RMI o valor inicial. A MR base serve para conferência. A DCB vem do CONBAS.">Confira os dados do benefício</h2><p class="dica">Corrija o que for preciso.</p>
+  <h3>Identificação</h3><div class="grade ident"><label>Número do benefício<input id="nb"></label><label>Nome do segurado<input id="nome"></label><label>Espécie<input id="especie" inputmode="numeric" maxlength="2"></label></div>
+  <h3>Datas</h3><div class="grade"><label>DIB<input type="date" id="dib"></label><label>DIP<input type="date" id="dip"></label><label>DDB<input type="date" id="ddb"></label><label>DCB (opcional)<input type="date" id="dcb"></label></div>
+  <h3>Valores</h3><div class="grade"><label>RMI (R$)<input id="rmi" inputmode="decimal" placeholder="não preenchido"></label><label>MR base na tela (R$)<input id="mrBase" inputmode="decimal" placeholder="não preenchido"></label><label>Competência do último cálculo<input id="compMr" placeholder="mm/aaaa"></label></div>
+  <div class="botoes"><label class="marca"><input type="checkbox" id="acumulacao">Possui acumulação</label><label class="marca"><input type="checkbox" id="acompanhante">Tem adicional de acompanhante</label></div></div>
+ <div class="cartao" id="cRenda"><h2 data-ajuda="De qual valor a conta começa. O normal é a RMI na DIB. DIB anterior a 07/1994 exige uma renda conhecida.">Ponto de partida da renda</h2><p class="dica" id="dicaRenda">Normalmente a conta parte da RMI, na DIB. Para benefício antigo, é possível partir de uma renda já conhecida, como a MR base da tela.</p>
+  <div class="botoes" style="margin-top:0"><label class="marca"><input type="checkbox" id="usaConhecida">Partir de uma renda já conhecida</label></div>
+  <div id="gConhecida" class="oculto"><div class="grade" style="margin-top:10px"><label>Valor dessa renda (R$)<input id="vConhecida" inputmode="decimal" placeholder="não preenchido"></label><label>Mês dessa renda<input id="mConhecida" placeholder="mm/aaaa"></label></div><div class="botoes"><button type="button" class="b" id="bUsaMr">Usar a MR base da tela</button></div></div>
+  <details id="gTeto" style="margin-top:14px"><summary data-ajuda="Só para benefício limitado ao teto. Vêm no CONBAS."><b>Índices de reajuste do teto (opcional)</b></summary><p class="dica">Só para benefício limitado ao teto. Vêm no CONBAS, em "Índice de Reajuste Teto". Deixe em branco o que não houver.</p><div class="grade"><label>No primeiro reajuste<input id="tIni" placeholder="opcional (ex.: 1,0452)"></label><label>Emenda 20 (12/1998)<input id="t20" placeholder="opcional (ex.: 1,0452)"></label><label>Emenda 41 (01/2004)<input id="t41" placeholder="opcional (ex.: 1,0452)"></label></div></details></div>
+ <div class="cartao"><h2 data-ajuda="Início, fim, mês da correção e motivo. No CP, a caixa de cessação limita os avos do 13º ao fim do período.">Período a calcular</h2><div class="grade">
+  <label>Início *<input type="date" id="ini" aria-required="true"></label><label>Fim *<input type="date" id="fim" aria-required="true"></label><label>Corrigir até<select id="corr"></select></label></div>
+  <div class="botoes"><label class="marca" id="cessaL"><input type="checkbox" id="cessa">O benefício cessa no fim do período</label><label class="marca oculto" id="umDiaL"><input type="checkbox" id="umDia">Pagar 1 dia no mês que começa no dia 31</label></div>
+  <label id="gMotivoOpc" class="oculto" style="margin-top:12px">Motivo (aparece no PDF)<select id="motivoOpc"><option value="">Escolha o motivo</option><option>1 - Valor recebido ou creditado após óbito do titular</option><option>2 - Recebimento após DCB</option><option>3 - Acumulação indevida</option><option>4 - Concessão indevida</option><option value="outro">Outro (digitar)</option></select></label>
+  <label id="gMotivo" style="margin-top:12px"><span id="tMotivo">Motivo (aparece no PDF)</span><textarea id="motivo" rows="2"></textarea></label></div>
+ <div class="cartao"><div class="inclui13"><h2 id="t13">Incluir 13º?</h2><div class="simnao" role="group" aria-labelledby="t13"><button type="button" class="escolha" id="b13s" aria-pressed="true">Sim</button><button type="button" class="escolha" id="b13n" aria-pressed="false">Não</button></div><input type="checkbox" id="paga13" checked hidden><span class="dica oculto" id="sem13">Esta espécie não tem 13º (art. 22 do Decreto 6.214/2007).</span></div>
+  <div id="c13"><div class="grade" id="g13"><label id="ini13L">Contar a partir de<input type="date" id="ini13"></label><label id="ini13cnL" class="oculto">Contar os avos a partir de<input type="date" id="ini13cn"></label></div><div id="tab13" class="tab13 oculto"></div>
+  <div id="guarda13" hidden><label class="marca oculto" id="pago13L"><input type="checkbox" id="pago13"><span id="pago13T"></span></label></div></div></div>
+ <div class="cartao" id="cAvisos"><h2 tabindex="-1" data-ajuda="Erro impede o resultado. Aviso permite seguir após confirmação e sai no PDF.">Avisos</h2><div id="avisos"></div><label class="marca oculto" id="cienteL"><input type="checkbox" id="ciente">Li os avisos e confirmo os dados</label></div>
+ <div class="barra"><button type="button" class="b" id="bVolta1">Voltar</button><span id="contagem" role="status"></span><button type="button" class="link oculto" id="bIrAvisos">Ir para os avisos</button><button type="button" class="b pri fim" id="bCalc">Ver resultado</button></div>
+</section>
+<section id="p3" class="oculto"><div class="totais" id="totais"></div><div class="cartao"><h2 tabindex="-1" data-ajuda="Valores de cada competência. Clique em um mês para ver a conta.">Mês a mês</h2><p class="dica">Clique em um mês para ver a conta.</p><div class="rolar" id="tabela"></div></div>
+ <div class="barra"><button type="button" class="b" id="bVolta2">Corrigir dados</button><span id="totalBarra"></span><button type="button" class="b pri fim" id="bPdf">Montar PDF</button></div></section>
+<section id="p4" class="oculto"><div class="cartao naoimprime"><h2 tabindex="-1" data-ajuda="Imprima ou salve em PDF.">Planilha para o processo</h2><p class="dica">Clique em imprimir e escolha <b>Salvar como PDF</b>. Desmarque "Cabeçalhos e rodapés" nas opções de impressão. Se cancelar, nada é gravado.</p><div class="botoes" style="margin-top:0"><button type="button" class="b" id="bVolta3">Voltar</button><button type="button" class="b pri" id="bImprimir">Imprimir ou salvar PDF</button><button type="button" class="b" id="bNovo">Novo cálculo (apaga os dados)</button></div></div><div class="rolar"><div id="folha"></div></div></section>
+</main>
+<footer class="nota-pagina">* Os dados do segurado ficam só neste computador e somem ao fechar a página.</footer>
+<script>
+const TABELAS={"sm":{"1994-07":"64,79","1994-08":"64,79","1994-09":"70,00","1994-10":"70,00","1994-11":"70,00","1994-12":"70,00","1995-01":"70,00","1995-02":"70,00","1995-03":"70,00","1995-04":"70,00","1995-05":"100,00","1995-06":"100,00","1995-07":"100,00","1995-08":"100,00","1995-09":"100,00","1995-10":"100,00","1995-11":"100,00","1995-12":"100,00","1996-01":"100,00","1996-02":"100,00","1996-03":"100,00","1996-04":"100,00","1996-05":"112,00","1996-06":"112,00","1996-07":"112,00","1996-08":"112,00","1996-09":"112,00","1996-10":"112,00","1996-11":"112,00","1996-12":"112,00","1997-01":"112,00","1997-02":"112,00","1997-03":"112,00","1997-04":"112,00","1997-05":"120,00","1997-06":"120,00","1997-07":"120,00","1997-08":"120,00","1997-09":"120,00","1997-10":"120,00","1997-11":"120,00","1997-12":"120,00","1998-01":"120,00","1998-02":"120,00","1998-03":"120,00","1998-04":"120,00","1998-05":"130,00","1998-06":"130,00","1998-07":"130,00","1998-08":"130,00","1998-09":"130,00","1998-10":"130,00","1998-11":"130,00","1998-12":"130,00","1999-01":"130,00","1999-02":"130,00","1999-03":"130,00","1999-04":"130,00","1999-05":"136,00","1999-06":"136,00","1999-07":"136,00","1999-08":"136,00","1999-09":"136,00","1999-10":"136,00","1999-11":"136,00","1999-12":"136,00","2000-01":"136,00","2000-02":"136,00","2000-03":"136,00","2000-04":"151,00","2000-05":"151,00","2000-06":"151,00","2000-07":"151,00","2000-08":"151,00","2000-09":"151,00","2000-10":"151,00","2000-11":"151,00","2000-12":"151,00","2001-01":"151,00","2001-02":"151,00","2001-03":"151,00","2001-04":"180,00","2001-05":"180,00","2001-06":"180,00","2001-07":"180,00","2001-08":"180,00","2001-09":"180,00","2001-10":"180,00","2001-11":"180,00","2001-12":"180,00","2002-01":"180,00","2002-02":"180,00","2002-03":"180,00","2002-04":"200,00","2002-05":"200,00","2002-06":"200,00","2002-07":"200,00","2002-08":"200,00","2002-09":"200,00","2002-10":"200,00","2002-11":"200,00","2002-12":"200,00","2003-01":"200,00","2003-02":"200,00","2003-03":"200,00","2003-04":"240,00","2003-05":"240,00","2003-06":"240,00","2003-07":"240,00","2003-08":"240,00","2003-09":"240,00","2003-10":"240,00","2003-11":"240,00","2003-12":"240,00","2004-01":"240,00","2004-02":"240,00","2004-03":"240,00","2004-04":"240,00","2004-05":"260,00","2004-06":"260,00","2004-07":"260,00","2004-08":"260,00","2004-09":"260,00","2004-10":"260,00","2004-11":"260,00","2004-12":"260,00","2005-01":"260,00","2005-02":"260,00","2005-03":"260,00","2005-04":"260,00","2005-05":"300,00","2005-06":"300,00","2005-07":"300,00","2005-08":"300,00","2005-09":"300,00","2005-10":"300,00","2005-11":"300,00","2005-12":"300,00","2006-01":"300,00","2006-02":"300,00","2006-03":"300,00","2006-04":"350,00","2006-05":"350,00","2006-06":"350,00","2006-07":"350,00","2006-08":"350,00","2006-09":"350,00","2006-10":"350,00","2006-11":"350,00","2006-12":"350,00","2007-01":"350,00","2007-02":"350,00","2007-03":"350,00","2007-04":"380,00","2007-05":"380,00","2007-06":"380,00","2007-07":"380,00","2007-08":"380,00","2007-09":"380,00","2007-10":"380,00","2007-11":"380,00","2007-12":"380,00","2008-01":"380,00","2008-02":"380,00","2008-03":"415,00","2008-04":"415,00","2008-05":"415,00","2008-06":"415,00","2008-07":"415,00","2008-08":"415,00","2008-09":"415,00","2008-10":"415,00","2008-11":"415,00","2008-12":"415,00","2009-01":"415,00","2009-02":"465,00","2009-03":"465,00","2009-04":"465,00","2009-05":"465,00","2009-06":"465,00","2009-07":"465,00","2009-08":"465,00","2009-09":"465,00","2009-10":"465,00","2009-11":"465,00","2009-12":"465,00","2010-01":"510,00","2010-02":"510,00","2010-03":"510,00","2010-04":"510,00","2010-05":"510,00","2010-06":"510,00","2010-07":"510,00","2010-08":"510,00","2010-09":"510,00","2010-10":"510,00","2010-11":"510,00","2010-12":"510,00","2011-01":"540,00","2011-02":"540,00","2011-03":"545,00","2011-04":"545,00","2011-05":"545,00","2011-06":"545,00","2011-07":"545,00","2011-08":"545,00","2011-09":"545,00","2011-10":"545,00","2011-11":"545,00","2011-12":"545,00","2012-01":"622,00","2012-02":"622,00","2012-03":"622,00","2012-04":"622,00","2012-05":"622,00","2012-06":"622,00","2012-07":"622,00","2012-08":"622,00","2012-09":"622,00","2012-10":"622,00","2012-11":"622,00","2012-12":"622,00","2013-01":"678,00","2013-02":"678,00","2013-03":"678,00","2013-04":"678,00","2013-05":"678,00","2013-06":"678,00","2013-07":"678,00","2013-08":"678,00","2013-09":"678,00","2013-10":"678,00","2013-11":"678,00","2013-12":"678,00","2014-01":"724,00","2014-02":"724,00","2014-03":"724,00","2014-04":"724,00","2014-05":"724,00","2014-06":"724,00","2014-07":"724,00","2014-08":"724,00","2014-09":"724,00","2014-10":"724,00","2014-11":"724,00","2014-12":"724,00","2015-01":"788,00","2015-02":"788,00","2015-03":"788,00","2015-04":"788,00","2015-05":"788,00","2015-06":"788,00","2015-07":"788,00","2015-08":"788,00","2015-09":"788,00","2015-10":"788,00","2015-11":"788,00","2015-12":"788,00","2016-01":"880,00","2016-02":"880,00","2016-03":"880,00","2016-04":"880,00","2016-05":"880,00","2016-06":"880,00","2016-07":"880,00","2016-08":"880,00","2016-09":"880,00","2016-10":"880,00","2016-11":"880,00","2016-12":"880,00","2017-01":"937,00","2017-02":"937,00","2017-03":"937,00","2017-04":"937,00","2017-05":"937,00","2017-06":"937,00","2017-07":"937,00","2017-08":"937,00","2017-09":"937,00","2017-10":"937,00","2017-11":"937,00","2017-12":"937,00","2018-01":"954,00","2018-02":"954,00","2018-03":"954,00","2018-04":"954,00","2018-05":"954,00","2018-06":"954,00","2018-07":"954,00","2018-08":"954,00","2018-09":"954,00","2018-10":"954,00","2018-11":"954,00","2018-12":"954,00","2019-01":"998,00","2019-02":"998,00","2019-03":"998,00","2019-04":"998,00","2019-05":"998,00","2019-06":"998,00","2019-07":"998,00","2019-08":"998,00","2019-09":"998,00","2019-10":"998,00","2019-11":"998,00","2019-12":"998,00","2020-01":"1.039,00","2020-02":"1.045,00","2020-03":"1.045,00","2020-04":"1.045,00","2020-05":"1.045,00","2020-06":"1.045,00","2020-07":"1.045,00","2020-08":"1.045,00","2020-09":"1.045,00","2020-10":"1.045,00","2020-11":"1.045,00","2020-12":"1.045,00","2021-01":"1.100,00","2021-02":"1.100,00","2021-03":"1.100,00","2021-04":"1.100,00","2021-05":"1.100,00","2021-06":"1.100,00","2021-07":"1.100,00","2021-08":"1.100,00","2021-09":"1.100,00","2021-10":"1.100,00","2021-11":"1.100,00","2021-12":"1.100,00","2022-01":"1.212,00","2022-02":"1.212,00","2022-03":"1.212,00","2022-04":"1.212,00","2022-05":"1.212,00","2022-06":"1.212,00","2022-07":"1.212,00","2022-08":"1.212,00","2022-09":"1.212,00","2022-10":"1.212,00","2022-11":"1.212,00","2022-12":"1.212,00","2023-01":"1.302,00","2023-02":"1.302,00","2023-03":"1.302,00","2023-04":"1.302,00","2023-05":"1.320,00","2023-06":"1.320,00","2023-07":"1.320,00","2023-08":"1.320,00","2023-09":"1.320,00","2023-10":"1.320,00","2023-11":"1.320,00","2023-12":"1.320,00","2024-01":"1.412,00","2024-02":"1.412,00","2024-03":"1.412,00","2024-04":"1.412,00","2024-05":"1.412,00","2024-06":"1.412,00","2024-07":"1.412,00","2024-08":"1.412,00","2024-09":"1.412,00","2024-10":"1.412,00","2024-11":"1.412,00","2024-12":"1.412,00","2025-01":"1.518,00","2025-02":"1.518,00","2025-03":"1.518,00","2025-04":"1.518,00","2025-05":"1.518,00","2025-06":"1.518,00","2025-07":"1.518,00","2025-08":"1.518,00","2025-09":"1.518,00","2025-10":"1.518,00","2025-11":"1.518,00","2025-12":"1.518,00","2026-01":"1.621,00","2026-02":"1.621,00","2026-03":"1.621,00","2026-04":"1.621,00","2026-05":"1.621,00","2026-06":"1.621,00","2026-07":"1.621,00","2026-08":"1.621,00","2026-09":"1.621,00","2026-10":"1.621,00","2026-11":"1.621,00","2026-12":"1.621,00"},"teto":{"1994-07":"582,86","1994-08":"582,86","1994-09":"582,86","1994-10":"582,86","1994-11":"582,86","1994-12":"582,86","1995-01":"582,86","1995-02":"582,86","1995-03":"582,86","1995-04":"582,86","1995-05":"832,66","1995-06":"832,66","1995-07":"832,66","1995-08":"832,66","1995-09":"832,66","1995-10":"832,66","1995-11":"832,66","1995-12":"832,66","1996-01":"832,66","1996-02":"832,66","1996-03":"832,66","1996-04":"832,66","1996-05":"957,56","1996-06":"957,56","1996-07":"957,56","1996-08":"957,56","1996-09":"957,56","1996-10":"957,56","1996-11":"957,56","1996-12":"957,56","1997-01":"957,56","1997-02":"957,56","1997-03":"957,56","1997-04":"957,56","1997-05":"957,56","1997-06":"1.031,87","1997-07":"1.031,87","1997-08":"1.031,87","1997-09":"1.031,87","1997-10":"1.031,87","1997-11":"1.031,87","1997-12":"1.031,87","1998-01":"1.031,87","1998-02":"1.031,87","1998-03":"1.031,87","1998-04":"1.031,87","1998-05":"1.031,87","1998-06":"1.081,50","1998-07":"1.081,50","1998-08":"1.081,50","1998-09":"1.081,50","1998-10":"1.081,50","1998-11":"1.081,50","1998-12":"1.200,00","1999-01":"1.200,00","1999-02":"1.200,00","1999-03":"1.200,00","1999-04":"1.200,00","1999-05":"1.200,00","1999-06":"1.255,32","1999-07":"1.255,32","1999-08":"1.255,32","1999-09":"1.255,32","1999-10":"1.255,32","1999-11":"1.255,32","1999-12":"1.255,32","2000-01":"1.255,32","2000-02":"1.255,32","2000-03":"1.255,32","2000-04":"1.255,32","2000-05":"1.255,32","2000-06":"1.328,25","2000-07":"1.328,25","2000-08":"1.328,25","2000-09":"1.328,25","2000-10":"1.328,25","2000-11":"1.328,25","2000-12":"1.328,25","2001-01":"1.328,25","2001-02":"1.328,25","2001-03":"1.328,25","2001-04":"1.328,25","2001-05":"1.328,25","2001-06":"1.430,00","2001-07":"1.430,00","2001-08":"1.430,00","2001-09":"1.430,00","2001-10":"1.430,00","2001-11":"1.430,00","2001-12":"1.430,00","2002-01":"1.430,00","2002-02":"1.430,00","2002-03":"1.430,00","2002-04":"1.430,00","2002-05":"1.430,00","2002-06":"1.561,56","2002-07":"1.561,56","2002-08":"1.561,56","2002-09":"1.561,56","2002-10":"1.561,56","2002-11":"1.561,56","2002-12":"1.561,56","2003-01":"1.561,56","2003-02":"1.561,56","2003-03":"1.561,56","2003-04":"1.561,56","2003-05":"1.561,56","2003-06":"1.869,34","2003-07":"1.869,34","2003-08":"1.869,34","2003-09":"1.869,34","2003-10":"1.869,34","2003-11":"1.869,34","2003-12":"1.869,34","2004-01":"2.400,00","2004-02":"2.400,00","2004-03":"2.400,00","2004-04":"2.400,00","2004-05":"2.508,72","2004-06":"2.508,72","2004-07":"2.508,72","2004-08":"2.508,72","2004-09":"2.508,72","2004-10":"2.508,72","2004-11":"2.508,72","2004-12":"2.508,72","2005-01":"2.508,72","2005-02":"2.508,72","2005-03":"2.508,72","2005-04":"2.508,72","2005-05":"2.668,15","2005-06":"2.668,15","2005-07":"2.668,15","2005-08":"2.668,15","2005-09":"2.668,15","2005-10":"2.668,15","2005-11":"2.668,15","2005-12":"2.668,15","2006-01":"2.668,15","2006-02":"2.668,15","2006-03":"2.668,15","2006-04":"2.801,56","2006-05":"2.801,56","2006-06":"2.801,56","2006-07":"2.801,56","2006-08":"2.801,82","2006-09":"2.801,82","2006-10":"2.801,82","2006-11":"2.801,82","2006-12":"2.801,82","2007-01":"2.801,82","2007-02":"2.801,82","2007-03":"2.801,82","2007-04":"2.894,28","2007-05":"2.894,28","2007-06":"2.894,28","2007-07":"2.894,28","2007-08":"2.894,28","2007-09":"2.894,28","2007-10":"2.894,28","2007-11":"2.894,28","2007-12":"2.894,28","2008-01":"2.894,28","2008-02":"2.894,28","2008-03":"3.038,99","2008-04":"3.038,99","2008-05":"3.038,99","2008-06":"3.038,99","2008-07":"3.038,99","2008-08":"3.038,99","2008-09":"3.038,99","2008-10":"3.038,99","2008-11":"3.038,99","2008-12":"3.038,99","2009-01":"3.038,99","2009-02":"3.218,90","2009-03":"3.218,90","2009-04":"3.218,90","2009-05":"3.218,90","2009-06":"3.218,90","2009-07":"3.218,90","2009-08":"3.218,90","2009-09":"3.218,90","2009-10":"3.218,90","2009-11":"3.218,90","2009-12":"3.218,90","2010-01":"3.467,40","2010-02":"3.467,40","2010-03":"3.467,40","2010-04":"3.467,40","2010-05":"3.467,40","2010-06":"3.467,40","2010-07":"3.467,40","2010-08":"3.467,40","2010-09":"3.467,40","2010-10":"3.467,40","2010-11":"3.467,40","2010-12":"3.467,40","2011-01":"3.691,74","2011-02":"3.691,74","2011-03":"3.691,74","2011-04":"3.691,74","2011-05":"3.691,74","2011-06":"3.691,74","2011-07":"3.691,74","2011-08":"3.691,74","2011-09":"3.691,74","2011-10":"3.691,74","2011-11":"3.691,74","2011-12":"3.691,74","2012-01":"3.916,20","2012-02":"3.916,20","2012-03":"3.916,20","2012-04":"3.916,20","2012-05":"3.916,20","2012-06":"3.916,20","2012-07":"3.916,20","2012-08":"3.916,20","2012-09":"3.916,20","2012-10":"3.916,20","2012-11":"3.916,20","2012-12":"3.916,20","2013-01":"4.159,00","2013-02":"4.159,00","2013-03":"4.159,00","2013-04":"4.159,00","2013-05":"4.159,00","2013-06":"4.159,00","2013-07":"4.159,00","2013-08":"4.159,00","2013-09":"4.159,00","2013-10":"4.159,00","2013-11":"4.159,00","2013-12":"4.159,00","2014-01":"4.390,24","2014-02":"4.390,24","2014-03":"4.390,24","2014-04":"4.390,24","2014-05":"4.390,24","2014-06":"4.390,24","2014-07":"4.390,24","2014-08":"4.390,24","2014-09":"4.390,24","2014-10":"4.390,24","2014-11":"4.390,24","2014-12":"4.390,24","2015-01":"4.663,75","2015-02":"4.663,75","2015-03":"4.663,75","2015-04":"4.663,75","2015-05":"4.663,75","2015-06":"4.663,75","2015-07":"4.663,75","2015-08":"4.663,75","2015-09":"4.663,75","2015-10":"4.663,75","2015-11":"4.663,75","2015-12":"4.663,75","2016-01":"5.189,82","2016-02":"5.189,82","2016-03":"5.189,82","2016-04":"5.189,82","2016-05":"5.189,82","2016-06":"5.189,82","2016-07":"5.189,82","2016-08":"5.189,82","2016-09":"5.189,82","2016-10":"5.189,82","2016-11":"5.189,82","2016-12":"5.189,82","2017-01":"5.531,31","2017-02":"5.531,31","2017-03":"5.531,31","2017-04":"5.531,31","2017-05":"5.531,31","2017-06":"5.531,31","2017-07":"5.531,31","2017-08":"5.531,31","2017-09":"5.531,31","2017-10":"5.531,31","2017-11":"5.531,31","2017-12":"5.531,31","2018-01":"5.645,80","2018-02":"5.645,80","2018-03":"5.645,80","2018-04":"5.645,80","2018-05":"5.645,80","2018-06":"5.645,80","2018-07":"5.645,80","2018-08":"5.645,80","2018-09":"5.645,80","2018-10":"5.645,80","2018-11":"5.645,80","2018-12":"5.645,80","2019-01":"5.839,45","2019-02":"5.839,45","2019-03":"5.839,45","2019-04":"5.839,45","2019-05":"5.839,45","2019-06":"5.839,45","2019-07":"5.839,45","2019-08":"5.839,45","2019-09":"5.839,45","2019-10":"5.839,45","2019-11":"5.839,45","2019-12":"5.839,45","2020-01":"6.101,06","2020-02":"6.101,06","2020-03":"6.101,06","2020-04":"6.101,06","2020-05":"6.101,06","2020-06":"6.101,06","2020-07":"6.101,06","2020-08":"6.101,06","2020-09":"6.101,06","2020-10":"6.101,06","2020-11":"6.101,06","2020-12":"6.101,06","2021-01":"6.433,57","2021-02":"6.433,57","2021-03":"6.433,57","2021-04":"6.433,57","2021-05":"6.433,57","2021-06":"6.433,57","2021-07":"6.433,57","2021-08":"6.433,57","2021-09":"6.433,57","2021-10":"6.433,57","2021-11":"6.433,57","2021-12":"6.433,57","2022-01":"7.087,22","2022-02":"7.087,22","2022-03":"7.087,22","2022-04":"7.087,22","2022-05":"7.087,22","2022-06":"7.087,22","2022-07":"7.087,22","2022-08":"7.087,22","2022-09":"7.087,22","2022-10":"7.087,22","2022-11":"7.087,22","2022-12":"7.087,22","2023-01":"7.507,49","2023-02":"7.507,49","2023-03":"7.507,49","2023-04":"7.507,49","2023-05":"7.507,49","2023-06":"7.507,49","2023-07":"7.507,49","2023-08":"7.507,49","2023-09":"7.507,49","2023-10":"7.507,49","2023-11":"7.507,49","2023-12":"7.507,49","2024-01":"7.786,02","2024-02":"7.786,02","2024-03":"7.786,02","2024-04":"7.786,02","2024-05":"7.786,02","2024-06":"7.786,02","2024-07":"7.786,02","2024-08":"7.786,02","2024-09":"7.786,02","2024-10":"7.786,02","2024-11":"7.786,02","2024-12":"7.786,02","2025-01":"8.157,41","2025-02":"8.157,41","2025-03":"8.157,41","2025-04":"8.157,41","2025-05":"8.157,41","2025-06":"8.157,41","2025-07":"8.157,41","2025-08":"8.157,41","2025-09":"8.157,41","2025-10":"8.157,41","2025-11":"8.157,41","2025-12":"8.157,41","2026-01":"8.475,55","2026-02":"8.475,55","2026-03":"8.475,55","2026-04":"8.475,55","2026-05":"8.475,55","2026-06":"8.475,55","2026-07":"8.475,55","2026-08":"8.475,55","2026-09":"8.475,55","2026-10":"8.475,55","2026-11":"8.475,55","2026-12":"8.475,55"},"primeiros":[["1994-07","1,428572","1995-05"],["1994-08","1,346693","1995-05"],["1994-09","1,276970","1995-05"],["1994-10","1,257975","1995-05"],["1994-11","1,235004","1995-05"],["1994-12","1,195899","1995-05"],["1995-01","1,170270","1995-05"],["1995-02","1,151047","1995-05"],["1995-03","1,139764","1995-05"],["1995-04","1,123916","1995-05"],["1995-05","1,150000","1996-05"],["1995-06","1,145403","1996-05"],["1995-07","1,116149","1996-05"],["1995-08","1,091715","1996-05"],["1995-09","1,077824","1996-05"],["1995-10","1,089603","1996-05"],["1995-11","1,087141","1996-05"],["1995-12","1,072902","1996-05"],["1996-01","1,069967","1996-05"],["1996-02","1,051110","1996-05"],["1996-03","1,043157","1996-05"],["1996-04","1,040900","1996-05"],["1996-05","1,077600","1997-06"],["1996-06","1,071400","1997-06"],["1996-07","1,065300","1997-06"],["1996-08","1,059200","1997-06"],["1996-09","1,053100","1997-06"],["1996-10","1,047100","1997-06"],["1996-11","1,041100","1997-06"],["1996-12","1,035100","1997-06"],["1997-01","1,029200","1997-06"],["1997-02","1,023300","1997-06"],["1997-03","1,017400","1997-06"],["1997-04","1,011600","1997-06"],["1997-05","1,005800","1997-06"],["1997-06","1,048100","1998-06"],["1997-07","1,044000","1998-06"],["1997-08","1,039900","1998-06"],["1997-09","1,035900","1998-06"],["1997-10","1,031800","1998-06"],["1997-11","1,027800","1998-06"],["1997-12","1,023800","1998-06"],["1998-01","1,019800","1998-06"],["1998-02","1,015800","1998-06"],["1998-03","1,011800","1998-06"],["1998-04","1,007900","1998-06"],["1998-05","1,003900","1998-06"],["1998-06","1,046100","1999-06"],["1998-07","1,042200","1999-06"],["1998-08","1,038300","1999-06"],["1998-09","1,034400","1999-06"],["1998-10","1,030500","1999-06"],["1998-11","1,026600","1999-06"],["1998-12","1,022800","1999-06"],["1999-01","1,019000","1999-06"],["1999-02","1,015100","1999-06"],["1999-03","1,011300","1999-06"],["1999-04","1,007500","1999-06"],["1999-05","1,003800","1999-06"],["1999-06","1,058100","2000-06"],["1999-07","1,053100","2000-06"],["1999-08","1,048200","2000-06"],["1999-09","1,043300","2000-06"],["1999-10","1,038400","2000-06"],["1999-11","1,033500","2000-06"],["1999-12","1,028600","2000-06"],["2000-01","1,023800","2000-06"],["2000-02","1,019000","2000-06"],["2000-03","1,014200","2000-06"],["2000-04","1,009500","2000-06"],["2000-05","1,004700","2000-06"],["2000-06","1,076600","2001-06"],["2000-07","1,073400","2001-06"],["2000-08","1,058700","2001-06"],["2000-09","1,046000","2001-06"],["2000-10","1,041500","2001-06"],["2000-11","1,039900","2001-06"],["2000-12","1,036800","2001-06"],["2001-01","1,031200","2001-06"],["2001-02","1,023300","2001-06"],["2001-03","1,018300","2001-06"],["2001-04","1,013400","2001-06"],["2001-05","1,005000","2001-06"],["2001-06","1,092000","2002-06"],["2001-07","1,085500","2002-06"],["2001-08","1,073600","2002-06"],["2001-09","1,065200","2002-06"],["2001-10","1,060500","2002-06"],["2001-11","1,050600","2002-06"],["2001-12","1,037200","2002-06"],["2002-01","1,029600","2002-06"],["2002-02","1,018700","2002-06"],["2002-03","1,015600","2002-06"],["2002-04","1,009300","2002-06"],["2002-05","1,002500","2002-06"],["2002-06","1,197100","2003-06"],["2002-07","1,189800","2003-06"],["2002-08","1,176300","2003-06"],["2002-09","1,166300","2003-06"],["2002-10","1,156700","2003-06"],["2002-11","1,138800","2003-06"],["2002-12","1,101500","2003-06"],["2003-01","1,072500","2003-06"],["2003-02","1,046700","2003-06"],["2003-03","1,031600","2003-06"],["2003-04","1,017700","2003-06"],["2003-05","1,003800","2003-06"],["2003-06","1,045300","2004-05"],["2003-07","1,045900","2004-05"],["2003-08","1,045500","2004-05"],["2003-09","1,043600","2004-05"],["2003-10","1,035100","2004-05"],["2003-11","1,031100","2004-05"],["2003-12","1,027300","2004-05"],["2004-01","1,021800","2004-05"],["2004-02","1,013400","2004-05"],["2004-03","1,009400","2004-05"],["2004-04","1,003700","2004-05"],["2004-05","1,063550","2005-05"],["2004-06","1,059320","2005-05"],["2004-07","1,054050","2005-05"],["2004-08","1,046410","2005-05"],["2004-09","1,041200","2005-05"],["2004-10","1,039440","2005-05"],["2004-11","1,037670","2005-05"],["2004-12","1,033130","2005-05"],["2005-01","1,024320","2005-05"],["2005-02","1,018510","2005-05"],["2005-03","1,014050","2005-05"],["2005-04","1,006700","2005-05"],["2005-05","1,050000","2006-04"],["2005-06","1,042700","2006-04"],["2005-07","1,043850","2006-04"],["2005-08","1,043540","2006-04"],["2005-09","1,043540","2006-04"],["2005-10","1,041980","2006-04"],["2005-11","1,035970","2006-04"],["2005-12","1,030400","2006-04"],["2006-01","1,026300","2006-04"],["2006-02","1,022410","2006-04"],["2006-03","1,020070","2006-04"],["2006-04","1,033000","2007-04"],["2006-05","1,031700","2007-04"],["2006-06","1,030400","2007-04"],["2006-07","1,031100","2007-04"],["2006-08","1,030000","2007-04"],["2006-09","1,030200","2007-04"],["2006-10","1,028500","2007-04"],["2006-11","1,024100","2007-04"],["2006-12","1,019800","2007-04"],["2007-01","1,013600","2007-04"],["2007-02","1,008600","2007-04"],["2007-03","1,004400","2007-04"],["2007-04","1,050000","2008-03"],["2007-05","1,047300","2008-03"],["2007-06","1,044500","2008-03"],["2007-07","1,041300","2008-03"],["2007-08","1,038000","2008-03"],["2007-09","1,031900","2008-03"],["2007-10","1,029300","2008-03"],["2007-11","1,026200","2008-03"],["2007-12","1,021900","2008-03"],["2008-01","1,012000","2008-03"],["2008-02","1,005100","2008-03"],["2008-03","1,059200","2009-02"],["2008-04","1,053800","2009-02"],["2008-05","1,047100","2009-02"],["2008-06","1,037200","2009-02"],["2008-07","1,027800","2009-02"],["2008-08","1,021900","2009-02"],["2008-09","1,019700","2009-02"],["2008-10","1,018200","2009-02"],["2008-11","1,013200","2009-02"],["2008-12","1,009300","2009-02"],["2009-01","1,006400","2009-02"],["2009-02","1,077200","2010-01"],["2009-03","1,073900","2010-01"],["2009-04","1,071700","2010-01"],["2009-05","1,065800","2010-01"],["2009-06","1,059500","2010-01"],["2009-07","1,055100","2010-01"],["2009-08","1,052600","2010-01"],["2009-09","1,051800","2010-01"],["2009-10","1,050100","2010-01"],["2009-11","1,047700","2010-01"],["2009-12","1,043800","2010-01"],["2010-01","1,064700","2011-01"],["2010-02","1,055400","2011-01"],["2010-03","1,048000","2011-01"],["2010-04","1,040600","2011-01"],["2010-05","1,033100","2011-01"],["2010-06","1,028700","2011-01"],["2010-07","1,029800","2011-01"],["2010-08","1,030500","2011-01"],["2010-09","1,031300","2011-01"],["2010-10","1,025700","2011-01"],["2010-11","1,016400","2011-01"],["2010-12","1,006000","2011-01"],["2011-01","1,060800","2012-01"],["2011-02","1,050900","2012-01"],["2011-03","1,045300","2012-01"],["2011-04","1,038400","2012-01"],["2011-05","1,031000","2012-01"],["2011-06","1,025200","2012-01"],["2011-07","1,022900","2012-01"],["2011-08","1,022900","2012-01"],["2011-09","1,018600","2012-01"],["2011-10","1,014100","2012-01"],["2011-11","1,010800","2012-01"],["2011-12","1,005100","2012-01"],["2012-01","1,062000","2013-01"],["2012-02","1,056600","2013-01"],["2012-03","1,052500","2013-01"],["2012-04","1,050600","2013-01"],["2012-05","1,043900","2013-01"],["2012-06","1,038200","2013-01"],["2012-07","1,035500","2013-01"],["2012-08","1,031100","2013-01"],["2012-09","1,026500","2013-01"],["2012-10","1,020000","2013-01"],["2012-11","1,012800","2013-01"],["2012-12","1,007400","2013-01"],["2013-01","1,055600","2014-01"],["2013-02","1,046000","2014-01"],["2013-03","1,040600","2014-01"],["2013-04","1,034400","2014-01"],["2013-05","1,028300","2014-01"],["2013-06","1,024700","2014-01"],["2013-07","1,021900","2014-01"],["2013-08","1,023200","2014-01"],["2013-09","1,021600","2014-01"],["2013-10","1,018800","2014-01"],["2013-11","1,012600","2014-01"],["2013-12","1,007200","2014-01"],["2014-01","1,062300","2015-01"],["2014-02","1,055600","2015-01"],["2014-03","1,048900","2015-01"],["2014-04","1,040400","2015-01"],["2014-05","1,032300","2015-01"],["2014-06","1,026200","2015-01"],["2014-07","1,023500","2015-01"],["2014-08","1,022200","2015-01"],["2014-09","1,020400","2015-01"],["2014-10","1,015400","2015-01"],["2014-11","1,011500","2015-01"],["2014-12","1,006200","2015-01"],["2015-01","1,112800","2016-01"],["2015-02","1,096500","2016-01"],["2015-03","1,084000","2016-01"],["2015-04","1,067800","2016-01"],["2015-05","1,060300","2016-01"],["2015-06","1,049900","2016-01"],["2015-07","1,041900","2016-01"],["2015-08","1,035900","2016-01"],["2015-09","1,033300","2016-01"],["2015-10","1,028100","2016-01"],["2015-11","1,020200","2016-01"],["2015-12","1,009000","2016-01"],["2016-01","1,065800","2017-01"],["2016-02","1,049900","2017-01"],["2016-03","1,040100","2017-01"],["2016-04","1,035500","2017-01"],["2016-05","1,028900","2017-01"],["2016-06","1,018900","2017-01"],["2016-07","1,014200","2017-01"],["2016-08","1,007700","2017-01"],["2016-09","1,004600","2017-01"],["2016-10","1,003800","2017-01"],["2016-11","1,002100","2017-01"],["2016-12","1,001400","2017-01"],["2017-01","1,020700","2018-01"],["2017-02","1,016400","2018-01"],["2017-03","1,014000","2018-01"],["2017-04","1,010700","2018-01"],["2017-05","1,009900","2018-01"],["2017-06","1,006300","2018-01"],["2017-07","1,009300","2018-01"],["2017-08","1,007600","2018-01"],["2017-09","1,007900","2018-01"],["2017-10","1,008100","2018-01"],["2017-11","1,004400","2018-01"],["2017-12","1,002600","2018-01"],["2018-01","1,034300","2019-01"],["2018-02","1,032000","2019-01"],["2018-03","1,030100","2019-01"],["2018-04","1,029400","2019-01"],["2018-05","1,027200","2019-01"],["2018-06","1,022800","2019-01"],["2018-07","1,008400","2019-01"],["2018-08","1,005900","2019-01"],["2018-09","1,005900","2019-01"],["2018-10","1,002900","2019-01"],["2018-11","1,000000","2019-01"],["2018-12","1,001400","2019-01"],["2019-01","1,044800","2020-01"],["2019-02","1,041100","2020-01"],["2019-03","1,035500","2020-01"],["2019-04","1,027600","2020-01"],["2019-05","1,021400","2020-01"],["2019-06","1,019900","2020-01"],["2019-07","1,019800","2020-01"],["2019-08","1,018800","2020-01"],["2019-09","1,017600","2020-01"],["2019-10","1,018100","2020-01"],["2019-11","1,017700","2020-01"],["2019-12","1,012200","2020-01"],["2020-01","1,054500","2021-01"],["2020-02","1,052500","2021-01"],["2020-03","1,050700","2021-01"],["2020-04","1,048800","2021-01"],["2020-05","1,051200","2021-01"],["2020-06","1,053900","2021-01"],["2020-07","1,050700","2021-01"],["2020-08","1,046100","2021-01"],["2020-09","1,042300","2021-01"],["2020-10","1,033400","2021-01"],["2020-11","1,024200","2021-01"],["2020-12","1,014600","2021-01"],["2021-01","1,101600","2022-01"],["2021-02","1,098600","2022-01"],["2021-03","1,089700","2022-01"],["2021-04","1,080400","2022-01"],["2021-05","1,076300","2022-01"],["2021-06","1,066100","2022-01"],["2021-07","1,059700","2022-01"],["2021-08","1,049000","2022-01"],["2021-09","1,039900","2022-01"],["2021-10","1,027500","2022-01"],["2021-11","1,015800","2022-01"],["2021-12","1,007300","2022-01"],["2022-01","1,059300","2023-01"],["2022-02","1,052300","2023-01"],["2022-03","1,041900","2023-01"],["2022-04","1,024300","2023-01"],["2022-05","1,013800","2023-01"],["2022-06","1,009300","2023-01"],["2022-07","1,003000","2023-01"],["2022-08","1,009100","2023-01"],["2022-09","1,012200","2023-01"],["2022-10","1,015500","2023-01"],["2022-11","1,010700","2023-01"],["2022-12","1,006900","2023-01"],["2023-01","1,037100","2024-01"],["2023-02","1,032300","2024-01"],["2023-03","1,024400","2024-01"],["2023-04","1,017900","2024-01"],["2023-05","1,012600","2024-01"],["2023-06","1,008900","2024-01"],["2023-07","1,009900","2024-01"],["2023-08","1,010800","2024-01"],["2023-09","1,008800","2024-01"],["2023-10","1,007700","2024-01"],["2023-11","1,006500","2024-01"],["2023-12","1,005500","2024-01"],["2024-01","1,047700","2025-01"],["2024-02","1,041700","2025-01"],["2024-03","1,033400","2025-01"],["2024-04","1,031400","2025-01"],["2024-05","1,027600","2025-01"],["2024-06","1,022900","2025-01"],["2024-07","1,020400","2025-01"],["2024-08","1,017700","2025-01"],["2024-09","1,019100","2025-01"],["2024-10","1,014300","2025-01"],["2024-11","1,008100","2025-01"],["2024-12","1,004800","2025-01"],["2025-01","1,039000","2026-01"],["2025-02","1,039000","2026-01"],["2025-03","1,023800","2026-01"],["2025-04","1,018600","2026-01"],["2025-05","1,013800","2026-01"],["2025-06","1,010200","2026-01"],["2025-07","1,007900","2026-01"],["2025-08","1,005800","2026-01"],["2025-09","1,007900","2026-01"],["2025-10","1,002700","2026-01"],["2025-11","1,002400","2026-01"],["2025-12","1,002100","2026-01"]],"integrais":[["1995-05","1,428572",null],["1996-05","1,150000",null],["1997-06","1,077600",null],["1998-06","1,048100",null],["1999-06","1,046100",null],["2000-06","1,058100",null],["2001-06","1,076600",null],["2002-06","1,092000",null],["2003-06","1,197100",null],["2004-05","1,045300",null],["2005-05","1,063550",null],["2006-04","1,050000",null],["2006-08","1,000096","2006-04"],["2007-04","1,033000",null],["2008-03","1,050000",null],["2009-02","1,059200",null],["2010-01","1,077200",null],["2011-01","1,064700",null],["2012-01","1,060800",null],["2013-01","1,062000",null],["2014-01","1,055600",null],["2015-01","1,062300",null],["2016-01","1,112800",null],["2017-01","1,065800",null],["2018-01","1,020700",null],["2019-01","1,034300",null],["2020-01","1,044800",null],["2021-01","1,054500",null],["2022-01","1,101600",null],["2023-01","1,059300",null],["2024-01","1,037100",null],["2025-01","1,047700",null],["2026-01","1,039000",null]],"correcao":{"1994-08":["1,060800","Portaria _____ nº ____, de ___/08/1994"],"1994-09":["1,054600","Portaria _____ nº ____, de ___/09/1994"],"1994-10":["1,015100","Portaria _____ nº ____, de ___/10/1994"],"1994-11":["1,018600","Portaria _____ nº ____, de ___/11/1994"],"1994-12":["1,032700","Portaria _____ nº ____, de ___/12/1994"],"1995-01":["1,021900","Portaria _____ nº ____, de ___/01/1995"],"1995-02":["1,016700","Portaria _____ nº ____, de ___/02/1995"],"1995-03":["1,009900","Portaria _____ nº ____, de ___/03/1995"],"1995-04":["1,014100","Portaria _____ nº ____, de ___/04/1995"],"1995-05":["1,019200","Portaria _____ nº ____, de ___/05/1995"],"1995-06":["1,025700","Portaria _____ nº ____, de ___/06/1995"],"1995-07":["1,018200","Portaria _____ nº ____, de ___/07/1995"],"1995-08":["1,024600","Portaria _____ nº ____, de ___/08/1995"],"1995-09":["1,010200","Portaria _____ nº ____, de ___/09/1995"],"1995-10":["1,011700","Portaria _____ nº ____, de ___/10/1995"],"1995-11":["1,014000","Portaria _____ nº ____, de ___/11/1995"],"1995-12":["1,015100","Portaria _____ nº ____, de ___/12/1995"],"1996-01":["1,016500","Portaria _____ nº ____, de ___/01/1996"],"1996-02":["1,014600","Portaria _____ nº ____, de ___/02/1996"],"1996-03":["1,007100","Portaria _____ nº ____, de ___/03/1996"],"1996-04":["1,002900","Portaria _____ nº ____, de ___/04/1996"],"1996-05":["1,007000","Portaria _____ nº ____, de ___/05/1996"],"1996-06":["1,016800","Portaria _____ nº ____, de ___/06/1996"],"1996-07":["1,012200","Portaria _____ nº ____, de ___/07/1996"],"1996-08":["1,010900","Portaria _____ nº ____, de ___/08/1996"],"1996-09":["1,000040","Portaria _____ nº ____, de ___/09/1996"],"1996-10":["1,001300","Portaria _____ nº ____, de ___/10/1996"],"1996-11":["1,002200","Portaria _____ nº ____, de ___/11/1996"],"1996-12":["1,002800","Portaria _____ nº ____, de ___/12/1996"],"1997-01":["1,008800","Portaria _____ nº ____, de ___/01/1997"],"1997-02":["1,015800","Portaria _____ nº ____, de ___/02/1997"],"1997-03":["1,004200","Portaria _____ nº ____, de ___/03/1997"],"1997-04":["1,011600","Portaria _____ nº ____, de ___/04/1997"],"1997-05":["1,005900","Portaria _____ nº ____, de ___/05/1997"],"1997-06":["1,003000","Portaria _____ nº ____, de ___/06/1997"],"1997-07":["1,007000","Portaria _____ nº ____, de ___/07/1997"],"1997-08":["1,000900","Portaria _____ nº ____, de ___/08/1997"],"1997-09":["1,000000","Portaria _____ nº ____, de ___/09/1997"],"1997-10":["1,005900","Portaria _____ nº ____, de ___/10/1997"],"1997-11":["1,003400","Portaria _____ nº ____, de ___/11/1997"],"1997-12":["1,008300","Portaria _____ nº ____, de ___/12/1997"],"1998-01":["1,006900","Portaria _____ nº ____, de ___/01/1998"],"1998-02":["1,008800","Portaria _____ nº ____, de ___/02/1998"],"1998-03":["1,000200","Portaria _____ nº ____, de ___/03/1998"],"1998-04":["1,002300","Portaria _____ nº ____, de ___/04/1998"],"1998-05":["1,000000","Portaria _____ nº ____, de ___/05/1998"],"1998-06":["1,002300","Portaria _____ nº ____, de ___/06/1998"],"1998-07":["1,002800","Portaria _____ nº ____, de ___/07/1998"],"1998-08":["1,000000","Portaria _____ nº ____, de ___/08/1998"],"1998-09":["1,000000","Portaria _____ nº ____, de ___/09/1998"],"1998-10":["1,000000","Portaria _____ nº ____, de ___/10/1998"],"1998-11":["1,000000","Portaria _____ nº ____, de ___/11/1998"],"1998-12":["1,000000","Portaria _____ nº ____, de ___/12/1998"],"1999-01":["1,009800","Portaria _____ nº ____, de ___/01/1999"],"1999-02":["1,011500","Portaria _____ nº ____, de ___/02/1999"],"1999-03":["1,044400","Portaria _____ nº ____, de ___/03/1999"],"1999-04":["1,019800","Portaria _____ nº ____, de ___/04/1999"],"1999-05":["1,000300","Portaria _____ nº ____, de ___/05/1999"],"1999-06":["1,000000","Portaria _____ nº ____, de ___/06/1999"],"1999-07":["1,010200","Portaria _____ nº ____, de ___/07/1999"],"1999-08":["1,015900","Portaria _____ nº ____, de ___/08/1999"],"1999-09":["1,014500","Portaria _____ nº ____, de ___/09/1999"],"1999-10":["1,014700","Portaria _____ nº ____, de ___/10/1999"],"1999-11":["1,018900","Portaria _____ nº ____, de ___/11/1999"],"1999-12":["1,025300","Portaria _____ nº ____, de ___/12/1999"],"2000-01":["1,012300","Portaria _____ nº ____, de ___/01/2000"],"2000-02":["1,010200","Portaria _____ nº ____, de ___/02/2000"],"2000-03":["1,001900","Portaria _____ nº ____, de ___/03/2000"],"2000-04":["1,001800","Portaria _____ nº ____, de ___/04/2000"],"2000-05":["1,001300","Portaria _____ nº ____, de ___/05/2000"],"2000-06":["1,006700","Portaria _____ nº ____, de ___/06/2000"],"2000-07":["1,009300","Portaria _____ nº ____, de ___/07/2000"],"2000-08":["1,022600","Portaria _____ nº ____, de ___/08/2000"],"2000-09":["1,018200","Portaria _____ nº ____, de ___/09/2000"],"2000-10":["1,006900","Portaria _____ nº ____, de ___/10/2000"],"2000-11":["1,003700","Portaria _____ nº ____, de ___/11/2000"],"2000-12":["1,003900","Portaria _____ nº ____, de ___/12/2000"],"2001-01":["1,007600","Portaria _____ nº ____, de ___/01/2001"],"2001-02":["1,004900","Portaria _____ nº ____, de ___/02/2001"],"2001-03":["1,003400","Portaria _____ nº ____, de ___/03/2001"],"2001-04":["1,008000","Portaria _____ nº ____, de ___/04/2001"],"2001-05":["1,011300","Portaria _____ nº ____, de ___/05/2001"],"2001-06":["1,004400","Portaria _____ nº ____, de ___/06/2001"],"2001-07":["1,014600","Portaria _____ nº ____, de ___/07/2001"],"2001-08":["1,016200","Portaria _____ nº ____, de ___/08/2001"],"2001-09":["1,009000","Portaria _____ nº ____, de ___/09/2001"],"2001-10":["1,003800","Portaria _____ nº ____, de ___/10/2001"],"2001-11":["1,014500","Portaria _____ nº ____, de ___/11/2001"],"2001-12":["1,007600","Portaria _____ nº ____, de ___/12/2001"],"2002-01":["1,001800","Portaria _____ nº ____, de ___/01/2002"],"2002-02":["1,001900","Portaria _____ nº ____, de ___/02/2002"],"2002-03":["1,001800","Portaria _____ nº ____, de ___/03/2002"],"2002-04":["1,001100","Portaria _____ nº ____, de ___/04/2002"],"2002-05":["1,007000","Portaria _____ nº ____, de ___/05/2002"],"2002-06":["1,011100","Portaria _____ nº ____, de ___/06/2002"],"2002-07":["1,017400","Portaria _____ nº ____, de ___/07/2002"],"2002-08":["1,020500","Portaria _____ nº ____, de ___/08/2002"],"2002-09":["1,023600","Portaria _____ nº ____, de ___/09/2002"],"2002-10":["1,026400","Portaria _____ nº ____, de ___/10/2002"],"2002-11":["1,042100","Portaria _____ nº ____, de ___/11/2002"],"2002-12":["1,058400","Portaria _____ nº ____, de ___/12/2002"],"2003-01":["1,027000","Portaria _____ nº ____, de ___/01/2003"],"2003-02":["1,021700","Portaria _____ nº ____, de ___/02/2003"],"2003-03":["1,015900","Portaria _____ nº ____, de ___/03/2003"],"2003-04":["1,016600","Portaria _____ nº ____, de ___/04/2003"],"2003-05":["1,004100","Portaria _____ nº ____, de ___/05/2003"],"2003-06":["0,993300","Portaria _____ nº ____, de ___/06/2003"],"2003-07":["0,993000","Portaria _____ nº ____, de ___/07/2003"],"2003-08":["0,998000","Portaria _____ nº ____, de ___/08/2003"],"2003-09":["1,006200","Portaria _____ nº ____, de ___/09/2003"],"2003-10":["1,010500","Portaria _____ nº ____, de ___/10/2003"],"2003-11":["1,004400","Portaria _____ nº ____, de ___/11/2003"],"2003-12":["1,004800","Portaria _____ nº ____, de ___/12/2003"],"2004-01":["1,005400","Portaria _____ nº ____, de ___/01/2004"],"2004-02":["1,008300","Portaria _____ nº ____, de ___/02/2004"],"2004-03":["1,003900","Portaria _____ nº ____, de ___/03/2004"],"2004-04":["1,005700","Portaria _____ nº ____, de ___/04/2004"],"2004-05":["1,004100","Portaria _____ nº ____, de ___/05/2004"],"2004-06":["1,004000","Portaria _____ nº ____, de ___/06/2004"],"2004-07":["1,005000","Portaria _____ nº ____, de ___/07/2004"],"2004-08":["1,007300","Portaria _____ nº ____, de ___/08/2004"],"2004-09":["1,005000","Portaria _____ nº ____, de ___/09/2004"],"2004-10":["1,001700","Portaria _____ nº ____, de ___/10/2004"],"2004-11":["1,001700","Portaria _____ nº ____, de ___/11/2004"],"2004-12":["1,004400","Portaria _____ nº ____, de ___/12/2004"],"2005-01":["1,008600","Portaria _____ nº ____, de ___/01/2005"],"2005-02":["1,005700","Portaria _____ nº ____, de ___/02/2005"],"2005-03":["1,004400","Portaria _____ nº ____, de ___/03/2005"],"2005-04":["1,007300","Portaria _____ nº ____, de ___/04/2005"],"2005-05":["1,009100","Portaria _____ nº ____, de ___/05/2005"],"2005-06":["1,007000","Portaria _____ nº ____, de ___/06/2005"],"2005-07":["0,998900","Portaria _____ nº ____, de ___/07/2005"],"2005-08":["1,000300","Portaria _____ nº ____, de ___/08/2005"],"2005-09":["1,000000","Portaria _____ nº ____, de ___/09/2005"],"2005-10":["1,001500","Portaria _____ nº ____, de ___/10/2005"],"2005-11":["1,005800","Portaria _____ nº ____, de ___/11/2005"],"2005-12":["1,005400","Portaria _____ nº ____, de ___/12/2005"],"2006-01":["1,004000","Portaria _____ nº ____, de ___/01/2006"],"2006-02":["1,003800","Portaria _____ nº ____, de ___/02/2006"],"2006-03":["1,002300","Portaria _____ nº ____, de ___/03/2006"],"2006-04":["1,002700","Portaria _____ nº ____, de ___/04/2006"],"2006-05":["1,001200","Portaria _____ nº ____, de ___/05/2006"],"2006-06":["1,001300","Portaria _____ nº ____, de ___/06/2006"],"2006-07":["0,999300","Portaria _____ nº ____, de ___/07/2006"],"2006-08":["1,001100","Portaria _____ nº ____, de ___/08/2006"],"2006-09":["0,999800","Portaria _____ nº ____, de ___/09/2006"],"2006-10":["1,001600","Portaria _____ nº ____, de ___/10/2006"],"2006-11":["1,004300","Portaria _____ nº ____, de ___/11/2006"],"2006-12":["1,004200","Portaria _____ nº ____, de ___/12/2006"],"2007-01":["1,006200","Portaria _____ nº ____, de ___/01/2007"],"2007-02":["1,004900","Portaria _____ nº ____, de ___/02/2007"],"2007-03":["1,004200","Portaria _____ nº ____, de ___/03/2007"],"2007-04":["1,004400","Portaria _____ nº ____, de ___/04/2007"],"2007-05":["1,002600","Portaria _____ nº ____, de ___/05/2007"],"2007-06":["1,002600","Portaria _____ nº ____, de ___/06/2007"],"2007-07":["1,003100","Portaria _____ nº ____, de ___/07/2007"],"2007-08":["1,003200","Portaria _____ nº ____, de ___/08/2007"],"2007-09":["1,005900","Portaria _____ nº ____, de ___/09/2007"],"2007-10":["1,002500","Portaria _____ nº ____, de ___/10/2007"],"2007-11":["1,003000","Portaria _____ nº ____, de ___/11/2007"],"2007-12":["1,004300","Portaria _____ nº ____, de ___/12/2007"],"2008-01":["1,009700","Portaria _____ nº ____, de ___/01/2008"],"2008-02":["1,006900","Portaria _____ nº ____, de ___/02/2008"],"2008-03":["1,005100","Portaria _____ nº ____, de ___/03/2008"],"2008-04":["1,005100","Portaria _____ nº ____, de ___/04/2008"],"2008-05":["1,006400","Portaria _____ nº ____, de ___/05/2008"],"2008-06":["1,009600","Portaria _____ nº ____, de ___/06/2008"],"2008-07":["1,009100","Portaria _____ nº ____, de ___/07/2008"],"2008-08":["1,005800","Portaria _____ nº ____, de ___/08/2008"],"2008-09":["1,002100","Portaria _____ nº ____, de ___/09/2008"],"2008-10":["1,001500","Portaria _____ nº ____, de ___/10/2008"],"2008-11":["1,005000","Portaria _____ nº ____, de ___/11/2008"],"2008-12":["1,003800","Portaria _____ nº ____, de ___/12/2008"],"2009-01":["1,002900","Portaria _____ nº ____, de ___/01/2009"],"2009-02":["1,006400","Portaria _____ nº ____, de ___/02/2009"],"2009-03":["1,003100","Portaria _____ nº ____, de ___/03/2009"],"2009-04":["1,002000","Portaria _____ nº ____, de ___/04/2009"],"2009-05":["1,005500","Portaria _____ nº ____, de ___/05/2009"],"2009-06":["1,006000","Portaria _____ nº ____, de ___/06/2009"],"2009-07":["1,004200","Portaria _____ nº ____, de ___/07/2009"],"2009-08":["1,002300","Portaria _____ nº ____, de ___/08/2009"],"2009-09":["1,000800","Portaria _____ nº ____, de ___/09/2009"],"2009-10":["1,001600","Portaria _____ nº ____, de ___/10/2009"],"2009-11":["1,002400","Portaria _____ nº ____, de ___/11/2009"],"2009-12":["1,003700","Portaria _____ nº ____, de ___/12/2009"],"2010-01":["1,002400","Portaria _____ nº ____, de ___/01/2010"],"2010-02":["1,008800","Portaria _____ nº ____, de ___/02/2010"],"2010-03":["1,007000","Portaria _____ nº ____, de ___/03/2010"],"2010-04":["1,007100","Portaria _____ nº ____, de ___/04/2010"],"2010-05":["1,007300","Portaria _____ nº ____, de ___/05/2010"],"2010-06":["1,004300","Portaria _____ nº ____, de ___/06/2010"],"2010-07":["0,998900","Portaria _____ nº ____, de ___/07/2010"],"2010-08":["0,999300","Portaria _____ nº ____, de ___/08/2010"],"2010-09":["0,999300","Portaria _____ nº ____, de ___/09/2010"],"2010-10":["1,005400","Portaria _____ nº ____, de ___/10/2010"],"2010-11":["1,009200","Portaria _____ nº ____, de ___/11/2010"],"2010-12":["1,010300","Portaria _____ nº ____, de ___/12/2010"],"2011-01":["1,006000","Portaria _____ nº ____, de ___/01/2011"],"2011-02":["1,009400","Portaria _____ nº ____, de ___/02/2011"],"2011-03":["1,005400","Portaria _____ nº ____, de ___/03/2011"],"2011-04":["1,006600","Portaria _____ nº ____, de ___/04/2011"],"2011-05":["1,007200","Portaria _____ nº ____, de ___/05/2011"],"2011-06":["1,005700","Portaria _____ nº ____, de ___/06/2011"],"2011-07":["1,002200","Portaria _____ nº ____, de ___/07/2011"],"2011-08":["1,000000","Portaria _____ nº ____, de ___/08/2011"],"2011-09":["1,004200","Portaria _____ nº ____, de ___/09/2011"],"2011-10":["1,004500","Portaria _____ nº ____, de ___/10/2011"],"2011-11":["1,003200","Portaria _____ nº ____, de ___/11/2011"],"2011-12":["1,005700","Portaria _____ nº ____, de ___/12/2011"],"2012-01":["1,005100","Portaria _____ nº ____, de ___/01/2012"],"2012-02":["1,005100","Portaria _____ nº ____, de ___/02/2012"],"2012-03":["1,003900","Portaria _____ nº ____, de ___/03/2012"],"2012-04":["1,001800","Portaria _____ nº ____, de ___/04/2012"],"2012-05":["1,006400","Portaria _____ nº ____, de ___/05/2012"],"2012-06":["1,005500","Portaria _____ nº ____, de ___/06/2012"],"2012-07":["1,002600","Portaria _____ nº ____, de ___/07/2012"],"2012-08":["1,004300","Portaria _____ nº ____, de ___/08/2012"],"2012-09":["1,004500","Portaria _____ nº ____, de ___/09/2012"],"2012-10":["1,006300","Portaria _____ nº ____, de ___/10/2012"],"2012-11":["1,007100","Portaria _____ nº ____, de ___/11/2012"],"2012-12":["1,005400","Portaria _____ nº ____, de ___/12/2012"],"2013-01":["1,007400","Portaria _____ nº ____, de ___/01/2013"],"2013-02":["1,009200","Portaria _____ nº ____, de ___/02/2013"],"2013-03":["1,005200","Portaria _____ nº ____, de ___/03/2013"],"2013-04":["1,006000","Portaria _____ nº ____, de ___/04/2013"],"2013-05":["1,005900","Portaria _____ nº ____, de ___/05/2013"],"2013-06":["1,003500","Portaria _____ nº ____, de ___/06/2013"],"2013-07":["1,002800","Portaria _____ nº ____, de ___/07/2013"],"2013-08":["0,998700","Portaria _____ nº ____, de ___/08/2013"],"2013-09":["1,001600","Portaria _____ nº ____, de ___/09/2013"],"2013-10":["1,002700","Portaria _____ nº ____, de ___/10/2013"],"2013-11":["1,006100","Portaria _____ nº ____, de ___/11/2013"],"2013-12":["1,005400","Portaria _____ nº ____, de ___/12/2013"],"2014-01":["1,007200","Portaria _____ nº ____, de ___/01/2014"],"2014-02":["1,006300","Portaria _____ nº ____, de ___/02/2014"],"2014-03":["1,006400","Portaria _____ nº ____, de ___/03/2014"],"2014-04":["1,008200","Portaria _____ nº ____, de ___/04/2014"],"2014-05":["1,007800","Portaria _____ nº ____, de ___/05/2014"],"2014-06":["1,006000","Portaria _____ nº ____, de ___/06/2014"],"2014-07":["1,002600","Portaria _____ nº ____, de ___/07/2014"],"2014-08":["1,001300","Portaria _____ nº ____, de ___/08/2014"],"2014-09":["1,001800","Portaria _____ nº ____, de ___/09/2014"],"2014-10":["1,004900","Portaria _____ nº ____, de ___/10/2014"],"2014-11":["1,003800","Portaria _____ nº ____, de ___/11/2014"],"2014-12":["1,005300","Portaria _____ nº ____, de ___/12/2014"],"2015-01":["1,006200","Portaria _____ nº ____, de ___/01/2015"],"2015-02":["1,014800","Portaria _____ nº ____, de ___/02/2015"],"2015-03":["1,011600","Portaria _____ nº ____, de ___/03/2015"],"2015-04":["1,015100","Portaria _____ nº ____, de ___/04/2015"],"2015-05":["1,007100","Portaria _____ nº ____, de ___/05/2015"],"2015-06":["1,009900","Portaria _____ nº ____, de ___/06/2015"],"2015-07":["1,007700","Portaria _____ nº ____, de ___/07/2015"],"2015-08":["1,005800","Portaria _____ nº ____, de ___/08/2015"],"2015-09":["1,002500","Portaria _____ nº ____, de ___/09/2015"],"2015-10":["1,005100","Portaria _____ nº ____, de ___/10/2015"],"2015-11":["1,007700","Portaria _____ nº ____, de ___/11/2015"],"2015-12":["1,011100","Portaria _____ nº ____, de ___/12/2015"],"2016-01":["1,009000","Portaria _____ nº ____, de ___/01/2016"],"2016-02":["1,015100","Portaria _____ nº ____, de ___/02/2016"],"2016-03":["1,009500","Portaria _____ nº ____, de ___/03/2016"],"2016-04":["1,004400","Portaria _____ nº ____, de ___/04/2016"],"2016-05":["1,006400","Portaria _____ nº ____, de ___/05/2016"],"2016-06":["1,009800","Portaria _____ nº ____, de ___/06/2016"],"2016-07":["1,004700","Portaria _____ nº ____, de ___/07/2016"],"2016-08":["1,006400","Portaria _____ nº ____, de ___/08/2016"],"2016-09":["1,003100","Portaria _____ nº ____, de ___/09/2016"],"2016-10":["1,000800","Portaria _____ nº ____, de ___/10/2016"],"2016-11":["1,001700","Portaria _____ nº ____, de ___/11/2016"],"2016-12":["1,000700","Portaria MF nº 462, de 16/12/2016"],"2017-01":["1,001400","Portaria MF/GM nº 19, de 13/01/2017"],"2017-02":["1,004200","Portaria MF nº 76, de 24/02/2017"],"2017-03":["1,002400","Portaria MF nº 83, de 20/03/2017"],"2017-04":["1,003200","Portaria MF nº 210, de 20/04/2017"],"2017-05":["1,000800","Portaria MF nº 229, de 19/05/2017"],"2017-06":["1,003600","Portaria MF nº 298, de 16/06/2017"],"2017-07":["0,997000","Portaria MF nº 358, de 20/07/2017"],"2017-08":["1,001700","Portaria MF nº 391, de 25/08/2017"],"2017-09":["0,999700","Portaria MF nº 419, de 27/09/2017"],"2017-10":["0,999800","Portaria MF nº 444, de 27/10/2017"],"2017-11":["1,003700","Portaria MF nº 515, de 29/11/2017"],"2017-12":["1,001800","Portaria MF nº 572, de 26/12/2017"],"2018-01":["1,002600","Portaria MF nº 33, de 26/01/2018"],"2018-02":["1,002300","Portaria nº 7/SP/MF, de 15/02/2018"],"2018-03":["1,001800","Portaria nº 9/SP/MF, de 14/03/2018"],"2018-04":["1,000700","Portaria MF nº 14, de 13/04/2018"],"2018-05":["1,002100","Portaria SP/MF nº 18, de 10/05/2018"],"2018-06":["1,004300","Portaria SP/MF nº 24, de 08/06/2018"],"2018-07":["1,014300","Portaria SP/MF nº 27, de 09/07/2018"],"2018-08":["1,002500","Portaria SP/MF nº 30, de 09/08/2018"],"2018-09":["1,000000","Portaria SP/MF nº 34, de 06/09/2018"],"2018-10":["1,003000","Portaria SP/MF nº 37, de 05/10/2018"],"2018-11":["1,004000","Portaria SP/MF nº 41, de 08/11/2018"],"2018-12":["0,997500","Portaria SP/MF nº 44, de 07/12/2018"],"2019-01":["1,001400","Portaria SP/ME nº 1, de 11/01/2019"],"2019-02":["1,003600","Portaria SP/ME nº 4, de 08/02/2019"],"2019-03":["1,005400","Portaria SP/ME nº 7, de 12/03/2019"],"2019-04":["1,007700","Portaria SP/ME nº 209, de 10/04/2019"],"2019-05":["1,006000","Portaria SP/SEPT/ME nº 503, de 10/05/2019"],"2019-06":["1,001500","Portaria SEPRT/ME nº 585, de 11/06/2019"],"2019-07":["1,000100","Portaria SEPRT/ME nº 773, de 10/07/2019"],"2019-08":["1,001000","Portaria SEPRT/ME nº 995, de 12/08/2019"],"2019-09":["1,001200","Portaria SEPRT/ME nº 1.010, de 09/09/2019"],"2019-10":["0,999500","Portaria SEPRT/ME nº 1.144, de 15/10/2019"],"2019-11":["1,000400","Portaria SEPRT/ME nº 1.289, de 11/11/2019"],"2019-12":["1,005400","Portaria SEPRT/ME nº 1.406, de 16/12/2019"],"2020-01":["1,012200","Portaria SEPRT/ME nº 918, de 13/01/2020"],"2020-02":["1,001900","Portaria SEPRT/ME nº 3.680, de 10/02/2020"],"2020-03":["1,001700","Portaria SEPRT/ME nº 7.445, de 13/03/2020"],"2020-04":["1,001800","Portaria SEPRT/ME nº 9.638, de 09/04/2020"],"2020-05":["0,997700","Portaria SEPRT/ME nº 11.901, de 11/05/2020"],"2020-06":["0,997500","Portaria SEPRT/ME nº 14.088, de 10/06/2020"],"2020-07":["1,003000","Portaria SEPRT/ME nº 16.382, de 10/07/2020"],"2020-08":["1,004400","Portaria SEPRT/ME nº 18.791, de 07/08/2020"],"2020-09":["1,003600","Portaria SEPRT/ME nº 20.603, de 09/09/2020"],"2020-10":["1,008700","Portaria SEPRT/ME nº 22.217, de 09/10/2020"],"2020-11":["1,008900","Portaria SEPRT/ME nº 23.231, de 06/11/2020"],"2020-12":["1,009500","Portaria SEPRT/ME nº 24.782, de 08/12/2020"],"2021-01":["1,014600","Portaria SEPRT/ME nº 614, de 13/01/2021"],"2021-02":["1,002700","Portaria SEPRT/ME nº 1.632, de 10/02/2021"],"2021-03":["1,008200","Portaria SEPRT/ME nº 3.010, de 12/03/2021"],"2021-04":["1,008600","Portaria SEPRT/ME nº 4.094, de 09/04/2021"],"2021-05":["1,003800","Portaria SEPRT/ME nº 5.606, de 11/05/2021"],"2021-06":["1,009600","Portaria SEPRT/ME nº 6.602, de 10/06/2021"],"2021-07":["1,006000","Portaria SEPRT/ME nº 8.328, de 09/07/2021"],"2021-08":["1,010200","Portaria MTP nº 43, de 12/08/2021"],"2021-09":["1,008800","Portaria SE/MTP nº 228, de 09/09/2021"],"2021-10":["1,012000","Portaria SE/MTP nº 445, de 13/10/2021"],"2021-11":["1,011600","Portaria SE/MTP nº 716, de 11/11/2021"],"2021-12":["1,008400","Portaria SE/MTP nº 912, de 10/12/2021"],"2022-01":["1,007300","Portaria SE/MTP nº 69, de 12/01/2022"],"2022-02":["1,006700","Portaria SE/MTP nº 272, de 10/02/2022"],"2022-03":["1,010000","Portaria SE/MTP nº 587, de 14/03/2022"],"2022-04":["1,017100","Portaria SE/MTP nº 761, de 11/04/2022"],"2022-05":["1,010400","Portaria SE/MTP nº 1.049, de 12/05/2022"],"2022-06":["1,004500","Portaria MTP nº 1.625, de 09/06/2022"],"2022-07":["1,006200","Portaria SE/MTP nº 1.938, de 11/07/2022"],"2022-08":["0,994000","Portaria SE/MTP nº 2.460, de 10/08/2022"],"2022-09":["0,996900","Portaria SE/MTP nº 2.847, de 12/09/2022"],"2022-10":["0,996800","Portaria SE/MTP nº 3.353, de 14/10/2022"],"2022-11":["1,004700","Portaria SE/MTP nº 3.735, de 10/11/2022"],"2022-12":["1,003800","Portaria SE/MTP nº 4.071, de 13/12/2022"],"2023-01":["1,006900","Portaria MPS nº 55, de 11/01/2023"],"2023-02":["1,004600","Portaria MPS nº 258, de 09/02/2023"],"2023-03":["1,007700","Portaria MPS nº 593, de 13/03/2023"],"2023-04":["1,006400","Portaria MPS nº 1.121, de 13/04/2023"],"2023-05":["1,005300","Portaria MPS nº 1.612, de 15/05/2023"],"2023-06":["1,003600","Portaria MPS nº 2.109, de 12/06/2023"],"2023-07":["0,999000","Portaria MPS nº 2.468, de 13/07/2023"],"2023-08":["0,999100","Portaria MPS nº 3.170, de 22/08/2023"],"2023-09":["1,002000","Portaria MPS nº 204, de 13/09/2023"],"2023-10":["1,001100","Portaria MPS nº 501, de 11/10/2023"],"2023-11":["1,001200","Portaria MPS nº 740, de 14/11/2023"],"2023-12":["1,001000","Portaria MPS nº 904, de 14/12/2023"],"2024-01":["1,005500","Portaria MPS nº 51, de 11/01/2024"],"2024-02":["1,005700","Portaria MPS nº 380, de 14/02/2024"],"2024-03":["1,008100","Portaria MPS nº 746, de 13/03/2024"],"2024-04":["1,001900","Portaria MPS nº 1.153, de 15/04/2024"],"2024-05":["1,003700","Portaria MPS nº 1.445, de 10/05/2024"],"2024-06":["1,004600","Portaria MPS nº 1.869, de 12/06/2024"],"2024-07":["1,002500","Portaria MPS nº 2.230, de 15/07/2024"],"2024-08":["1,002600","Portaria MPS nº 2.536, de 12/08/2024"],"2024-09":["0,998600","Portaria MPS nº 2.983, de 11/09/2024"],"2024-10":["1,004800","Portaria MPS nº 3.255, de 09/10/2024"],"2024-11":["1,006100","Portaria MPS nº 3.569, de 12/11/2024"],"2024-12":["1,003300","Portaria MPS nº 3.880, de 11/12/2024"],"2025-01":["1,004800","Portaria MPS nº 57, de 10/01/2025"],"2025-02":["1,000000","Portaria MPS nº 397, de 12/02/2025"],"2025-03":["1,014800","Portaria MPS nº 640, de 13/03/2025"],"2025-04":["1,005100","Portaria MPS nº 1.036, de 16/04/2025"],"2025-05":["1,004800","Portaria MPS nº 1.124, de 09/05/2025"],"2025-06":["1,003500","Portaria MPS nº 1.282, de 16/06/2025"],"2025-07":["1,002300","Portaria MPS nº 1.448, de 14/07/2025"],"2025-08":["1,002100","Portaria MPS nº 1.643, de 14/08/2025"],"2025-09":["0,997900","Portaria MPS nº 1.814, de 10/09/2025"],"2025-10":["1,005200","Portaria MPS nº 2.002, de 13/10/2025"],"2025-11":["1,000300","Portaria MPS nº 2.252, de 11/11/2025"],"2025-12":["1,000300","Portaria MPS nº 2.511, de 11/12/2025"],"2026-01":["1,002100","Portaria MPS nº 79, de 13/01/2026"],"2026-02":["1,003900","Portaria MPS nº 278, de 10/02/2026"],"2026-03":["1,005600","Portaria MPS nº 431, de 13/03/2026"],"2026-04":["1,009100","Portaria MPS nº 652, de 14/04/2026"],"2026-05":["1,008100","Portaria MPS nº 822, de 14/05/2026"],"2026-06":["1,006500","Portaria MPS nº 992, de 12/06/2026"],"2026-07":["1,001400","Portaria MPS nº 1.092, de 13/07/2026"],"2026-08":["0,999900","Portaria MPS nº 1.234, de 12/08/2026"],"2026-09":["0,996800","Portaria MPS nº 1.344, de 14/09/2026"],"2026-10":["1,008200","Portaria MPS nº 1.458, de 09/10/2026"],"2026-11":["1,002200","Portaria MPS nº 1.624, de 12/11/2026"]},"mes13":{"2020":5,"2021":6,"2022":5,"2023":6,"2024":5,"2025":5,"2026":5},"adiant13":{"2006":8,"2007":8,"2008":8,"2009":8,"2010":8,"2011":8,"2012":8,"2013":8,"2014":8,"2015":9,"2016":8,"2017":8,"2018":8,"2019":8,"2020":4,"2021":5,"2022":4,"2023":5,"2024":4,"2025":4,"2026":4},"sha":"05217faf10431283abce8f87223977dbee579c974b7c920689a2aaabdea05318"};
+
+
+// Planilhas oficiais (art. 175 do RPS) que já vêm no programa.
+// Cada fator corrige a competência anterior ao mês da linha. Valores em milionésimos, a partir de 07/1994.
+TABELAS.oficiais = {'2026-11': {ref: '2026-11', portaria: 'Portaria MPS Nº 1.624, de 12 de novembro de 2026',
+  arquivo: 'fatores_de_atualizacao_11_2026_art_175.xlsx', sha: '52f3212961eb6d98de1e6c110b76d12d24081c2ab1ae49c5c861891c385f604e', inicio: '1994-07',
+  fatores: [12055793, 11364813, 10776415, 10616114, 10422262, 10092244, 9875967, 9713738, 9618522, 9484788, 9306112, 9072930, 8910754, 8696812, 8609004, 8509440, 8391950, 8267125, 8132925, 8015898, 7959385, 7936369, 7881201, 7750989, 7657563, 7574991, 7574692, 7564865, 7548249, 7527172, 7461518, 7345457, 7314732, 7230856, 7188443, 7166941, 7117124, 7110722, 7110722, 7069020, 7045065, 6987070, 6939192, 6878651, 6877287, 6861502, 6861502, 6845757, 6826644, 6826644, 6826644, 6826644, 6826644, 6826644, 6760386, 6683528, 6399398, 6275151, 6273265, 6273265, 6209921, 6112734, 6025365, 5938067, 5827930, 5684120, 5615055, 5558362, 5547814, 5537845, 5530658, 5493854, 5443229, 5322929, 5227785, 5191952, 5172814, 5152724, 5113864, 5088927, 5071678, 5031426, 4975213, 4953419, 4882138, 4804306, 4761452, 4743426, 4675634, 4640366, 4632021, 4623245, 4614937, 4609865, 4577819, 4527560, 4450135, 4360736, 4260198, 4150612, 3982935, 3763166, 3664236, 3586406, 3530282, 3472641, 3458450, 3481781, 3506328, 3513351, 3491698, 3455417, 3440283, 3423844, 3405458, 3377428, 3364304, 3345241, 3331577, 3318301, 3301808, 3277873, 3261562, 3256032, 3250503, 3236258, 3208663, 3190480, 3176505, 3153478, 3125043, 3103319, 3106737, 3105806, 3105806, 3101153, 3083277, 3066710, 3054497, 3042933, 3035954, 3027773, 3024143, 3020221, 3022330, 3019016, 3019613, 3014797, 3001884, 2989330, 2970908, 2956430, 2944062, 2931158, 2923560, 2915974, 2906971, 2897693, 2880698, 2873518, 2864926, 2852650, 2825241, 2805886, 2791648, 2777483, 2759821, 2733586, 2708933, 2693307, 2687660, 2683632, 2670285, 2660180, 2652494, 2635619, 2627474, 2622227, 2607895, 2592335, 2581488, 2575563, 2573504, 2569396, 2563243, 2553792, 2547670, 2525454, 2507897, 2490217, 2472171, 2461589, 2464300, 2466029, 2467760, 2454501, 2432119, 2407325, 2392971, 2370685, 2357952, 2342491, 2325739, 2312564, 2307484, 2307484, 2297830, 2287545, 2280247, 2267315, 2255825, 2244371, 2235647, 2231631, 2217452, 2205315, 2199591, 2190183, 2180364, 2166715, 2151443, 2139892, 2124164, 2104801, 2093911, 2081421, 2069213, 2061998, 2056242, 2058918, 2055628, 2050090, 2037670, 2026718, 2012227, 1999645, 1986922, 1970765, 1955502, 1943837, 1938795, 1936281, 1932800, 1923380, 1916100, 1905997, 1894254, 1866627, 1845222, 1817774, 1804955, 1787265, 1773613, 1763384, 1758979, 1750053, 1736685, 1717614, 1702299, 1676977, 1661194, 1653916, 1643401, 1627455, 1619837, 1609530, 1604564, 1603286, 1600554, 1599440, 1597207, 1590521, 1586716, 1581656, 1580397, 1574721, 1579459, 1576785, 1577250, 1577572, 1571752, 1568925, 1564865, 1561273, 1558463, 1557377, 1554105, 1547458, 1525641, 1521835, 1521835, 1517280, 1511240, 1515026, 1512910, 1507480, 1499381, 1487929, 1479053, 1476838, 1476687, 1475211, 1473440, 1474187, 1473592, 1465681, 1448015, 1445268, 1442813, 1440220, 1443540, 1447160, 1442830, 1436508, 1431353, 1419015, 1406493, 1393258, 1373212, 1369512, 1358372, 1346790, 1341695, 1328936, 1321011, 1307670, 1296268, 1280892, 1266205, 1255658, 1246558, 1238260, 1226005, 1205391, 1192982, 1187637, 1180321, 1187448, 1191138, 1194961, 1189369, 1184866, 1176748, 1171358, 1162411, 1155015, 1148929, 1144805, 1145952, 1146985, 1144694, 1143435, 1142068, 1140929, 1134685, 1128252, 1119188, 1117069, 1112947, 1107853, 1105091, 1102224, 1103770, 1098495, 1091837, 1088244, 1083044, 1083044, 1067251, 1061837, 1056761, 1053078, 1050663, 1048460, 1050667, 1045230, 1044917, 1044603, 1042415, 1038364, 1032582, 1023271, 1015049, 1008494, 1007084, 1007185, 1010418, 1002200]}};
+
+
+// Motor de cálculo. Dinheiro em centavos (BigInt). Datas 'AAAA-MM-DD', competências 'AAAA-MM'.
+const Motor = (T) => {
+  const num = c => Number(c.slice(0,4))*12 + Number(c.slice(5,7)) - 1;
+  const comp = n => `${Math.floor(n/12)}-${String(n%12+1).padStart(2,'0')}`;
+  const ultimo = c => new Date(Date.UTC(+c.slice(0,4), +c.slice(5,7), 0)).getUTCDate();
+  const dia = d => +d.slice(8,10);
+  const dec = s => BigInt(s.replace(/\./g,'').replace(',','')); // "1,005800" -> 1005800 ; "1.621,00" -> 162100
+  const M = 1000000n;
+  const primeiros = new Map(T.primeiros.map(p => [p[0], p]));
+  const exige = (v, msg) => { if (v === undefined) throw new Error(msg); return v; };
+  const br = c => c.slice(5) + '/' + c.slice(0,4);
+
+  const INICIO = '1994-07';            // primeiro mês das tabelas (início do Real)
+  const mil = s => { const [i, f = ''] = String(s).split(','); return BigInt(i + f.padEnd(6,'0')); }; // "1,0452" -> 1045200
+  // Regra de cada espécie
+  const assistencial = e => e === 87 || e === 88;                       // BPC: um salário mínimo, sem 13º
+  const piso = (e, dib) => e === 36 || e === 94 ? (dib >= '1994-04-15' ? 50n : 30n) : 100n; // % do salário mínimo
+
+  // renda (MR base e MR paga) em cada competência, até 'ate'.
+  // o.especie; o.conhecida = mês de uma renda já conhecida ('rmi' passa a ser essa renda);
+  // o.tetos = {inicial, ec20, ec41}: índices de reajuste do teto (texto "1,0000"), opcionais.
+  function rendas(dib, rmi, ate, o = {}) {
+    const dibC = dib.slice(0,7), e = o.especie, t = o.tetos || {}, mapa = new Map();
+    const tab = (nome, c, rotulo) => dec(exige(T[nome][c], `Não há ${rotulo} para ${br(c)}.`));
+    if (assistencial(e)) {
+      for (let n = num(dibC < INICIO ? INICIO : dibC); n <= num(ate); n++) { const c = comp(n), v = tab('sm', c, 'salário mínimo'); mapa.set(c, {base: v, paga: v, indice: null}); }
+      return mapa;
+    }
+    const rc = o.conhecida || dibC;
+    if (rc < INICIO) throw new Error('DIB anterior a 07/1994: informe uma renda conhecida e o mês dela.');
+    if (rc < dibC) throw new Error('O mês da renda conhecida é anterior à DIB.');
+    // reajustes anuais depois da DIB (o complementar só vale para quem já tinha o benefício)
+    const lista = T.integrais.filter(r => r[0] > dibC && (!r[2] || r[2] > dibC)).map(r => ({c: r[0], i: r[1]}));
+    if (lista.length && lista[0].c > rc) {   // o primeiro reajuste é proporcional ao mês de início
+      const p = exige(primeiros.get(dibC), `Não há índice do primeiro reajuste para início em ${br(dibC)}. Informe a renda de ${br(lista[0].c)} ou de mês posterior.`);
+      lista[0] = {c: p[2], i: p[1]};
+    }
+    if (t.ec20 && rc < '1998-12') lista.push({c: '1998-12', i: t.ec20, teto: 'EC 20/1998'});
+    if (t.ec41 && rc < '2004-01') lista.push({c: '2004-01', i: t.ec41, teto: 'EC 41/2003'});
+    const aplicar = new Map(lista.filter(r => r.c > rc).sort((a,b) => a.c < b.c ? -1 : 1).map(r => [r.c, r]));
+
+    // Ponto de partida pela MR base (o.mr = {c, valor}): a renda do mês da MR é a real; os meses anteriores
+    // saem dividindo pelos reajustes e os posteriores multiplicando. Se não der (MR no teto, anterior à DIB),
+    // segue pela RMI e informa o motivo em mapa.motivoMR.
+    let motivoMR = null;
+    const indicesMR = new Map();
+    { let primeiro = true; for (const [c, r] of aplicar) { let i = mil(r.i), d = M, rot = r.i;
+        if (primeiro && t.inicial) { i *= mil(t.inicial); d *= M; rot = `${r.i} × ${t.inicial}`; }
+        primeiro = false; indicesMR.set(c, {i, d, rot}); } }
+    const pelaMR = () => {
+      const mc = o.mr.c;
+      if (mc < dibC) { motivoMR = 'a competência da MR é anterior à DIB'; return null; }
+      let de = o.desde && o.desde < mc ? o.desde : mc;
+      if (de < dibC) de = dibC;
+      const bases = new Map([[mc, o.mr.valor]]); let aprox = false;
+      for (let n = num(mc); n > num(de); n--) {              // para trás: renda do mês n-1
+        const c = comp(n), x = indicesMR.get(c), b = bases.get(c);
+        if (T.teto[c] && b >= dec(T.teto[c])) { motivoMR = 'a renda está no teto e não dá para voltar pelos reajustes'; return null; }
+        if (x) {
+          const ant = (b * x.d + x.i - 1n) / x.i;           // menor renda que, reajustada, chega à MR
+          if (ant * x.i / x.d !== b) aprox = true;
+          bases.set(comp(n - 1), ant);
+        } else bases.set(comp(n - 1), b);
+      }
+      let b = o.mr.valor;
+      for (let n = num(mc) + 1; n <= num(ate); n++) {       // para frente
+        const c = comp(n), x = indicesMR.get(c);
+        if (x) b = b * x.i / x.d;
+        if (T.teto[c] && b > dec(T.teto[c])) b = dec(T.teto[c]);
+        bases.set(c, b);
+      }
+      let v = bases.get(comp(num(de)));                      // conferência: de volta para a frente, chega à MR?
+      for (let n = num(de) + 1; n <= num(mc); n++) { const x = indicesMR.get(comp(n)); if (x) v = v * x.i / x.d; }
+      if (v !== o.mr.valor) aprox = true;
+      const resultado = new Map();
+      for (let n = num(de); n <= num(ate); n++) {
+        const c = comp(n), baseC = bases.get(c), minimo = tab('sm', c, 'salário mínimo') * piso(e, dib) / 100n;
+        resultado.set(c, {base: baseC, paga: baseC < minimo ? minimo : baseC, indice: indicesMR.get(c)?.rot ?? null});
+      }
+      resultado.origem = 'mr'; resultado.aprox = aprox; resultado.motivoMR = null;
+      return resultado;
+    };
+    if (o.mr && !o.conhecida) { const r = pelaMR(); if (r) return r; }
+
+    let base = rmi, primeiro = true;
+    for (let n = num(rc); n <= num(ate); n++) {
+      const c = comp(n), r = aplicar.get(c); let indice = null;
+      if (r) {
+        let i = mil(r.i), d = M; indice = r.i;
+        if (primeiro && t.inicial) { i *= mil(t.inicial); d *= M; indice = `${r.i} × ${t.inicial}`; }
+        primeiro = false; base = base * i / d;
+      }
+      const teto = tab('teto', c, 'teto'), sm = tab('sm', c, 'salário mínimo');
+      if (base > teto) base = teto;
+      const minimo = sm * piso(e, dib) / 100n;
+      mapa.set(c, {base, paga: base < minimo ? minimo : base, indice});
+    }
+    mapa.origem = o.conhecida ? 'conhecida' : 'rmi'; mapa.motivoMR = motivoMR;
+    return mapa;
+  }
+
+  // Fator da competência c para correção até 'ate'.
+  // Havendo planilha oficial de 'ate', usa o fator dela (linha do mês seguinte à competência).
+  // Sem ela, multiplica os índices mensais do 2º mês seguinte até 'ate'.
+  function fator(c, ate) {
+    const of = T.oficiais && T.oficiais[ate];
+    if (of) {
+      const v = num(c) + 1 >= num(ate) ? 1000000 : exige(of.fatores[num(c) + 1 - num(of.inicio)], `A planilha oficial não tem o fator de ${c}.`);
+      return {n: BigInt(v), d: M, exibido: BigInt(v)};
+    }
+    let n = 1n, d = 1n;
+    for (let k = num(c)+2; k <= num(ate); k++) {
+      const i = exige(T.correcao[comp(k)], `Falta o índice de correção de ${comp(k)}.`);
+      n *= dec(i[0]); d *= M;
+    }
+    return {n, d, exibido: (n*M*2n + d) / (d*2n)};
+  }
+
+  // avos do 13º no ano; 'modo' trata o fim do mês
+  function avos(ano, desde, ate, modo) {
+    const a = desde > `${ano}-01-01` ? desde : `${ano}-01-01`, b = ate < `${ano}-12-31` ? ate : `${ano}-12-31`;
+    if (a > b) return 0;
+    let q = 0;
+    for (let n = num(a.slice(0,7)); n <= num(b.slice(0,7)); n++) {
+      const c = comp(n), i = c === a.slice(0,7) ? dia(a) : 1;
+      let f = c === b.slice(0,7) ? dia(b) : ultimo(c);
+      if (f === ultimo(c)) { if (modo === '30') f = 30; else if (modo !== 'corridos') f = Math.max(f, 30); }
+      if (f - i >= 14) q++;
+    }
+    return q;
+  }
+
+  // quando o fim do mês muda a contagem, diz qual das duas foi usada (a que dá mais avos)
+  const avisoContagem = (ano, usado, corridos) => `13º de ${ano}: contar o fim do mês em dias corridos ou como mês de 30 dias dá resultados diferentes. Foi usada a contagem ${usado === corridos ? 'em dias corridos' : 'de mês de 30 dias'} (${usado}/12); confira.`;
+
+  function mesPadrao13(ano, dip, ddb) {
+    let m = T.mes13[ano] ?? 11;
+    const md = dip && +dip.slice(0,4) === ano ? +dip.slice(5,7) : null;
+    if (md && m < md) m = md === 12 ? 12 : 11;
+    if (ddb && (+ddb.slice(0,4) > ano || (+ddb.slice(0,4) === ano && +ddb.slice(5,7) > m))) m = md === 12 ? 12 : 11;
+    return m;
+  }
+
+  // 13º no Complemento Negativo (consignação): avos pelo período indevido e até duas parcelas por ano.
+  // p.cn13 = {pagoInteiro: o 13º do último ano foi pago integralmente, meses: {ano: {p1, p2}} escolhidos na tela; p1 = 0 é parcela única}
+  function plano13(p) {
+    const ci = p.ini.slice(0,7), cf = p.fim.slice(0,7), anos = [];
+    for (let ano = +ci.slice(0,4); ano <= +cf.slice(0,4); ano++) {
+      const ultimoAno = ano === +cf.slice(0,4), inteiro = ultimoAno && !!p.cn13.pagoInteiro;
+      const ate = ultimoAno && !inteiro ? p.fim : `${ano}-12-31`, e = p.cn13.meses?.[ano] || {};
+      const p1 = e.p1 ?? T.adiant13[ano] ?? 0, p2 = e.p2 ?? T.mes13[ano] ?? 11;
+      const de = m => `${ano}-${String(m).padStart(2,'0')}`;
+      const parcelas = [...new Set([p1, p2].filter(x => x))].sort((a,b) => a - b).map(de);
+      const dentro = parcelas.filter(c => c >= ci && c <= cf);
+      let lanc, regra;
+      if (dentro.length === 2) { lanc = dentro; regra = 'duas'; }
+      else if (dentro.length === 1) { lanc = dentro; regra = parcelas.length === 1 ? 'unica' : 'uma'; }
+      else {
+        const menor = a => a.reduce((x,y) => x < y ? x : y), maior = a => a.reduce((x,y) => x > y ? x : y);
+        // período termina antes das parcelas: último mês; senão novembro, sem sair do período
+        const antes = cf < parcelas[0];
+        lanc = [antes ? menor([cf, de(12)]) : menor([maior([de(11), ci, de(1)]), cf, de(12)])];
+        regra = antes ? 'antes' : 'depois';
+      }
+      anos.push({ano, avos: avos(ano, p.ini13, ate), avos30: avos(ano, p.ini13, ate, '30'), avosCorridos: avos(ano, p.ini13, ate, 'corridos'), inteiro, p1, p2, parcelas, lanc, regra});
+    }
+    return anos;
+  }
+
+  function calcular(p) {
+    const avisos = [], linhas = [];
+    const ci = p.ini.slice(0,7), cf = p.fim.slice(0,7);
+    if (ci < INICIO) throw new Error('O período não pode começar antes de 07/1994.');
+    if (assistencial(p.especie)) p = {...p, paga13: false};
+    const mapa = rendas(p.dib, p.rmi, cf, {...p, desde: ci});
+    if (!mapa.has(ci)) throw new Error('O período começa antes do mês da renda conhecida.');
+    const cn = p.paga13 && p.cn13 ? plano13(p).filter(a => a.avos) : null, parcelas13 = new Map();
+    if (cn) for (const a of cn) {
+      // o valor do ano usa a renda do último mês de lançamento; com duas parcelas, metade em cada
+      const total = exige(mapa.get(a.lanc[a.lanc.length - 1]), `Não há renda para o 13º de ${a.ano}.`).paga * BigInt(a.avos) / 12n;
+      a.lanc.forEach((c, k) => parcelas13.set(c, {a13: a.avos, total13: total, parte: a.lanc.length === 2 ? k + 1 : 0,
+        v104: a.lanc.length === 1 ? total : k === 0 ? total / 2n : total - total / 2n}));
+    }
+    for (let n = num(ci); n <= num(cf); n++) {
+      const c = comp(n), r = mapa.get(c), ano = +c.slice(0,4), mes = +c.slice(5,7);
+      const i = c === ci ? dia(p.ini) : 1;
+      let f = c === cf ? dia(p.fim) : ultimo(c);
+      if (f === ultimo(c)) f = 30;
+      let dias = f - i + 1;
+      if (c === ci && dia(p.ini) === 31) {
+        dias = p.umDia ? 1 : 0;
+        avisos.push(`${c.slice(5)}/${ano}: o período começa no dia 31; ${p.umDia ? 'foi pago 1 dia' : 'o mês ficou sem valor'}.`);
+      }
+      const v101 = r.paga * BigInt(dias) / 30n;
+      let v104 = 0n, a13 = null, parte = 0, total13 = null;
+      if (parcelas13.has(c)) ({v104, a13, parte, total13} = parcelas13.get(c));
+      if (p.paga13 && !p.cn13) {
+        const normal = p.mes13[ano], incluiFim = c < cf || dia(p.fim) === ultimo(c) || p.cessa;
+        if (incluiFim && (mes === normal || (p.cessa && c === cf && mes < normal))) {
+          a13 = avos(ano, p.ini13, p.cessa ? p.fim : `${ano}-12-31`);
+          v104 = r.paga * BigInt(a13) / 12n;
+        }
+      }
+      const valor = v101 + v104, ft = fator(c, p.corr);
+      const cor = ft.n > ft.d ? valor * (ft.n - ft.d) / ft.d : 0n;
+      linhas.push({c, dias, renda: r.paga, indice: r.indice, v101, v104, a13, parte, total13, valor, fator: ft.exibido, cor, total: valor + cor});
+    }
+    if (cn) for (const a of cn) {
+      const m = c => br(c), fora = a.parcelas.map(m).join(' e ');
+      if (a.regra === 'uma') avisos.push(`13º de ${a.ano}: só uma das parcelas (${fora}) está no período; o valor foi lançado todo em ${m(a.lanc[0])}.`);
+      if (a.regra === 'depois' || a.regra === 'antes') avisos.push(`13º de ${a.ano}: parcelas (${fora}) fora do período; lançado em ${m(a.lanc[0])}.`);
+      if (!a.inteiro && a.avos30 !== a.avosCorridos) avisos.push(avisoContagem(a.ano, a.avos, a.avosCorridos));
+    }
+    if (p.paga13 && !p.cn13) for (let ano = +ci.slice(0,4); ano <= +cf.slice(0,4); ano++) {
+      const ate = p.cessa ? p.fim : `${ano}-12-31`;
+      const q = avos(ano, p.ini13, ate);
+      if (q && !linhas.some(l => +l.c.slice(0,4) === ano && l.a13 !== null))
+        avisos.push(`13º de ${ano} (${q}/12) não entrou: o mês de pagamento (${String(p.mes13[ano]).padStart(2,'0')}) está fora do período. Ajuste o mês, se for o caso.`);
+      if (avos(ano, p.ini13, ate, '30') !== avos(ano, p.ini13, ate, 'corridos'))
+        avisos.push(avisoContagem(ano, q, avos(ano, p.ini13, ate, 'corridos')));
+      if (T.adiant13[ano] && linhas.some(l => +l.c.slice(0,4) === ano))
+        avisos.push(`13º de ${ano}: houve calendário de adiantamento (mês ${String(T.adiant13[ano]).padStart(2,'0')}). Esta versão lança o 13º em um único mês; se houve adiantamento pago, confira no histórico de créditos.`);
+    }
+    const soma = k => linhas.reduce((s,l) => s + l[k], 0n);
+    return {linhas, avisos, totais: {v101: soma('v101'), v104: soma('v104'), valor: soma('valor'), cor: soma('cor'), total: soma('total')}};
+  }
+  // Situação do índice de correção frente à data de hoje (aviso na tela, não entra no cálculo).
+  // 'ultimo' é o mês da planilha oficial mais recente ('AAAA-MM'). A planilha do mês costuma sair até o dia 12.
+  const DIA_LIMITE_INDICE = 12;
+  function estadoIndice(ultimo, ano, mes, dia) {
+    const meses = num(`${ano}-${String(mes).padStart(2,'0')}`) - num(ultimo);   // meses desde a planilha mais recente
+    if (meses <= 0) return 'ok';
+    if (meses === 1) return dia <= DIA_LIMITE_INDICE ? 'aviso' : 'atrasado';     // mês seguinte: a planilha ainda pode sair
+    return 'atrasado';                                                          // dois meses ou mais: já deveria ter saído
+  }
+  return {calcular, plano13, rendas, assistencial, piso, avos, mesPadrao13, num, comp, ultimo, estadoIndice};
+};
+
+
+// Lê o texto copiado do SIBE. Extrai só o necessário ao cálculo.
+// Aceita o valor ao lado do nome do campo, na linha de baixo ou com vários campos na mesma linha.
+const Leitor = (() => {
+  const normaliza = t => t.normalize('NFC').replace(/\r\n?|\u2028|\u2029/g, '\n')
+    .replace(/[\u200b-\u200f\u2060\ufeff\u00ad]/g, '').replace(/[\u00a0\u1680\u2000-\u200a\u202f\u205f\u3000]/g, ' ');
+  const DATA = '(\\d{2}/\\d{2}/\\d{4})', VALOR = '(?:R\\$\\s*)?(\\d{1,3}(?:\\.\\d{3})*,\\d{2}|\\d+,\\d{2})(?!\\d)';
+  // Procura o rótulo e pega o valor logo depois dele.
+  // Se o valor está em outra linha, o rótulo precisa estar sozinho no começo da sua linha
+  // (evita pegar o valor de outro campo quando o texto vem em colunas).
+  function campo(t, rotulo, valor) {
+    const re = new RegExp('(?<![\\p{L}\\p{N}])' + rotulo + '(?![\\p{L}])([ \\t]*:?\\s*)' + valor, 'gu');
+    for (let m; (m = re.exec(t)); re.lastIndex = m.index + 1) {
+      const inicioLinha = t.slice(t.lastIndexOf('\n', m.index) + 1, m.index);
+      if (!m[1].includes('\n') || !inicioLinha.trim()) return m[2];
+    }
+    return '';
+  }
+  const iso = s => s ? s.split('/').reverse().join('-') : '';
+  const FIM_NOME = '(?=[ \\t]*\\n|[ \\t]*$|\\t| {2}| (?:CPF|NIT|Situação|Nome|Sexo|Data|Dados|Motivo|OL|Titular|Dependentes|Identidade|Espécie|Empregador)(?![\\p{L}]))';
+  function nome(t, rotulo) {
+    // só aceita o rótulo seguido de dois-pontos ou de quebra de linha/tabulação
+    return campo(t, rotulo + '(?=[ \\t]*[:\\n\\t])', "(?![^\\n\\t]*:[ \\t]*(?:\\n|$))([\\p{L}][\\p{L} .'’\\-]*?)(?![ \\t]*:)" + FIM_NOME).trim();
+  }
+  // "Índice de Reajuste Teto": até três índices separados por barra, na mesma linha ou na de baixo
+  function indicesTeto(t) {
+    const m = t.match(/[ÍI]ndice\s+(?:de\s+)?Reajuste\s+(?:do\s+)?Teto[ \t]*:?/iu);
+    if (!m) return {achou: false, indices: []};
+    const trecho = t.slice(m.index + m[0].length).replace(/^\s*\n/, '').split('\n')[0];
+    const r = trecho.match(/^[ \t]*(\d,\d{4,6}(?:[ \t]*\/[ \t]*\d,\d{4,6}){0,2})/);
+    return {achou: true, indices: r ? r[1].split('/').map(x => x.trim()) : [], vazio: !trecho.trim() || /^[ \t]*Grupo/i.test(trecho)};
+  }
+  function ler(texto, tela) {
+    const t = normaliza(texto);
+    if (!t.includes(`(${tela})`)) throw new Error(`O texto colado em ${tela} não parece ser essa tela (não encontrei "(${tela})").`);
+    const nb = t.match(/(?<![\p{L}])NB\s*:?\s*(\d{2})\s*\/\s*(\d[\d.\-]+)/u);
+    if (!nb) throw new Error(`Não encontrei a espécie e o número do benefício no topo da tela ${tela}.`);
+    const data = r => iso(campo(t, r, DATA));
+    const d = {especie: nb[1], nb: nb[2], dib: data('DIB'), dcb: data('DCB'), ddb: data('DDB')};
+    if (tela === 'INFBEN') {
+      const ac = campo(t, 'Acompanhante', '(Sim|SIM|Não|NÃO|Nao|NAO)(?![\\p{L}])');
+      Object.assign(d, {
+        nome: nome(t, 'Titular') || nome(t, 'Nome\\s+do\\s+Recebedor\\s*\\(\\s*Titular\\s*/\\s*RL\\s*\\)'),
+        mrBase: campo(t, 'MR\\s*\\.?\\s*Base', VALOR), compMr: campo(t, 'Competência\\s+do\\s+Último\\s+Cálculo', '(\\d{2}/\\d{4})'),
+        acompanhante: /^s/i.test(ac), achouAcompanhante: !!ac, acumulacao: /possui\s+acumula[çc][ãa]o/i.test(t)});
+    } else Object.assign(d, {dip: data('DIP\\s+Atual'), rmi: campo(t, 'Renda\\s+Mensal\\s+Inicial\\s*[-–—]\\s*RMI', VALOR), teto: indicesTeto(t)});
+    return d;
+  }
+  // Campos que deveriam ter vindo e não vieram
+  function faltantes(inf, con) {
+    return [[inf.nome,'Nome do segurado (INFBEN)'],[con.dib || inf.dib,'DIB'],[con.dip,'DIP Atual (CONBAS)'],[con.ddb || inf.ddb,'DDB'],
+      [con.rmi,'RMI (CONBAS)'],[inf.mrBase,'MR Base (INFBEN)'],[inf.compMr,'Competência do último cálculo (INFBEN)'],
+      [inf.achouAcompanhante,'Acompanhante (INFBEN)'],[inf.dcb || con.dcb,'DCB (normal se o benefício estiver ativo)']].filter(x => !x[0]).map(x => x[1]);
+  }
+  // Mostra só o formato das linhas: mantém os nomes dos campos e esconde todo o resto.
+  const ROTULOS = /(\(INFBEN\)|\(CONBAS\)|Nome\s+do\s+Recebedor\s*\(\s*Titular\s*\/\s*RL\s*\)|Competência\s+do\s+Último\s+Cálculo|Renda\s+Mensal\s+Inicial\s*[-–—]\s*RMI|DIP\s+Atual|MR\s*\.?\s*Base|MR\s*\.?\s*Paga|[ÍI]ndice\s+(?:de\s+)?Reajuste\s+(?:do\s+)?Teto|(?<![\p{L}])(?:Titular|Acompanhante|DIB|DDB|DCB|NB)(?![\p{L}]))/gu;
+  const mascara = s => s.replace(/\p{M}/gu, '').replace(/\p{L}+/gu, 'x').replace(/\p{N}/gu, '9');
+  const visivel = s => s.replace(/\t/g, '[TAB]').replace(/[^\S\n ]|[\u200b-\u200f\u2060\ufeff\u00ad]/g, c => `[U+${c.charCodeAt(0).toString(16).toUpperCase().padStart(4,'0')}]`);
+  function diagnostico(texto, tela) {
+    const linhas = texto.normalize('NFC').replace(/\r\n?/g, '\n').split('\n'), usar = new Set();
+    linhas.forEach((l, i) => { ROTULOS.lastIndex = 0; if (ROTULOS.test(normaliza(l))) [i, i+1, i+2].forEach(j => j < linhas.length && usar.add(j)); });
+    const saida = [...usar].sort((a,b) => a-b).map(i => {
+      const partes = linhas[i].split(ROTULOS);
+      return `${String(i+1).padStart(4)}| ` + visivel(partes.map((p, k) => k % 2 ? p : mascara(p)).join(''));
+    });
+    return `--- ${tela}: ${linhas.length} linhas ---\n` + (saida.join('\n') || 'nenhum nome de campo encontrado');
+  }
+  return {ler, faltantes, diagnostico};
+})();
+
+
+// Lê e confere a planilha oficial de fatores (xlsx), sem bibliotecas externas.
+const Planilha = (() => {
+  const MESES = ['janeiro','fevereiro','março','abril','maio','junho','julho','agosto','setembro','outubro','novembro','dezembro'];
+  const num = c => Number(c.slice(0,4))*12 + Number(c.slice(5,7)) - 1;
+  const comp = n => `${Math.floor(n/12)}-${String(n%12+1).padStart(2,'0')}`;
+  const br = c => c.slice(5) + '/' + c.slice(0,4);
+  const erro = m => { throw new Error(m); };
+
+  // um .xlsx é um arquivo zip com textos XML dentro
+  async function abreZip(buf) {
+    const b = new Uint8Array(buf), dv = new DataView(b.buffer, b.byteOffset, b.byteLength), txt = new TextDecoder();
+    let e = b.length - 22; while (e >= 0 && dv.getUint32(e, true) !== 0x06054b50) e--;
+    if (e < 0) erro('O arquivo não é uma planilha .xlsx.');
+    const itens = {}; let p = dv.getUint32(e+16, true);
+    for (let i = 0; i < dv.getUint16(e+10, true); i++) {
+      const metodo = dv.getUint16(p+10, true), tam = dv.getUint32(p+20, true), real = dv.getUint32(p+24, true), n = dv.getUint16(p+28, true), local = dv.getUint32(p+42, true);
+      const ini = local + 30 + dv.getUint16(local+26, true) + dv.getUint16(local+28, true);
+      itens[txt.decode(b.subarray(p+46, p+46+n))] = {metodo, real, dados: b.subarray(ini, ini+tam)};
+      p += 46 + n + dv.getUint16(p+30, true) + dv.getUint16(p+32, true);
+    }
+    return async nome => {
+      const it = itens[nome]; if (!it) return null;
+      if (it.real > 5e6) erro('A planilha é grande demais para ser a tabela de fatores.');
+      const s = it.metodo === 0 ? txt.decode(it.dados) : await new Response(new Blob([it.dados]).stream().pipeThrough(new DecompressionStream('deflate-raw'))).text();
+      const x = new DOMParser().parseFromString(s, 'application/xml');
+      if (x.getElementsByTagName('parsererror').length) erro('A planilha está danificada.');
+      return x;
+    };
+  }
+  const tags = (x, n) => [...x.getElementsByTagNameNS('*', n)];
+
+  async function ler(buf) {
+    const abre = await abreZip(buf);
+    const aba = await abre('xl/worksheets/sheet1.xml'), textos = await abre('xl/sharedStrings.xml'), livro = await abre('xl/workbook.xml');
+    if (!aba || !livro) erro('O arquivo não é uma planilha .xlsx no formato esperado.');
+    if (tags(livro, 'sheet').length !== 1) erro('A planilha oficial tem uma única aba; este arquivo tem outra organização.');
+    const si = textos ? tags(textos, 'si').map(s => tags(s, 't').map(t => t.textContent).join('')) : [];
+    const linhas = tags(aba, 'row').map(r => {
+      const o = {};
+      tags(r, 'c').forEach(c => {
+        const col = c.getAttribute('r').replace(/\d/g, ''), v = tags(c, 'v')[0]?.textContent;
+        if (c.getAttribute('t') === 's') o[col] = si[+v] ?? '';
+        else if (c.getAttribute('t') === 'inlineStr') o[col] = tags(c, 't').map(t => t.textContent).join('');
+        else if (v !== undefined) o[col] = Number(v);
+      });
+      return o;
+    });
+    const todos = linhas.flatMap(o => Object.values(o).filter(v => typeof v === 'string')).join('\n').normalize('NFC').replace(/\u00a0/g, ' ');
+    if (!/benefícios pagos com atraso/i.test(todos) || !/Art\.\s*175/i.test(todos)) erro('Não é a tabela de benefícios pagos com atraso (art. 175).');
+    if (!/FATOR SIMPLIFICADO\s*\(MULTIPLICAR\)/i.test(todos)) erro('Não encontrei a coluna "Fator simplificado (multiplicar)". O formato da planilha pode ter mudado.');
+    const r = todos.match(/Mês de Referência:\s*([a-zç]+)\s*\/\s*(\d{4})/i), mes = r ? MESES.indexOf(r[1].toLowerCase()) : -1;
+    if (mes < 0) erro('Não encontrei o mês de referência na planilha.');
+    const ref = `${r[2]}-${String(mes+1).padStart(2,'0')}`;
+    const portaria = (todos.match(/\(\s*(Portaria[^)\n]*)\)/i)?.[1] || '').trim();
+    if (!portaria) erro('Não encontrei a portaria na planilha.');
+    // linhas de dados: coluna B = data do Excel, coluna C = fator
+    const dados = linhas.filter(o => typeof o.B === 'number').map(o => {
+      const d = new Date(Date.UTC(1899, 11, 30) + o.B * 864e5);
+      if (!Number.isInteger(o.B) || d.getUTCDate() !== 1) erro('Há uma data fora do padrão na coluna de meses.');
+      const c = d.toISOString().slice(0,7);
+      if (typeof o.C !== 'number' || !(o.C > 0.5 && o.C < 100)) erro(`Fator ausente ou inválido em ${br(c)}.`);
+      return [c, Math.round(o.C * 1e6)];
+    });
+    if (!dados.length) erro('Não encontrei os fatores na planilha.');
+    dados.forEach(([c], i) => { if (i && num(c) !== num(dados[i-1][0]) + 1) erro(`Falta mês ou há mês repetido perto de ${br(c)}.`); });
+    if (dados[0][0] > '1994-07') erro('A planilha não começa em 07/1994 ou antes.');
+    if (num(dados.at(-1)[0]) !== num(ref) - 1) erro(`A planilha é de ${br(ref)}, mas o último fator é de ${br(dados.at(-1)[0])}; deveria ser o do mês anterior.`);
+    return {ref, portaria, inicio: '1994-07', fatores: dados.filter(([c]) => c >= '1994-07').map(x => x[1])};
+  }
+
+  // Compara com o que o programa já conhece. Diferença tolerada: arredondamento (0,0015%).
+  const TOL = 1.5e-5;
+  function confere(nova, T) {
+    const erros = [], notas = [], val = (p, c) => p.fatores[num(c) - num(p.inicio)];
+    const confereLinhas = (nome, esperado) => {
+      const ruins = []; let n = 0;
+      for (let k = num(nova.inicio); k < num(nova.ref); k++) {
+        const c = comp(k), e = esperado(c); if (e === undefined) continue;
+        n++; if (Math.abs(val(nova, c) / e - 1) > TOL) ruins.push(c);
+      }
+      if (ruins.length) erros.push(`${ruins.length} de ${n} fatores não batem com ${nome}. Primeiros meses: ${ruins.slice(0,5).map(br).join(', ')}.`);
+      else if (n) notas.push(`${n} fatores conferidos com ${nome}.`);
+      return n;
+    };
+    // 1) com a planilha oficial mais próxima: a razão entre as duas deve ser a mesma em todos os meses
+    const refs = Object.keys(T.oficiais).filter(r => r !== nova.ref).sort((a,b) => Math.abs(num(a)-num(nova.ref)) - Math.abs(num(b)-num(nova.ref)));
+    if (refs.length) {
+      const velha = T.oficiais[refs[0]], antes = velha.ref < nova.ref ? velha : nova, depois = antes === velha ? nova : velha;
+      const base = comp(num(antes.ref) - 1), razao = val(depois, base) / val(antes, base);
+      if (!(razao > 0.9 && razao < 1.25)) erros.push(`A variação em relação à planilha de ${br(velha.ref)} está fora do esperado.`);
+      else {
+        notas.push(`Variação de ${br(antes.ref)} para ${br(depois.ref)}: ${((razao-1)*100).toFixed(4).replace('.', ',')}%.`);
+        confereLinhas(`a planilha de ${br(velha.ref)}`, c => c >= antes.ref ? undefined : nova === depois ? val(velha, c) * razao : val(velha, c) / razao);
+      }
+    }
+    // 2) com os índices mensais que vieram no programa, quando cobrem o mês
+    if (T.correcao[nova.ref]) confereLinhas('os índices mensais do programa', c => {
+      let f = 1; for (let k = num(c) + 1; k <= num(nova.ref); k++) { const i = T.correcao[comp(k)]; if (!i) return undefined; f *= Number(i[0].replace(',', '.')); }
+      return f * 1e6;
+    });
+    const atual = T.oficiais[nova.ref];
+    if (atual) {
+      const n = nova.fatores.filter((v,i) => v !== atual.fatores[i]).length;
+      notas.push(n || nova.portaria !== atual.portaria ? `ATENÇÃO: já existe uma planilha de ${br(nova.ref)} e esta é diferente em ${n} fatores. Confirme só se for uma republicação oficial.` : `A planilha de ${br(nova.ref)} já está cadastrada com os mesmos valores.`);
+    } else {
+      const maior = Object.keys(T.oficiais).sort().pop();
+      if (maior && num(nova.ref) > num(maior) + 1) notas.push(`ATENÇÃO: há meses sem planilha entre ${br(maior)} e ${br(nova.ref)}. Correção até esses meses continua sem fator oficial.`);
+    }
+    return {erros, notas};
+  }
+  // o que foi salvo no navegador precisa ter o formato certo
+  const valida = (p, ref) => !!p && p.ref === ref && /^\d{4}-\d{2}$/.test(ref) && p.inicio === '1994-07' && typeof p.portaria === 'string' &&
+    Array.isArray(p.fatores) && p.fatores.length === num(ref) - num(p.inicio) && p.fatores.every(v => Number.isInteger(v) && v > 500000);
+  return {ler, confere, valida};
+})();
+
+
+const motor = Motor(TABELAS), $ = id => document.getElementById(id);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const brl = v => { const s = v.toString().padStart(3,'0'); return s.slice(0,-2).replace(/\B(?=(\d{3})+(?!\d))/g,'.') + ',' + s.slice(-2); };
+const dBR = d => d ? d.split('-').reverse().join('/') : '—';
+const cBR = c => c.slice(5) + '/' + c.slice(0,4);
+const fatorBR = f => { const s = f.toString().padStart(7,'0'); return s.slice(0,-6) + ',' + s.slice(-6); };
+const centavos = s => { const t = s.trim().replace(/^R\$\s*/,''); return /^(\d{1,3}(\.\d{3})*|\d+),\d{2}$/.test(t) ? BigInt(t.replace(/[.,]/g,'')) : null; };
+const competencia = s => { const m = s.trim().match(/^(0[1-9]|1[0-2])\/(\d{4})$/); return m ? `${m[2]}-${m[1]}` : ''; };
+const indice = s => /^[1-9],\d{1,6}$/.test(s.trim()) ? s.trim() : '';
+// Planilhas importadas ficam salvas neste navegador (só índices, nenhum dado de segurado)
+const CHAVE = 'calculadora-planilhas-v1', DE_FABRICA = Object.assign({}, TABELAS.oficiais);
+let problemaSalvos = '';
+function salvos() {
+  try {
+    const o = JSON.parse(localStorage.getItem(CHAVE) || '{}');
+    for (const [ref, p] of Object.entries(o)) if (!Planilha.valida(p, ref)) { delete o[ref]; problemaSalvos = 'Há índices salvos com defeito, que foram ignorados. Importe a planilha novamente.'; }
+    return o;
+  } catch (e) { problemaSalvos = 'Não foi possível ler os índices salvos neste navegador.'; return {}; }
+}
+Object.assign(TABELAS.oficiais, salvos());
+// meses até onde se pode corrigir: planilhas oficiais ou índices mensais do programa
+const mesesCorrecao = () => [...new Set([...Object.keys(TABELAS.correcao), ...Object.keys(TABELAS.oficiais)])].sort().reverse();
+const ultima = () => mesesCorrecao()[0];
+const ESPECIES = {31:'Auxílio por incapacidade temporária previdenciário',32:'Aposentadoria por incapacidade permanente previdenciária',41:'Aposentadoria por idade',42:'Aposentadoria por tempo de contribuição',46:'Aposentadoria especial',57:'Aposentadoria de professor',91:'Auxílio por incapacidade temporária acidentário',92:'Aposentadoria por incapacidade permanente acidentária',36:'Auxílio-acidente previdenciário',94:'Auxílio-acidente por acidente do trabalho',87:'Benefício assistencial à pessoa com deficiência',88:'Benefício assistencial à pessoa idosa'};
+const CAMPOS = ['nb','nome','especie','dib','dip','ddb','rmi','mrBase','compMr','ini','fim','corr','dcb','motivoOpc','motivo','ini13','ini13cn','vConhecida','mConhecida','tIni','t20','t41'];
+const MARCAS = ['acumulacao','acompanhante','cessa','umDia','paga13','ciente','usaConhecida','pago13'];
+let finalidade = '', passo = 1, resultado = null, telas = {}, meses = {}, mesesEditados = {};
+// Complemento Negativo: meses das parcelas escolhidos na tela e data inicial dos avos digitada
+let mesesCN = {}, ini13Manual = false;
+const ehCN = () => finalidade === 'consignacao';
+const contaDesde = () => $(ehCN() ? 'ini13cn' : 'ini13').value;
+let temDados = false, convertidos = {};
+let apertado = false, pendente = null, tocados = new Set();
+// desenhos que mudam a altura da tela esperam o fim do clique
+const desenhaDepois = f => { if (apertado) pendente = f; else { pendente = null; f(); } };
+const soltou = () => { if (!apertado) return; apertado = false; setTimeout(() => { if (!apertado && pendente) { const f = pendente; pendente = null; f(); } }, 0); };
+document.addEventListener('pointerdown', () => apertado = true, true);
+['pointerup','pointercancel','dragend','contextmenu'].forEach(e => document.addEventListener(e, soltou, true));
+window.addEventListener('blur', soltou);
+
+// Topo: verde no mês do índice, amarelo do dia 1 ao 12 do mês seguinte, vermelho depois (com faixa ao abrir)
+let faixaFechada = false;
+function mostraSituacaoIndices(o) {
+  const h = new Date(), ano = h.getFullYear(), mes = h.getMonth() + 1, estado = motor.estadoIndice(o, ano, mes, h.getDate());
+  const rotulo = {ok: '✓ em dia', aviso: '⚠ o índice do mês costuma sair até o dia 12', atrasado: '⚠ pode haver índice novo'}[estado];
+  const s = $('situacao'); s.className = 'sit-' + estado; s.textContent = `Índice de correção atualizado até: ${cBR(o)} · ${rotulo}`;
+  $('faixaTexto').textContent = `Confira se saiu o índice de ${cBR(`${ano}-${String(mes).padStart(2,'0')}`)}. O programa tem a planilha oficial de ${cBR(o)}. Abra a Página de índices e, se houver planilha mais nova, use Atualizar índices.`;
+  $('faixaIndice').classList.toggle('oculto', estado !== 'atrasado' || faixaFechada);
+}
+$('bFaixaIndices').onclick = () => $('bIndices').click();
+$('bFaixaFecha').onclick = () => { faixaFechada = true; $('faixaIndice').classList.add('oculto'); };
+
+function montaMeses(escolhido) {
+  $('corr').innerHTML = mesesCorrecao().slice(0,60).map(c => `<option value="${c}">${cBR(c)}${TABELAS.oficiais[c] ? ' — planilha oficial' : ''}</option>`).join('');
+  $('corr').value = escolhido && mesesCorrecao().includes(escolhido) ? escolhido : ultima();
+  const o = Object.keys(TABELAS.oficiais).sort().pop();
+  mostraSituacaoIndices(o);
+  $('atual').innerHTML = `O programa tem a planilha oficial de <b>${esc(cBR(o))}</b> (${esc(TABELAS.oficiais[o].portaria)}).`;
+}
+
+function ir(n) {
+  passo = n; [1,2,3,4].forEach(i => $('p'+i).classList.toggle('oculto', i !== n)); document.body.dataset.passo = n;
+  const nomes = ['Dados','Conferência','Resultado','PDF'];
+  $('passos').innerHTML = nomes.map((t,i) => { const p = i+1, livre = p <= n || (p === 2 && temDados);
+    return `<button type="button" data-p="${p}" class="${p===n?'atual':p<n?'feito':''}" ${p===n?'aria-current="step"':''} ${livre?'':'disabled'}>${p<n?'✓':p+'.'} ${t}</button>`; }).join('');
+  faixa(); window.scrollTo(0,0);
+}
+// ao trocar de etapa, o foco do teclado vai para o título dela
+function abre(n) {
+  if (n === 2) { ir(2); revisa(); } else ir(n);
+  const alvo = n === 2 && !$('resumo').classList.contains('oculto') ? $('resumo') : $('p'+n).querySelector('h2');
+  // o resumo pode ainda estar à espera do fim do clique
+  if (n === 2 && pendente) { const f = pendente; pendente = null; f(); return abreFoco(); }
+  alvo.focus({preventScroll: true});
+}
+function abreFoco() { ($('resumo').classList.contains('oculto') ? $('p2').querySelector('h2') : $('resumo')).focus({preventScroll: true}); }
+$('passos').onclick = e => { const b = e.target.closest('button'); if (b && !b.disabled && +b.dataset.p !== passo) abre(+b.dataset.p); };
+const msg = (tipo, t) => `<div class="msg ${tipo}">${esc(t)}</div>`;
+// faixa com o caso em andamento, para a finalidade ficar sempre à vista
+function faixa() {
+  const v = id => $(id).value.trim(), f = {pagamento: 'Pagamento', consignacao: 'Consignação'}[finalidade];
+  $('faixa').classList.toggle('oculto', passo === 1 || !temDados);
+  $('faixa').innerHTML = [`<b>${f || '—'}</b>`, v('especie') ? `espécie ${esc(v('especie'))}` : '', v('nb') ? `NB ${esc(v('nb'))}` : '',
+    v('ini') && v('fim') ? `${dBR(v('ini'))} a ${dBR(v('fim'))}` : 'período não definido'].filter(x => x).join(' · ');
+}
+function escolheFinalidade(f) {
+  finalidade = f; document.querySelectorAll('.opcao').forEach(o => { o.classList.toggle('sel', o.dataset.fin === f); o.setAttribute('aria-pressed', o.dataset.fin === f); });
+}
+document.querySelectorAll('.opcao').forEach(b => b.onclick = () => {
+  if (finalidade !== b.dataset.fin) $('ciente').checked = false;
+  escolheFinalidade(b.dataset.fin); $('erroFin').innerHTML = '';
+});
+
+function limpaErros1() { ['erroFin','erroCon','erroInf','erro1','diag1'].forEach(i => $(i).innerHTML = ''); ['txCon','txInf'].forEach(i => $(i).removeAttribute('aria-invalid')); }
+function limpa() {
+  $('gTeto').open = false; CAMPOS.forEach(i => $(i).value = ''); MARCAS.forEach(i => $(i).checked = false);
+  $('paga13').checked = true; montaMeses(); telas = {}; meses = {}; mesesEditados = {}; mesesCN = {}; ini13Manual = false; delete $('pago13').dataset.ano; resultado = null; convertidos = {}; temDados = false; tocados = new Set(); pendente = null;
+  ['folha','tabela','totais','avisos','leitura','resumo','totalBarra'].forEach(i => $(i).innerHTML = '');
+  $('g13').querySelectorAll('.ano').forEach(e => e.remove()); limpaTab13();
+}
+function exigeFinalidade() {
+  if (finalidade) return true;
+  $('erroFin').innerHTML = msg('erro','Escolha primeiro: pagamento ou consignação.'); document.querySelector('.opcao').focus(); return false;
+}
+// só pergunta se houver algo preenchido
+const preenchido = () => temDados && (CAMPOS.some(i => i !== 'corr' && $(i).value.trim()) || MARCAS.some(i => !['paga13','ciente'].includes(i) && $(i).checked));
+const podeApagar = () => !preenchido() || confirm('Os dados já preenchidos na conferência serão apagados. Continuar?');
+
+$('bManual').onclick = () => { limpaErros1(); if (!exigeFinalidade() || !podeApagar()) return; limpa(); temDados = true; abre(2); };
+// Caixa com o diagnóstico mascarado, para o usuário ver antes de enviar
+function caixaDiag(onde, texto) {
+  $(onde).innerHTML = `<details class="msg aviso"><summary><b>Algum campo não foi lido? Abrir o diagnóstico</b></summary><p>Mostra só o formato das linhas: letras viram "x" e números viram "9". Confira antes de enviar.</p><textarea readonly rows="10" style="font:12px Consolas,monospace"></textarea><div class="botoes"><button type="button" class="b">Copiar diagnóstico</button><span></span></div></details>`;
+  const area = $(onde).querySelector('textarea'), aviso = $(onde).querySelector('span'); area.value = texto;
+  $(onde).querySelector('button').onclick = () => {
+    area.select();
+    const falhou = () => aviso.textContent = document.execCommand('copy') ? 'Copiado.' : 'Use Ctrl+C: o texto já está selecionado.';
+    navigator.clipboard ? navigator.clipboard.writeText(texto).then(() => aviso.textContent = 'Copiado.', falhou) : falhou();
+  };
+}
+$('bLer').onclick = () => {
+  limpaErros1();
+  if (!exigeFinalidade()) return;
+  const diag = ['CONBAS','INFBEN'].map(t => Leitor.diagnostico($(t === 'CONBAS' ? 'txCon' : 'txInf').value, t)).join('\n');
+  // cada tela é lida à parte (CONBAS primeiro), para o erro aparecer junto da caixa certa
+  const lidas = {};
+  for (const [t, caixa, onde] of [['CONBAS','txCon','erroCon'], ['INFBEN','txInf','erroInf']]) {
+    try {
+      if (!$(caixa).value.trim()) throw new Error(`Cole aqui a tela ${t}.`);
+      lidas[t] = Leitor.ler($(caixa).value, t);
+    } catch (e) { $(onde).innerHTML = msg('erro', e.message); $(caixa).setAttribute('aria-invalid', 'true'); }
+  }
+  if (!lidas.CONBAS || !lidas.INFBEN) { $(lidas.CONBAS ? 'txInf' : 'txCon').focus(); if ($('txCon').value || $('txInf').value) caixaDiag('diag1', diag); return; }
+  try {
+    const i = lidas.INFBEN, c = lidas.CONBAS;
+    if (i.nb.replace(/\D/g,'') !== c.nb.replace(/\D/g,'')) throw new Error('As duas telas são de benefícios diferentes. Confira o que foi copiado.');
+    if (!podeApagar()) return;
+    limpa(); telas = {inf: i, con: c};
+    const poe = (id, v) => $(id).value = v || '';
+    poe('nb', i.nb); poe('nome', i.nome); poe('especie', i.especie); poe('dib', c.dib || i.dib); poe('dip', c.dip); poe('ddb', c.ddb || i.ddb); poe('dcb', c.dcb);
+    poe('rmi', c.rmi); poe('mrBase', i.mrBase); poe('compMr', i.compMr);
+    $('acumulacao').checked = i.acumulacao; $('acompanhante').checked = i.acompanhante; poe('ini13', c.dip || c.dib);
+    const falta = Leitor.faltantes(i, c);
+    const difere = [['DIB','dib'],['DDB','ddb']].filter(([,k]) => i[k] && c[k] && i[k] !== c[k]).map(([n,k]) => ({t: `${n} diferente nas telas: INFBEN ${dBR(i[k])} e CONBAS ${dBR(c[k])}. Foi usada a do CONBAS; confira.`, c: [k], nota: `Telas diferentes: INFBEN ${dBR(i[k])}, CONBAS ${dBR(c[k])}.`}));
+    const tt = c.teto.indices.map(x => /^0,0+$/.test(x) ? '' : x), dibLida = c.dib || i.dib, avisoTeto = [];
+    if (tt.some(x => x)) {
+      const ordem = dibLida < '1998-12' ? ['tIni','t20','t41'] : dibLida < '2004-01' ? ['tIni','t41'] : ['tIni'];
+      ordem.forEach((id, k) => poe(id, tt[k])); $('gTeto').open = true;
+      avisoTeto.push({t: `Índices de reajuste do teto lidos no CONBAS: ${c.teto.indices.join(' / ')}. Confira os campos preenchidos.`, c: ['tIni'], nota: 'Lido no CONBAS; confira.'});
+    } else if (c.teto.achou && !c.teto.indices.length && !c.teto.vazio) avisoTeto.push({t: 'O CONBAS tem "Índice de Reajuste Teto", mas não consegui ler o valor. Confira e preencha, se houver.', c: ['tIni'], nota: 'Não consegui ler no CONBAS.'});
+    const campoDe = [['Nome','nome'],['DIB','dib'],['DIP','dip'],['DDB','ddb'],['RMI','rmi'],['MR Base','mrBase'],['Competência','compMr'],['Acompanhante','acompanhante'],['DCB','dcb']];
+    const semLer = falta.map(f => campoDe.find(x => f.startsWith(x[0]))?.[1]).filter(x => x);
+    telas.leitura = [...avisoTeto, ...(falta.length ? [{t: `Não encontrei nas telas: ${falta.join('; ')}. Confira e preencha o que faltar.`, c: semLer, nota: 'Não foi lido nas telas.', soVazio: true}] : []), ...difere];
+    $('txInf').value = $('txCon').value = ''; limpaErros1(); temDados = true;
+    if (falta.length) caixaDiag('leitura', diag);
+    abre(2);
+  } catch (e) { $('erro1').innerHTML = msg('erro', e.message); caixaDiag('diag1', diag); }
+};
+$('bExemplo').onclick = () => {
+  limpaErros1(); const marcou = !finalidade; if (marcou) escolheFinalidade('consignacao');
+  $('txInf').value = `NB: 31 / 000.000.000-0
+Informações de Benefício (INFBEN)
+Titular: SEGURADO FICTÍCIO
+DIB: 12/08/2025
+DDB: 01/10/2025
+DCB: 10/07/2026
+MR. Base: 2.073,70
+MR. Paga: 2.073,70
+Acompanhante: Não
+Competência do Último Cálculo: 07/2026`;
+  $('txCon').value = `NB: 31 / 000.000.000-0
+Dados Básicos da Concessão (CONBAS)
+DIB: 12/08/2025
+DDB: 01/10/2025
+DCB: 14/08/2025
+DIP Atual: 12/08/2025
+Renda Mensal Inicial - RMI: R$2.061,75`;
+  $('erro1').innerHTML = msg('ok',`Exemplo fictício preenchido${marcou ? ' e finalidade marcada como consignação' : ''}. Clique em "Ler telas".`);
+};
+
+const NOMES_MES = ['janeiro','fevereiro','março','abril','maio','junho','julho','agosto','setembro','outubro','novembro','dezembro'];
+// opções do 13º no Complemento Negativo, no formato que o motor recebe
+const opcoes13CN = () => ({pagoInteiro: $('pago13').checked, meses: mesesCN});
+function desenha13() {
+  const g = $('g13'), ini = $('ini').value, fim = $('fim').value, anos = []; meses = {};
+  const cn = ehCN(), assist = motor.assistencial(+$('especie').value);
+  const valido = !!(ini && fim && fim >= ini && ini >= '1994-07-01' && +fim.slice(0,4) - +ini.slice(0,4) < 40);
+  const mostra = cn && !assist && $('paga13').checked && valido;
+  const quer = $('paga13').checked;
+  [['b13s', quer], ['b13n', !quer]].forEach(([id, sim]) => { $(id).setAttribute('aria-pressed', sim); $(id).disabled = assist; });
+  $('c13').classList.toggle('oculto', !quer);
+  $('cessaL').classList.toggle('oculto', cn);
+  $('ini13L').classList.toggle('oculto', cn); $('ini13cnL').classList.toggle('oculto', !cn);
+  if (cn && !ini13Manual) $('ini13cn').value = ini;
+  // a marca de "pago integralmente" vale só para o ano em que foi feita
+  const anoFim = fim.slice(0,4), caixa = $('pago13');
+  if (valido) { if (caixa.dataset.ano && caixa.dataset.ano !== anoFim) caixa.checked = false; caixa.dataset.ano = anoFim; }
+  $('pago13L').classList.toggle('oculto', !mostra); $('pago13T').textContent = '13º já pago integralmente';
+  caixa.setAttribute('aria-label', `O 13º de ${anoFim} já foi pago integralmente`);
+  if (cn) { desenha13CN(mostra); return; }
+  limpaTab13();
+  if (ini && fim && fim >= ini && ini >= '1994-07-01' && $('paga13').checked)
+    for (let a = +ini.slice(0,4); a <= +fim.slice(0,4) && a - +ini.slice(0,4) < 40; a++) { anos.push(a); meses[a] = mesesEditados[a] ?? motor.mesPadrao13(a, $('ini13').value || $('dip').value, $('ddb').value); }
+  // só recria as listas quando os anos mudam, para o foco não se perder
+  if ([...g.querySelectorAll('select')].map(s => s.dataset.ano).join() !== anos.join()) {
+    g.querySelectorAll('.ano').forEach(e => e.remove());
+    anos.forEach(a => g.insertAdjacentHTML('beforeend', `<label class="ano">Mês do 13º de ${a}<select data-ano="${a}">${NOMES_MES.map((n,m) => `<option value="${m+1}">${String(m+1).padStart(2,'0')} – ${n}</option>`).join('')}</select></label>`));
+  }
+  g.querySelectorAll('select').forEach(s => s.value = meses[s.dataset.ano]);
+}
+// tira a caixa de "pago integralmente" da tabela antes de apagá-la, para não perdê-la
+function limpaTab13() { $('guarda13').append($('pago13L')); $('tab13').innerHTML = ''; $('tab13').classList.add('oculto'); delete $('tab13').dataset.anos; }
+// CN: uma linha por ano, com avos, meses das parcelas e onde o valor será lançado
+function desenha13CN(mostra) {
+  const ini = $('ini').value, tab = $('tab13');
+  $('g13').querySelectorAll('.ano').forEach(e => e.remove());
+  const plano = mostra && contaDesde() ? motor.plano13({ini, fim: $('fim').value, ini13: contaDesde(), cn13: opcoes13CN()}) : [];
+  if (!plano.length) { limpaTab13(); return; }
+  const anos = plano.map(a => a.ano).join();
+  // só recria a tabela quando os anos mudam, para o foco não se perder
+  if (tab.dataset.anos !== anos) {
+    limpaTab13(); tab.dataset.anos = anos;
+    const lista = NOMES_MES.map((n,m) => `<option value="${m+1}">${String(m+1).padStart(2,'0')} – ${n}</option>`).join('');
+    const parcela = (a, k, rot) => `<label class="parcela"><span class="rot">${rot}</span><select aria-label="13º de ${a}: ${rot}" data-ano="${a}" data-p="${k}">${k === 'p1' ? '<option value="0">Não houve</option>' : ''}${lista}</select></label>`;
+    tab.innerHTML = '<div class="lin13 cab" aria-hidden="true"><span>Ano</span><span>Avos</span><span>1ª parcela</span><span>2ª parcela ou única</span><span>Onde será lançado</span></div>' +
+      plano.map(({ano}) => `<div class="lin13" data-linha="${ano}"><b class="ano13">${ano}</b><span><b class="avos13"></b></span>${parcela(ano, 'p1', '1ª parcela')}${parcela(ano, 'p2', '2ª parcela ou única')}<div class="res13"><b></b><span class="porque"></span></div></div>`).join('');
+    tab.querySelector('.lin13:last-child .res13').append($('pago13L'));
+  }
+  tab.classList.remove('oculto');
+  tab.querySelectorAll('select').forEach(s => s.value = plano.find(a => a.ano === +s.dataset.ano)[s.dataset.p]);
+  plano.forEach(a => {
+    const l = tab.querySelector(`[data-linha="${a.ano}"]`);
+    l.querySelector('.avos13').textContent = `${a.avos}/12`;
+    l.querySelector('.res13 > b').textContent = !a.avos ? 'Não há 13º a lançar' : a.lanc.length === 2 ? `Metade em ${a.lanc.map(cBR).join(' e metade em ')}` : `Tudo em ${cBR(a.lanc[0])}`;
+    const porque = !a.avos ? '' : a.regra === 'antes' ? 'O período termina antes das parcelas' : a.regra === 'depois' ? (a.parcelas.every(c => c < ini.slice(0,7)) ? 'O período começou depois das parcelas' : 'Nenhuma parcela está dentro do período') : a.regra === 'uma' ? 'Só uma parcela está no período' : a.regra === 'unica' ? 'Parcela única' : '';
+    l.querySelector('.porque').textContent = [a.inteiro ? 'Ano inteiro' : '', porque].filter(x => x).join(' · ');
+  });
+}
+// mostra só os campos que valem para a espécie e a DIB
+function ajustaCampos() {
+  const esp = +$('especie').value, dib = $('dib').value, assist = motor.assistencial(esp), antiga = !!dib && dib < '1994-07-01';
+  $('cRenda').classList.toggle('oculto', assist);
+  if (antiga && !assist) $('usaConhecida').checked = true;
+  $('usaConhecida').disabled = antiga;
+  $('dicaRenda').textContent = antiga ? 'DIB anterior a 07/1994: informe uma renda já conhecida (a partir de 07/1994) e o mês dela, por exemplo a MR base da tela.' : 'Normalmente a conta parte da RMI, na DIB. Para benefício antigo, é possível partir de uma renda já conhecida, como a MR base da tela.';
+  $('gConhecida').classList.toggle('oculto', !$('usaConhecida').checked);
+  if (assist) $('paga13').checked = false; else if ($('paga13').disabled) $('paga13').checked = true;
+  $('paga13').disabled = assist; $('sem13').classList.toggle('oculto', !assist);
+}
+// consignação escolhe o motivo na lista; "Outro" e pagamento usam o texto digitado
+const usaTexto = () => finalidade !== 'consignacao' || $('motivoOpc').value === 'outro';
+const motivoFinal = () => (usaTexto() ? $('motivo').value : $('motivoOpc').value).trim();
+function ajustaMotivo() {
+  $('gMotivoOpc').classList.toggle('oculto', finalidade !== 'consignacao');
+  $('gMotivo').classList.toggle('oculto', !usaTexto());
+  $('tMotivo').textContent = finalidade === 'consignacao' ? 'Descreva o motivo (aparece no PDF)' : 'Motivo (aparece no PDF)';
+}
+// o que o motor precisa saber além de DIB e valor
+function opcoes() {
+  const assist = motor.assistencial(+$('especie').value), conhecida = !assist && $('usaConhecida').checked;
+  // MR base e competência informadas: a conta parte delas; sem elas, parte da RMI
+  const mrC = competencia($('compMr').value), mrV = centavos($('mrBase').value);
+  return {especie: +$('especie').value, conhecida: conhecida ? competencia($('mConhecida').value) : undefined,
+    mr: !assist && !conhecida && mrC && mrV ? {c: mrC, valor: mrV} : undefined,
+    valor: centavos(conhecida ? $('vConhecida').value : $('rmi').value),
+    tetos: assist ? {} : {inicial: indice($('tIni').value), ec20: indice($('t20').value), ec41: indice($('t41').value)}};
+}
+
+// valida, calcula e mostra avisos
+function revisa() {
+  ajustaCampos(); ajustaMotivo(); desenha13();
+  const v = id => $(id).value.trim(), erros = [], avisos = []; resultado = null;
+  const marcas = {}, campoDaMensagem = new Map();
+  const marca = (tipo, ids, nota) => ids.forEach(id => {
+    const m = marcas[id] || (marcas[id] = {tipo, notas: []});
+    if (tipo === 'erro') { m.tipo = 'erro'; m.notas.unshift(nota); } else if (!m.notas.includes(nota)) m.notas.push(nota);
+  });
+  const erro = (t, ids = [], nota = t) => { erros.push(t); campoDaMensagem.set(t, ids[0]); marca('erro', ids, nota); };
+  const aviso = (t, ids = [], nota = t) => { avisos.push(t); campoDaMensagem.set(t, ids[0]); marca('aviso', ids, nota); };
+  (telas.leitura || []).forEach(a => aviso(a.t, a.soVazio ? a.c.filter(id => $(id).type === 'checkbox' || !v(id)) : a.c, a.nota));
+  const esp = +v('especie'), ini = v('ini'), fim = v('fim'), dib = v('dib'), dip = v('dip'), corr = v('corr'), rmi = centavos(v('rmi'));
+  const assist = motor.assistencial(esp), o = opcoes(), conhecida = !assist && $('usaConhecida').checked, valor = assist ? 0n : o.valor;
+  $('umDiaL').classList.toggle('oculto', !(ini && ini.endsWith('-31')));
+  const obrig = [['especie','espécie'],['dib','DIB'],['dip','DIP'],['rmi','RMI'],['vConhecida','valor da renda conhecida'],['mConhecida','mês da renda conhecida'],['ini','início do período'],['fim','fim do período']]
+    .filter(([i]) => i === 'rmi' ? !assist && !conhecida : i === 'vConhecida' || i === 'mConhecida' ? conhecida : true);
+  const falta = obrig.filter(([i]) => !v(i)).map(x => x[1]);
+  if (falta.length) erro('Preencha: ' + falta.join(', ') + '.', obrig.filter(([i]) => !v(i)).map(x => x[0]), 'Preencha este campo.');
+  // na digitação manual, campo obrigatório ainda não visitado aparece como "obrigatório", sem cor de erro
+  // N2: motivo escrito para a outra finalidade
+  if (finalidade === 'consignacao' && !v('motivoOpc')) aviso('O motivo da consignação não foi escolhido; o PDF sairá sem motivo.', ['motivoOpc'], 'Escolha o motivo.');
+  if (finalidade === 'consignacao' && v('motivoOpc') === 'outro' && !v('motivo')) erro('Digite o motivo da opção "Outro".', ['motivo']);
+  if (usaTexto() && v('motivo') && telas.motivoDe && telas.motivoDe !== finalidade) aviso('O motivo foi escrito antes da troca de finalidade. Confira o texto, que vai para o PDF.', ['motivo'], 'Escrito para a outra finalidade; confira.');
+  const inf = telas.inf, con = telas.con;
+  // divergência de DCB sempre entra nos avisos e no PDF; o campo DCB usa só o CONBAS
+  if (inf && con && inf.dcb && inf.dcb !== con.dcb) {
+    const periodo = ini && fim ? `Período calculado: ${dBR(ini)} a ${dBR(fim)}.` : 'Período ainda não definido.';
+    if (con.dcb) aviso(`DCB diferente nas telas: INFBEN ${dBR(inf.dcb)} e CONBAS ${dBR(con.dcb)}. O campo DCB recebeu a do CONBAS. ${periodo}`, ['dcb'], `Telas diferentes: INFBEN ${dBR(inf.dcb)}, CONBAS ${dBR(con.dcb)}.`);
+    else aviso(`DCB só no INFBEN (${dBR(inf.dcb)}); o CONBAS não traz. O campo DCB usa o CONBAS; confira. ${periodo}`, ['dcb'], `Só no INFBEN: ${dBR(inf.dcb)}.`);
+  }
+  if (v('rmi') && !rmi) erro('RMI inválida. Use o formato 1.234,56.' + (assist ? ' Nesta espécie ela não entra na conta, mas deve estar correta ou vazia.' : ''), ['rmi']);
+  if (conhecida && v('vConhecida') && !o.valor) erro('Valor da renda conhecida inválido. Use o formato 1.234,56.', ['vConhecida']);
+  if (conhecida && v('mConhecida') && !o.conhecida) erro('Mês da renda conhecida inválido. Use mm/aaaa.', ['mConhecida']);
+  if (!assist) [['tIni','primeiro reajuste'],['t20','Emenda 20'],['t41','Emenda 41']].forEach(([i,n]) => { if (v(i) && !indice(v(i))) erro(`Índice do teto (${n}) inválido. Use o formato 1,0452.`, [i]); });
+  if (v('especie') && !ESPECIES[esp]) erro(`A espécie ${v('especie')} ainda não é calculada: falta incluir e conferir a regra dela.`, ['especie']);
+  if ($('acumulacao').checked && ![31,91,36,94,87,88].includes(esp)) erro('Benefício com acumulação: a redução ainda não é calculada nesta versão.', ['acumulacao']);
+  else if ($('acumulacao').checked) aviso('A tela indica acumulação. Esta versão não aplica nenhuma redução; confira se a acumulação é permitida.', ['acumulacao']);
+  if ($('acompanhante').checked) erro('O adicional de acompanhante ainda não é calculado nesta versão.', ['acompanhante']);
+  if (ini && ini < '1994-07-01') erro('O período não pode começar antes de 07/1994.', ['ini']);
+  if (ini && fim && fim < ini) erro('O fim do período é anterior ao início.', ['fim']);
+  if (ini && dib && ini < dib) erro('O período começa antes da DIB.', ['ini']);
+  if (fim && fim.slice(0,7) > corr) erro('O fim do período não pode passar do mês da correção.', ['fim']);
+  const campo13 = ehCN() ? 'ini13cn' : 'ini13', desde13 = v(campo13);
+  if ($('paga13').checked && !desde13 && (!ehCN() || ini)) erro('Informe a partir de quando contar o 13º.', [campo13]);
+  // início e fim vêm sempre em branco, então também começam como "obrigatório" depois de ler as telas
+  (telas.inf ? ['ini','fim'] : [...obrig.map(x => x[0]), 'ini13', 'ini13cn']).forEach(id => { if (!v(id) && !tocados.has(id) && marcas[id]?.tipo === 'erro') marcas[id] = {tipo: 'falta', notas: ['Obrigatório.']}; });
+  if (!erros.length) {
+    try {
+      const entrada = {...o, dib, rmi: valor, ini, fim, corr, paga13: $('paga13').checked, ini13: desde13, cessa: $('cessa').checked, mes13: meses, cn13: ehCN() ? opcoes13CN() : undefined, umDia: $('umDia').checked};
+      resultado = motor.calcular(entrada);
+      const anos = [];
+      resultado.avisos.forEach(a => { const m = a.match(/^13º de (\d{4}): houve calendário de adiantamento/); if (m) anos.push(m[1]); else avisos.push(a); });
+      if (anos.length) avisos.push(`13º de ${anos.join(', ')}: houve calendário de adiantamento. Esta versão lança o 13º em um único mês; se houve adiantamento pago, confira no histórico de créditos.`);
+      if (ESPECIES[esp] && ![31,94].includes(esp)) avisos.push(`A espécie ${esp} ainda não foi conferida com um caso real.`);
+      if (dip && ini < dip) aviso('O período começa antes da DIP.', ['ini']);
+      if (desde13 < ini && $('paga13').checked && desde13.slice(0,7) !== ini.slice(0,7)) aviso(`O 13º está sendo contado desde ${dBR(desde13)}, antes do início do período. Confira.`, [campo13]);
+      if ($('paga13').checked && ini < '2020') avisos.push('13º anterior a 2020: o programa não tem o calendário completo desses anos e sugere novembro para a parcela final. Confira os meses de cada ano.');
+      if (ehCN() && $('paga13').checked && v('ddb')) {
+        const tarde = [...new Set(resultado.linhas.filter(l => l.a13 !== null && l.c < v('ddb').slice(0,7)).map(l => cBR(l.c)))];
+        if (tarde.length) aviso(`13º lançado em ${tarde.join(', ')}, antes da concessão (DDB ${dBR(v('ddb'))}). Confira no histórico de créditos quando foi pago.`, ['ddb']);
+      }
+      // parcelas do último ano dentro do período: o 13º desse ano foi pago por inteiro, mas a conta usa só os avos até o fim
+      if (ehCN() && $('paga13').checked && !$('pago13').checked && !assist) {
+        const ult = motor.plano13({ini, fim, ini13: desde13, cn13: opcoes13CN()}).at(-1);
+        if (ult && ult.avos && ult.avos < 12 && !ult.inteiro && ult.parcelas.length && ult.parcelas.every(c => c <= fim.slice(0,7)))
+          aviso(`13º de ${ult.ano}: as parcelas (${ult.parcelas.map(cBR).join(' e ')}) estão dentro do período, o que indica que o 13º do ano foi pago por inteiro, mas a conta usou ${ult.avos}/12. Se foi pago integralmente (confira no histórico de créditos), marque "13º já pago integralmente".`, ['pago13']);
+      }
+      if (finalidade === 'pagamento') avisos.push('Os valores são brutos: não há desconto de contribuição, imposto ou consignação.');
+      const mapa = motor.rendas(dib, valor, corr, {...o, desde: ini.slice(0,7)}), dibC = dib.slice(0,7);
+      resultado.origemRenda = {origem: mapa.origem, mr: o.mr};
+      if (conhecida) avisos.push(`A conta parte da renda de R$ ${brl(o.valor)} em ${cBR(o.conhecida)}, informada por você; a RMI não foi usada.`);
+      if (Object.values(o.tetos).some(x => x)) aviso('Há índice de reajuste do teto aplicado. Confira no CONBAS.', ['tIni']);
+      else if (!assist && !conhecida && TABELAS.teto[dibC] && rmi >= BigInt(TABELAS.teto[dibC].replace(/\D/g,''))) aviso('A RMI está no teto. Veja se o CONBAS traz "Índice de Reajuste Teto" e preencha.', ['rmi']);
+      if (assist && rmi && TABELAS.sm[dibC] && rmi !== BigInt(TABELAS.sm[dibC].replace(/\D/g,''))) aviso(`A RMI informada (${brl(rmi)}) difere do salário mínimo da DIB (${TABELAS.sm[dibC]}). A conta usa o salário mínimo de cada mês.`, ['rmi']);
+      if ((esp === 36 || esp === 94) && resultado.linhas.some(l => l.renda > mapa.get(l.c).base)) avisos.push(`Em parte do período a renda foi elevada ao piso de ${motor.piso(esp, dib)}% do salário mínimo.`);
+      const c = competencia(v('compMr')), mrTela = centavos(v('mrBase'));
+      if (mapa.origem === 'mr') {
+        // a conta partiu da MR base; compara com o que a RMI daria nessa competência
+        let pelaRmi; try { pelaRmi = motor.rendas(dib, valor, corr, {...o, mr: undefined, desde: ini.slice(0,7)}).get(o.mr.c)?.base; } catch { pelaRmi = undefined; }
+        const meses = `Os meses anteriores à MR foram obtidos dividindo pelos reajustes${mapa.aprox ? ' e podem diferir em centavos' : ''}.`;
+        if (pelaRmi !== undefined && pelaRmi !== o.mr.valor) avisos.push(`A conta parte da MR base de R$ ${brl(o.mr.valor)} em ${cBR(o.mr.c)}, e não da RMI: pela RMI o cálculo chegaria a R$ ${brl(pelaRmi)} nessa competência. ${meses} Confira no histórico de créditos.`);
+        else if (mapa.aprox) avisos.push('A renda dos meses anteriores à MR foi obtida dividindo pelos reajustes e pode diferir em centavos.');
+      } else if (c && mrTela) {
+        if (mapa.motivoMR) avisos.push(`A MR base não foi usada como ponto de partida (${mapa.motivoMR}); a conta partiu da RMI.`);
+        if (!mapa.has(c)) avisos.push('Não foi possível conferir a MR: competência fora do intervalo calculado.');
+        else if (conhecida && c === o.conhecida) avisos.push('A MR não foi conferida: a própria renda desse mês é o ponto de partida.');
+        else { const calc = mapa.get(c).base; if (calc !== mrTela) aviso(`MR divergente em ${v('compMr')}: a tela mostra ${brl(mrTela)} e o cálculo chegou a ${brl(calc)}. Confira RMI e reajustes.`, ['mrBase']); }
+      } else aviso('A MR não foi conferida: informe a MR base e a competência do último cálculo. Sem elas, a conta parte da RMI.', [!mrTela && 'mrBase', !c && 'compMr'].filter(x => x), 'Falta para conferir a MR.');
+      const hoje = new Date(), atual = `${hoje.getFullYear()}-${String(hoje.getMonth()+1).padStart(2,'0')}`;
+      if (atual > ultima()) avisos.push(`Os índices vão até ${cBR(ultima())}. Use "Atualizar índices" para importar a planilha do mês atual.`);
+      if (!TABELAS.oficiais[corr]) aviso(`Não há planilha oficial de ${cBR(corr)}: foi usado o método de índices mensais, que pode diferir em centavos. Importe a planilha desse mês em "Atualizar índices".`, ['corr']);
+      if (problemaSalvos) avisos.push(problemaSalvos);
+    } catch (e) { erro(e.message); }
+  }
+  const bloqueado = !!erros.length || (avisos.length > 0 && !$('ciente').checked);
+  $('bCalc').disabled = bloqueado;
+  if (erros.length) resultado = null; else resultado.todosAvisos = avisos;
+  desenhaDepois(() => {
+    const linha = (tipo, t, n) => `<div class="msg ${tipo}" id="msg_${tipo}${n}" tabindex="-1">${esc(t)}</div>`;
+    $('avisos').innerHTML = erros.map((t,n) => linha('erro',t,n)).join('') + avisos.map((t,n) => linha('aviso',t,n)).join('') + (!erros.length && !avisos.length ? msg('ok','Nenhum aviso.') : '');
+    $('cienteL').classList.toggle('oculto', !!erros.length || !avisos.length);
+    mostraProblemas(erros, avisos, marcas, campoDaMensagem); faixa();
+  });
+}
+const plural = (n, um, varios) => `${n} ${n === 1 ? um : varios}`;
+const nomeCampo = id => { const l = $(id).closest('label'); return [...l.childNodes].filter(n => n.nodeType === 3).map(n => n.textContent).join('').trim(); };
+// nome curto de cada mensagem, para o resumo
+const CURTOS = [[/^Preencha/,'Campos vazios'],[/^DCB diferente/,'DCB diferente'],[/^DCB só no INFBEN/,'DCB só no INFBEN'],[/^DIB diferente/,'DIB diferente'],[/^DDB diferente/,'DDB diferente'],[/^Não encontrei/,'Não lido nas telas'],
+  [/motivo/i,'Motivo'],[/adiantamento/,'13º: adiantamento'],[/não foi conferida com um caso/,'Espécie não conferida'],[/espécie .* não é calculada|ainda não é calculada: falta/,'Espécie'],[/^MR divergente/,'MR divergente'],[/MR não foi conferida|conferir a MR/,'MR não conferida'],
+  [/são brutos/,'Valores brutos'],[/acumulação/i,'Acumulação'],[/acompanhante/,'Acompanhante'],[/teto/i,'Teto'],[/planilha|índices/i,'Índices'],[/13º/,'13º salário'],[/^RMI|^A RMI/,'RMI'],[/renda/i,'Renda'],[/período|DIP/i,'Período']];
+const curto = t => CURTOS.find(([re]) => re.test(t))?.[1] || (t.length > 32 ? t.slice(0,30) + '…' : t);
+// marca cada campo com problema e monta o resumo do alto da conferência
+function mostraProblemas(erros, avisos, marcas, campos) {
+  $('p2').querySelectorAll('.nota').forEach(e => e.remove());
+  $('p2').querySelectorAll('.tem-erro,.tem-aviso,.tem-falta').forEach(e => e.classList.remove('tem-erro','tem-aviso','tem-falta'));
+  $('p2').querySelectorAll('input,select,textarea').forEach(e => { e.removeAttribute('aria-invalid'); e.removeAttribute('aria-describedby'); });
+  const anota = (id, tipo, textos) => {
+    const campo = $(id), l = campo.closest('label'), sinal = {erro: '✕ ', aviso: '⚠ '}[tipo] || ''; l.classList.add('tem-' + tipo);
+    l.insertAdjacentHTML('beforeend', `<small class="nota ${tipo}" id="nota_${id}" aria-hidden="true">${textos.map(t => sinal + esc(t)).join('<br>')}</small>`);
+    campo.setAttribute('aria-describedby', 'nota_' + id); if (tipo === 'erro') campo.setAttribute('aria-invalid', 'true');
+    if (tipo === 'falta') campo.setAttribute('aria-required', 'true');
+  };
+  for (const [id, m] of Object.entries(marcas)) anota(id, m.tipo, m.notas);
+  for (const [id, t] of Object.entries(convertidos)) if (!marcas[id]) anota(id, 'ok', [t]);
+  const partes = [erros.length && plural(erros.length,'erro','erros'), avisos.length && plural(avisos.length,'aviso','avisos')].filter(x => x).join(' e ');
+  $('resumo').classList.toggle('oculto', !partes);
+  $('resumo').classList.toggle('comErro', !!erros.length);
+  const atalho = (tipo, t, n) => {
+    const vazios = /^Preencha: (.*)\.$/.exec(t), nome = vazios ? plural(vazios[1].split(', ').length, 'campo vazio', 'campos vazios') : curto(t);
+    return `<button type="button" class="ir ${tipo}" data-ir="${campos.get(t) || `msg_${tipo}${n}`}">${tipo === 'erro' ? '✕' : '⚠'} ${esc(nome)}</button>`;
+  };
+  const html = partes ? `<b>${partes} para conferir</b><div>${erros.map((t,n) => atalho('erro',t,n)).join('')}${avisos.map((t,n) => atalho('aviso',t,n)).join('')}<button type="button" class="link" data-ir="avisos">Ver a lista completa</button></div>` : '';
+  if ($('resumo').innerHTML !== html) $('resumo').innerHTML = html;
+  const espera = !erros.length && avisos.length && !$('ciente').checked;
+  const texto = erros.length ? `Corrija ${plural(erros.length,'erro','erros')} para ver o resultado.` : espera ? `${plural(avisos.length,'aviso','avisos')}: marque a confirmação para continuar.` : 'Pronto para ver o resultado.';
+  if ($('contagem').textContent !== texto) $('contagem').textContent = texto;
+  $('bIrAvisos').classList.toggle('oculto', !erros.length && !espera);
+}
+function irPara(id) {
+  if (id === 'avisos') { const a = $('cienteL').classList.contains('oculto') ? $('cAvisos').querySelector('h2') : $('ciente'); $('cAvisos').scrollIntoView(); a.focus({preventScroll: true}); return; }
+  if ($(id).closest('details')) $(id).closest('details').open = true;
+  $(id).scrollIntoView({block: 'center'}); $(id).focus({preventScroll: true});
+}
+$('resumo').onclick = e => { const b = e.target.closest('[data-ir]'); if (b) irPara(b.dataset.ir); };
+$('bIrAvisos').onclick = () => irPara('avisos');
+// os botões Sim e Não comandam a marca (escondida) que o cálculo lê
+[['b13s', true], ['b13n', false]].forEach(([id, sim]) => $(id).onclick = () => { if ($('paga13').checked !== sim) $('paga13').click(); });
+$('bUsaMr').onclick = () => { $('vConhecida').value = $('mrBase').value; $('mConhecida').value = $('compMr').value; $('ciente').checked = false; revisa(); };
+$('p2').addEventListener('focusout', e => {
+  const id = e.target.id;
+  if (telas.inf && !['ini','fim'].includes(id) || !['especie','dib','dip','rmi','vConhecida','mConhecida','ini','fim','ini13','ini13cn'].includes(id) || tocados.has(id)) return;
+  tocados.add(id); if (!e.target.value && passo === 2) revisa();
+});
+$('motivo').addEventListener('input', () => telas.motivoDe = $('motivo').value.trim() ? finalidade : '');
+$('p2').addEventListener('change', e => {
+  const {ano, p} = e.target.dataset;
+  if (p) (mesesCN[ano] || (mesesCN[ano] = {}))[p] = +e.target.value;
+  else if (ano && e.target.tagName === 'SELECT') mesesEditados[ano] = +e.target.value;
+  if (e.target.id === 'ini13cn') ini13Manual = !!e.target.value;
+  if (e.target.id !== 'ciente') $('ciente').checked = false;
+  // aceita ponto decimal sem separador de milhar (2061.75), mostrando como foi entendido
+  const id = e.target.id;
+  if (['rmi','mrBase','vConhecida'].includes(id)) {
+    const t = e.target.value.trim(); delete convertidos[id];
+    if (/^\d+\.\d{2}$/.test(t)) { e.target.value = brl(BigInt(t.replace('.',''))); convertidos[id] = `Digitado ${t}; entendido como ${e.target.value}.`; }
+  }
+  revisa();
+});
+
+function conta(l) {
+  let t = `Mensalidade: ${l.dias}/30 de ${brl(l.renda)} = <b>${brl(l.v101)}</b>.`;
+  if (l.indice) t += ` Reajuste do mês: ${l.indice}.`;
+  if (l.a13 !== null) t += l.parte ? ` 13º: ${l.a13}/12 = ${brl(l.total13)}; ${l.parte}ª parcela (metade) = <b>${brl(l.v104)}</b>.` : ` 13º: ${l.a13}/12 de ${brl(l.renda)} = <b>${brl(l.v104)}</b>.`;
+  return t + ` Correção: ${brl(l.valor)} × (${fatorBR(l.fator)} − 1) = <b>${brl(l.cor)}</b>${l.fator < 1000000n ? ' (fator menor que 1: não reduz o valor)' : ''}.`;
+}
+$('bCalc').onclick = () => {
+  const r = resultado, t = r.totais;
+  $('totais').innerHTML = [['Mensalidades',t.v101],['13º salário',t.v104],['Correção',t.cor],['Total atualizado',t.total]].map((x,i) => `<div class="tot ${i===3?'p':''}"><span>${x[0]}</span><b>R$ ${brl(x[1])}</b></div>`).join('');
+  $('totalBarra').innerHTML = `Total atualizado: <b>R$ ${brl(t.total)}</b>`;
+  $('tabela').innerHTML = `<table><thead><tr><th>Competência</th><th>Mensalidade</th><th>13º</th><th>Fator</th><th>Correção</th><th>Total</th></tr></thead><tbody>${r.linhas.map((l,n) => `<tr class="mes${n && l.c.slice(0,4) !== r.linhas[n-1].c.slice(0,4) ? ' ano-novo' : ''}${l.a13!==null||l.indice?' destaque':''}"><td><button type="button" class="abre" aria-expanded="false"><i aria-hidden="true">▸</i> ${cBR(l.c)}</button>${l.a13!==null?' <span class="etq">13º</span>':''}${l.indice?' <span class="etq">reajuste</span>':''}</td><td>${brl(l.v101)}</td><td>${l.a13!==null?brl(l.v104):'—'}</td><td>${fatorBR(l.fator)}</td><td>${brl(l.cor)}</td><td><b>${brl(l.total)}</b></td></tr><tr class="exp oculto"><td colspan="6">${conta(l)}</td></tr>`).join('')}</tbody><tfoot><tr><td>Totais</td><td>${brl(t.v101)}</td><td>${brl(t.v104)}</td><td></td><td>${brl(t.cor)}</td><td>${brl(t.total)}</td></tr></tfoot></table>`;
+  $('tabela').querySelectorAll('tr.mes').forEach(tr => tr.onclick = () => {
+    const aberto = !tr.nextElementSibling.classList.toggle('oculto');
+    tr.querySelector('.abre').setAttribute('aria-expanded', aberto); tr.querySelector('i').textContent = aberto ? '▾' : '▸';
+  });
+  abre(3);
+};
+
+function criteriosRenda() {
+  const esp = +$('especie').value, dib = $('dib').value, o = opcoes();
+  if (motor.assistencial(esp)) return ['Valor de um salário mínimo em cada competência. Sem 13º (art. 22 do Decreto 6.214/2007).'];
+  const limite = esp === 36 || esp === 94 ? `piso de ${motor.piso(esp, dib)}% do salário mínimo` : 'piso de um salário mínimo';
+  const tetos = [['inicial','no primeiro reajuste'],['ec20','EC 20 (12/1998)'],['ec41','EC 41 (01/2004)']].filter(([k]) => o.tetos[k]).map(([k,n]) => `${o.tetos[k]} ${n}`);
+  return [`Reajustes da política previdenciária ${o.conhecida ? `a partir da renda conhecida de R$ ${brl(o.valor)} em ${cBR(o.conhecida)}` : resultado?.origemRenda?.origem === 'mr' ? `a partir da MR base de R$ ${brl(o.mr.valor)} em ${cBR(o.mr.c)}, com os meses anteriores obtidos dividindo pelos reajustes` : 'a partir da DIB'}, com limite no teto e ${limite}.`,
+    ...(tetos.length ? [`Índices de reajuste do teto: ${tetos.join('; ')}.`] : [])];
+}
+function folha() {
+  const r = resultado, t = r.totais, v = id => esc($(id).value.trim()), hoje = new Date().toLocaleDateString('pt-BR');
+  const ini = $('ini').value, fim = $('fim').value, corr = $('corr').value, u = TABELAS.correcao[corr], of = TABELAS.oficiais[corr];
+  const titulo = finalidade === 'consignacao' ? ['Planilha de valores atualizados — consignação','Apuração do valor atualizado recebido indevidamente'] : ['Planilha de valores atualizados — pagamento','Apuração do valor atualizado de créditos não recebidos'];
+  const m13 = [...new Set(r.linhas.filter(l => l.a13 !== null).map(l => cBR(l.c)))];
+  // CN: anos em que o servidor trocou o mês de alguma parcela em relação ao calendário do programa
+  const plano = ehCN() && $('paga13').checked && !motor.assistencial(+$('especie').value) ? motor.plano13({ini, fim, ini13: contaDesde(), cn13: opcoes13CN()}).filter(a => a.avos) : [];
+  const nomeMes = n => n ? NOMES_MES[n-1] : 'não houve';
+  const trocados = plano.map(a => ({...a, c1: TABELAS.adiant13[a.ano] ?? 0, c2: TABELAS.mes13[a.ano] ?? 11})).filter(a => a.p1 !== a.c1 || a.p2 !== a.c2)
+    .map(a => `${a.ano}, 1ª parcela: ${nomeMes(a.p1)}; 2ª ou única: ${nomeMes(a.p2)} (calendário do programa: ${a.c1 ? `${nomeMes(a.c1)} e ` : ''}${nomeMes(a.c2)})`);
+  const metade = !trocados.length || plano.some(a => a.lanc.length === 2) ? ' Metade em cada parcela quando as duas estão no período.' : '';
+  const parcelas13 = `${trocados.length ? ` Meses das parcelas alterados pelo servidor: ${trocados.join('. ')}.` : ''}${metade} Lançado em ${m13.join(', ') || 'nenhum mês'}.`;
+  const regras = ['Valores brutos, sem descontos e sem abatimento de outro benefício.','Mês parcial em base de 30 dias; o último dia do mês equivale ao dia 30.',
+    ...criteriosRenda(),
+    motor.assistencial(+$('especie').value) ? '' : !$('paga13').checked ? '13º não incluído.' : !ehCN() ? `13º: um avo por mês com 15 dias ou mais, contado desde ${dBR($('ini13').value)}; lançado em ${m13.join(', ') || 'nenhum mês'}; sem separação de adiantamento.`
+      : `13º: um avo por mês com 15 dias ou mais, contado desde ${dBR(contaDesde())} até o fim do período${$('pago13').checked ? `; o de ${fim.slice(0,4)} contado até dezembro, informado como pago integralmente` : ''}.${parcelas13}`,
+    `Correção: valor × (fator − 1), fator mínimo 1, até ${cBR(corr)}. Centavos truncados.`,
+    ...(of ? [`Fator: tabela oficial de benefícios pagos com atraso (art. 175 do Decreto 3.048/99), referência ${cBR(corr)}, ${esc(of.portaria)}; usada a linha do mês seguinte à competência.`,
+        `Arquivo: ${esc(of.arquivo || '—')}${of.sha ? ' (SHA-256 ' + esc(of.sha) + ')' : ''}.`]
+      : [`Fator calculado pelos índices mensais do segundo mês seguinte à competência (sem planilha oficial de ${cBR(corr)}). Último índice: ${esc(u[0])} — ${esc(u[1])}.`]),
+    `Salário mínimo, teto e reajustes: tabelas SHA-256 ${TABELAS.sha}. Calculadora de Complementos de Valores, versão 0.6.12 (em teste).`];
+  const longa = r.linhas.length > LINHAS_UMA_PAGINA;
+  $('estiloPagina').textContent = r.linhas.length > 12 ? '@page{@bottom-right{content:"Página " counter(page) " de " counter(pages);font:8px sans-serif}}' : '';
+  const idPagina = longa ? `<tr class="idp"><th colspan="10">NB ${v('especie')}/${v('nb')||'—'} · ${v('nome')||'—'} · período ${dBR(ini)} a ${dBR(fim)}</th></tr>` : '';
+  const lin = (a,b,c,d) => `<tr><td class="r">${a}</td><td>${b}</td><td class="r">${c}</td><td>${d}</td></tr>`;
+  $('folha').innerHTML = `<h2>${titulo[0]}</h2><div>${titulo[1]} · Emitida em ${hoje}</div>
+  <table class="id" style="margin-top:6px">${lin('Benefício',`NB ${v('especie')}/${v('nb')||'—'} — ${ESPECIES[+$('especie').value]}`,'Segurado',v('nome')||'—')}${lin('DIB / DIP',`${dBR($('dib').value)} / ${dBR($('dip').value)}`,'RMI',v('rmi') ? `R$ ${v('rmi')}` : '—')}${$('dcb').value?`<tr><td class="r">DCB</td><td colspan="3">${dBR($('dcb').value)}</td></tr>`:''}${lin('Período apurado',`${dBR(ini)} a ${dBR(fim)}`,'Correção até',cBR(corr))}<tr><td class="r">Motivo</td><td colspan="3">${esc(motivoFinal())||'—'}</td></tr></table>
+  <h3>Demonstrativo mensal (R$)</h3><table><thead>${idPagina}<tr><th>Compet.</th><th>Dias / avos</th><th>Renda</th><th>Reajuste</th><th>Mensalidade (101)</th><th>13º (104)</th><th>Valor do mês</th><th>Fator</th><th>Correção (110)</th><th>Total atualizado</th></tr></thead><tbody>${r.linhas.map(l => `<tr><td>${cBR(l.c)}</td><td>${l.dias}/30${l.a13!==null?` · 13º ${l.a13}/12${l.parte?` (${l.parte}ª de 2)`:''}`:''}</td><td>${brl(l.renda)}</td><td>${l.indice||''}</td><td>${brl(l.v101)}</td><td>${l.a13!==null?brl(l.v104):'—'}</td><td>${brl(l.valor)}</td><td>${fatorBR(l.fator)}</td><td>${brl(l.cor)}</td><td><b>${brl(l.total)}</b></td></tr>`).join('')}</tbody><tfoot><tr><td>Totais</td><td></td><td></td><td></td><td>${brl(t.v101)}</td><td>${brl(t.v104)}</td><td>${brl(t.valor)}</td><td></td><td>${brl(t.cor)}</td><td>${brl(t.total)}</td></tr></tfoot></table>
+  <div class="fecho"><div class="rodape"><div><h3>Resumo por rubrica</h3><table><tr><td>101 — Mensalidades</td><td>${brl(t.v101)}</td></tr><tr><td>104 — 13º salário</td><td>${brl(t.v104)}</td></tr><tr><td>110 — Correção monetária</td><td>${brl(t.cor)}</td></tr><tr><td><b>TOTAL ATUALIZADO</b></td><td style="font-size:13px"><b>R$ ${brl(t.total)}</b></td></tr></table></div><div><h3>Critérios e fontes</h3><ul>${regras.filter(x => x).map(x => `<li>${x}</li>`).join('')}</ul>${r.todosAvisos.length?`<h3>Ressalvas confirmadas pelo servidor</h3><ul>${r.todosAvisos.map(x => `<li>${esc(x)}</li>`).join('')}</ul>`:''}</div></div>
+  <div class="ref">Referência: NB ${v('especie')}/${v('nb')||'—'} · ${v('nome')||'—'} · período ${dBR(ini)} a ${dBR(fim)} · total atualizado R$ ${brl(t.total)}</div></div>`;
+}
+const LINHAS_UMA_PAGINA = 16;
+document.head.insertAdjacentHTML('beforeend', '<style id="estiloPagina"></style>');
+// Janela de atualização dos índices
+let candidata = null;
+function janelaLimpa() { candidata = null; $('arquivo').value = ''; $('resultado').innerHTML = ''; $('bConfirmar').classList.add('oculto');
+  $('bRestaurar').classList.toggle('oculto', !Object.keys(salvos()).length); }
+// depois de trocar índices, o resultado antigo deixa de valer
+function aposTroca(antes) {
+  const sel = $('corr').value; montaMeses(sel === antes ? '' : sel);
+  if (temDados) { $('ciente').checked = false; ['folha','tabela','totais'].forEach(i => $(i).innerHTML = ''); if (passo > 1) ir(2); revisa(); }
+}
+$('bIndices').onclick = () => { janelaLimpa(); montaMeses($('corr').value); $('janela').showModal(); };
+$('bFechar').onclick = () => $('janela').close();
+$('bEscolher').onclick = () => { $('arquivo').value = ''; $('arquivo').click(); };
+$('arquivo').onchange = async () => {
+  const f = $('arquivo').files[0]; if (!f) return;
+  candidata = null; $('bConfirmar').classList.add('oculto'); $('resultado').innerHTML = msg('aviso','Conferindo a planilha…');
+  try {
+    if (f.size > 2e6) throw new Error('Arquivo grande demais para ser a planilha de fatores.');
+    const buf = await f.arrayBuffer(), p = await Planilha.ler(buf);
+    p.arquivo = f.name; p.importada = new Date().toISOString().slice(0,10);
+    if (crypto.subtle) p.sha = [...new Uint8Array(await crypto.subtle.digest('SHA-256', buf))].map(x => x.toString(16).padStart(2,'0')).join('');
+    const r = Planilha.confere(p, TABELAS);
+    const cab = msg('ok', `Planilha de ${cBR(p.ref)} — ${p.portaria}. ${p.fatores.length} fatores lidos desde 07/1994.`);
+    if (r.erros.length) $('resultado').innerHTML = cab + r.erros.map(t => msg('erro',t)).join('') + '<p>Nada foi alterado. Confira se o arquivo é o oficial.</p>';
+    else { candidata = p; $('resultado').innerHTML = cab + r.notas.map(t => msg(t.startsWith('ATENÇÃO') ? 'aviso' : 'ok', t)).join(''); $('bConfirmar').classList.remove('oculto'); }
+  } catch (e) { $('resultado').innerHTML = msg('erro', e.message) + '<p>Nada foi alterado.</p>'; }
+};
+$('bConfirmar').onclick = () => {
+  const p = candidata; if (!p) return;
+  const antes = ultima(); TABELAS.oficiais[p.ref] = p; let gravou = true;
+  try { localStorage.setItem(CHAVE, JSON.stringify({...salvos(), [p.ref]: p})); gravou = !!salvos()[p.ref]; } catch (e) { gravou = false; }
+  if (gravou) problemaSalvos = '';
+  aposTroca(antes); janelaLimpa();
+  $('resultado').innerHTML = gravou ? msg('ok', `Índices de ${cBR(p.ref)} atualizados e salvos neste navegador.`)
+    : msg('aviso', `Índices de ${cBR(p.ref)} atualizados, mas o navegador não deixou salvar: valem só até fechar a página.`);
+};
+$('bRestaurar').onclick = () => {
+  if (!confirm('Apagar as planilhas importadas neste navegador?')) return;
+  const antes = ultima();
+  try { localStorage.removeItem(CHAVE); } catch (e) {}
+  for (const r in TABELAS.oficiais) delete TABELAS.oficiais[r];
+  Object.assign(TABELAS.oficiais, DE_FABRICA); problemaSalvos = ''; aposTroca(antes); janelaLimpa();
+  $('resultado').innerHTML = msg('ok','Voltaram a valer só os índices que vieram no programa.');
+};
+$('bPdf').onclick = () => { folha(); abre(4); };
+$('bImprimir').onclick = () => window.print();
+$('bVolta1').onclick = () => abre(1); $('bVolta2').onclick = () => abre(2); $('bVolta3').onclick = () => abre(3);
+$('bNovo').onclick = () => { if (!podeApagar()) return; limpa(); limpaErros1(); escolheFinalidade(''); $('txInf').value = $('txCon').value = ''; abre(1); };
+// ⓘ ao lado de cada título: abre ao passar o mouse ou ao clicar; fecha ao sair, clicar fora, mudar o foco ou Esc
+const ajudas = [...document.querySelectorAll('[data-ajuda]')].map((el, n) => {
+  const nome = el.textContent.trim(), caixa = document.createElement('span'), b = document.createElement('button'), balao = document.createElement('span');
+  caixa.className = 'ajuda'; b.type = 'button'; b.textContent = 'i';
+  b.setAttribute('aria-label', `Ajuda: ${nome}`); b.setAttribute('aria-expanded', 'false'); b.setAttribute('aria-controls', `balao${n}`);
+  balao.className = 'balao'; balao.id = `balao${n}`; balao.setAttribute('role', 'tooltip'); balao.textContent = el.dataset.ajuda; balao.hidden = true;
+  b.setAttribute('aria-describedby', balao.id); caixa.append(b, balao);
+  if (el.tagName === 'SUMMARY') el.append(caixa);
+  else { const tit = document.createElement('div'); tit.className = 'tit'; el.replaceWith(tit); tit.append(el, caixa); }
+  let fixo = false, espera;
+  const mostra = sim => { clearTimeout(espera); balao.hidden = !sim; b.setAttribute('aria-expanded', String(sim)); if (!sim) fixo = false; };
+  caixa.addEventListener('pointerenter', e => { if (e.pointerType !== 'mouse') return; fechaAjudas(caixa); mostra(true); });
+  // a pequena espera permite levar o mouse do ⓘ até o balão
+  caixa.addEventListener('pointerleave', e => { if (e.pointerType === 'mouse' && !fixo) espera = setTimeout(() => mostra(false), 250); });
+  b.addEventListener('click', e => { e.preventDefault(); e.stopPropagation(); if (fixo) mostra(false); else { fechaAjudas(caixa); mostra(true); fixo = true; } });
+  balao.addEventListener('click', e => { e.preventDefault(); e.stopPropagation(); });
+  caixa.addEventListener('focusout', e => { if (!caixa.contains(e.relatedTarget) && fixo) mostra(false); });
+  return {caixa, mostra};
+});
+function fechaAjudas(menos) { ajudas.forEach(a => { if (a.caixa !== menos) a.mostra(false); }); }
+document.addEventListener('pointerdown', e => { const dentro = e.target.closest?.('.ajuda'); fechaAjudas(dentro); });
+document.addEventListener('keydown', e => { if (e.key === 'Escape') fechaAjudas(); });
+limpa(); ir(1);
+</script></body></html>

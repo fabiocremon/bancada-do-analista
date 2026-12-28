@@ -1,0 +1,109 @@
+/* Textos de exigências e despachos (incorporado ao Controle de tarefas diárias).
+   Tudo sob #vista-textos, com as cores do projeto (variáveis de estilo.css). */
+#vista-textos {
+  --bd: var(--borda); --tx: #1d2733; --mut: #5d6b7a;
+  --warn: #fff3c4; --warn-bd: #e0b800; --danger: #b91c1c; --ok: #1b7a43;
+  font: 15px/1.5 "Segoe UI", Arial, sans-serif; color: var(--tx);
+}
+
+/* topo */
+#vista-textos .tx-topo { background: var(--azul-escuro); color: #fff; padding: 14px 20px; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; box-shadow: 0 2px 6px rgba(0,0,0,.25); }
+#vista-textos .tx-topo h1 { margin: 0; flex: 1; min-width: 220px; font-size: 24px; font-weight: 400; }
+#vista-textos .tx-topo button { background: rgba(255,255,255,.15); border: 1px solid rgba(255,255,255,.4); }
+#vista-textos .tx-topo button:hover { background: rgba(255,255,255,.28); }
+#vista-textos .tx-topo button.alerta { background: #f59e0b; color: #1f2937; border-color: #f59e0b; }
+#vista-textos .status { font-size: 13px; background: rgba(255,255,255,.15); padding: 4px 12px; border-radius: 14px; }
+
+/* botões, campos e foco */
+#vista-textos button, #vista-textos select, #vista-textos input, #vista-textos textarea { font: inherit; }
+#vista-textos button { cursor: pointer; border: 0; background: #5b6b82; color: #fff; border-radius: 4px; padding: 6px 12px; }
+#vista-textos button:hover { background: #3f4d62; }
+#vista-textos button.pri { background: var(--azul); }
+#vista-textos button.pri:hover { background: var(--azul-escuro); }
+#vista-textos button.perigo { background: var(--danger); }
+#vista-textos button.perigo:hover { background: #8f1515; }
+#vista-textos input[type=text], #vista-textos input[type=date], #vista-textos select, #vista-textos textarea { width: 100%; padding: 6px 8px; border: 1px solid #a9b8cf; border-radius: 4px; background: #fff; color: inherit; }
+#vista-textos textarea { resize: vertical; }
+#vista-textos :focus-visible { outline: 3px solid #f59e0b; outline-offset: 1px; }
+#vista-textos label { display: block; font-size: 13px; font-weight: 600; margin-bottom: 2px; color: var(--azul-escuro); }
+
+/* balões: lista de modelos e área principal */
+#vista-textos .tx-app { display: grid; grid-template-columns: 330px 1fr; gap: 18px; padding: 18px 20px; }
+#vista-textos .tx-lista, #vista-textos .tx-principal, #vista-textos .tx-interessado { background: #fff; border-radius: 12px; overflow: hidden; box-shadow: 0 3px 10px rgba(18,57,122,.18); min-width: 0; align-self: start; }
+#vista-textos .tx-direita { display: grid; gap: 18px; min-width: 0; align-content: start; }
+#vista-textos .tx-interessado { align-self: auto; }
+#vista-textos .tx-dados { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 12px; }
+#vista-textos .tx-interessado .barra { align-items: center; margin-bottom: 0; }
+#vista-textos h2 { margin: 0; padding: 11px 18px; font-size: 18px; font-weight: 500; color: #fff; background: var(--azul); }
+#vista-textos .tx-corpo { padding: 18px; }
+#vista-textos .tx-filtros { display: grid; gap: 8px; margin-bottom: 10px; }
+#vista-textos .tx-itens { list-style: none; margin: 0; padding: 0; max-height: calc(100vh - 340px); overflow: auto; }
+#vista-textos .tx-itens li button { width: 100%; text-align: left; border: 0; border-bottom: 1px solid var(--borda); border-radius: 0; padding: 8px 6px; background: none; color: var(--tx); }
+#vista-textos .tx-itens li button:hover, #vista-textos .tx-itens li button.sel { background: var(--azul-claro); }
+#vista-textos .tx-vazio { color: var(--mut); padding: 40px 10px; text-align: center; }
+
+/* conteúdo */
+#vista-textos .t { font-weight: 600; }
+#vista-textos .meta { font-size: 12px; color: var(--mut); }
+#vista-textos .dica { font-size: 12px; color: var(--mut); }
+#vista-textos .tag { display: inline-block; font-size: 11px; padding: 0 6px; border-radius: 9px; background: var(--azul-claro); color: var(--azul-escuro); margin-right: 4px; }
+#vista-textos .tag.desp { background: #e8f4ea; color: var(--ok); }
+#vista-textos .campos { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 12px; margin: 12px 0; }
+#vista-textos .barra { display: flex; gap: 8px; flex-wrap: wrap; margin: 12px 0; }
+#vista-textos .previa { white-space: pre-wrap; word-wrap: break-word; border: 1px solid var(--borda); border-radius: 6px; padding: 14px; background: #fff; font-family: Arial, sans-serif; font-size: 14px; line-height: 1.5; }
+#vista-textos .previa blockquote { margin: 0 0 0 36px; }
+#vista-textos .previa ul, #vista-textos .previa ol { margin: 0; padding-left: 36px; }
+#vista-textos .previa .s-p, #vista-textos .editor font[size="1"], #vista-textos .editor font[size="2"] { font-size: 12px; }
+#vista-textos .previa .s-g, #vista-textos .editor font[size="4"], #vista-textos .editor font[size="5"], #vista-textos .editor font[size="6"], #vista-textos .editor font[size="7"] { font-size: 16px; }
+#vista-textos .editor font[size="3"] { font-size: 14px; }
+#vista-textos .editor { min-height: 260px; max-height: 60vh; overflow: auto; }
+#vista-textos .falta { background: var(--warn); border-bottom: 2px solid var(--warn-bd); }
+#vista-textos .benefs { display: flex; flex-wrap: wrap; gap: 4px 14px; margin: 4px 0; }
+#vista-textos .benefs label { font-weight: 400; display: inline-flex; gap: 4px; align-items: center; margin: 0; color: var(--tx); }
+
+/* barra de formatação e campos comuns */
+#vista-textos .barra-fmt { display: flex; gap: 4px; flex-wrap: wrap; margin: 8px 0 6px; }
+#vista-textos button.fmt { min-width: 36px; padding: 4px 8px; font-weight: 600; background: var(--azul-claro); color: var(--azul-escuro); border: 1px solid var(--borda); }
+#vista-textos button.fmt:hover { background: #d3e1f5; }
+#vista-textos button.fmt.on { background: #bcd3f0; border-color: var(--azul); }
+#vista-textos button.fmt-i { font-style: italic; }
+#vista-textos button.fmt-u { text-decoration: underline; }
+#vista-textos .chips button { font-size: 12px; padding: 2px 8px; margin: 2px 2px 2px 0; background: var(--azul-claro); color: var(--azul-escuro); border: 1px solid var(--borda); }
+#vista-textos .chips button:hover { background: #d3e1f5; }
+
+/* aviso */
+#vista-textos #tx-aviso { position: fixed; bottom: 16px; left: calc(50% + var(--larg-menu) / 2); transform: translateX(-50%); background: #1d2733; color: #fff; padding: 9px 16px; border-radius: 6px; opacity: 0; transition: opacity .2s; pointer-events: none; z-index: 30; }
+#vista-textos #tx-aviso.on { opacity: 1; }
+
+@media (max-width: 800px) {
+  #vista-textos .tx-app { grid-template-columns: 1fr; }
+  #vista-textos .tx-itens { max-height: 260px; }
+  #vista-textos #tx-aviso { left: 50%; }
+}
+
+/* impressão: só o texto final (sem menu, topo, lista nem formulário) */
+@media print {
+  body { padding-left: 0; background: #fff; }
+  #menu { display: none !important; }
+  #vista-textos .no-print, #vista-textos .tx-topo, #vista-textos .tx-lista { display: none !important; }
+  #vista-textos .tx-app { display: block; padding: 0; max-width: none; }
+  #vista-textos .tx-direita { display: block; }
+  #vista-textos .tx-principal { box-shadow: none; border-radius: 0; overflow: visible; }
+  #vista-textos .tx-corpo { padding: 0; }
+  #vista-textos .previa { border: 0; padding: 0; }
+  #vista-textos .falta { background: none; border: 0; }
+}
+
+/* gerenciar campos dos modelos */
+#vista-textos .chips button.gerenciar { background: #fff; border-style: dashed; }
+dialog.tx-dlg { padding: 0; border: 0; border-radius: 12px; overflow: hidden; width: min(640px, 94vw); box-shadow: 0 8px 30px rgba(18,57,122,.4); }
+dialog.tx-dlg::backdrop { background: rgba(18,57,122,.45); }
+dialog.tx-dlg h2 { margin: 0; padding: 11px 18px; font-size: 18px; font-weight: 500; color: #fff; background: var(--azul); }
+dialog.tx-dlg .tx-corpo { padding: 18px; }
+dialog.tx-dlg .dica { font-size: 12px; color: var(--mut); }
+dialog.tx-dlg .barra { display: flex; gap: 8px; flex-wrap: wrap; margin: 12px 0 0; }
+dialog.tx-dlg .barra input { flex: 1; min-width: 180px; }
+.tx-campos { list-style: none; margin: 10px 0 0; padding: 0; max-height: 46vh; overflow: auto; }
+.tx-campos li { display: flex; align-items: center; gap: 8px; padding: 6px 4px; border-bottom: 1px solid var(--borda); }
+.tx-campos li code { font-weight: 600; min-width: 150px; }
+.tx-campos li .dica { flex: 1; }

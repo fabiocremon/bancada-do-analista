@@ -1,0 +1,58 @@
+﻿{
+  "manifest_version": 3,
+  "name": "Planilha Salarial - Diferenças INSS",
+  "version": "2.1",
+  "description": "Extensão para calcular diferenças salariais e enviar automaticamente para o SAL. Calcula valores corretos baseados no salário mínimo e envia as diferenças.",
+  
+  "action": {
+    "default_popup": "src/popup/popup.html",
+    "default_title": "Calcular Diferenças Salariais",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    }
+  },
+  
+  "icons": {
+    "16": "icons/icon16.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  
+  "background": {
+    "service_worker": "src/background/background.js",
+    "type": "module"
+  },
+  
+  "content_scripts": [
+    {
+      "matches": [
+        "*://vip-psalweb.prevnet/*",
+        "*://portal.inss.gov.br/*",
+        "*://*/*PortalSalIntranet*"
+      ],
+      "js": ["src/content/content.js"],
+      "run_at": "document_idle"
+    }
+  ],
+  
+  "permissions": [
+    "tabs",
+    "scripting",
+    "activeTab"
+  ],
+  
+  "host_permissions": [
+    "*://vip-psalweb.prevnet/*",
+    "*://portal.inss.gov.br/*",
+    "https://api.bcb.gov.br/*"
+  ],
+
+  "web_accessible_resources": [
+    {
+      "resources": ["icons/*"],
+      "matches": ["<all_urls>"]
+    }
+  ]
+}

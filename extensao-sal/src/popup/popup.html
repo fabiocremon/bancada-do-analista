@@ -1,0 +1,139 @@
+﻿<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <title>Calculadora de Valores em Atraso</title>
+  <link rel="stylesheet" href="popup.css" />
+</head>
+
+<body>
+
+  <div style="text-align: center; margin-bottom: 10px;">
+    <img src="../../icons/icon128.png" alt="Ícone" width="64" height="64" />
+    <h1 style="margin: 5px 0 0 0;">Calculadora de Valores em Atraso</h1>
+  </div>
+
+  <h3>Preencher Pagamentos</h3>
+
+  <div class="barra-sm">
+    <span id="statusSalarioMinimo" class="status-sm status-aviso">Salário mínimo: carregando...</span>
+    <button id="atualizarSalariosBtn" type="button" title="Consulta novamente a API do Banco Central">Atualizar</button>
+  </div>
+
+  <div class="linha">
+    <div class="campo">
+      <label for="dataInicio">Data Início (MM/AAAA):</label>
+      <input type="text" id="dataInicio" placeholder="01/2026" maxlength="7" inputmode="numeric" autocomplete="off" />
+    </div>
+
+    <div class="campo">
+      <label for="dataFim">Data Fim (MM/AAAA):</label>
+      <input type="text" id="dataFim" placeholder="12/2026" maxlength="7" inputmode="numeric" autocomplete="off" />
+    </div>
+  </div>
+
+  <div class="linha">
+    <div class="campo">
+      <label for="codigoPagamento">Código de Pagamento:</label>
+      <select id="codigoPagamento">
+        <option value="Selecione">Selecione</option>
+        <option value="1007">1007 - CI Recolhimento Mensal 20%</option>
+        <option value="1120">1120 - CI com deducao de 45% (LEI 9876/99)</option>
+        <option value="1163">1163 - CI Recolhimento Mensal 11%</option>
+        <option value="1236">1236 - CI Optante LC 123 Mensal Rural</option>
+        <option value="1244">1244 - CI Optante LC 123 Mensal Rural Compl</option>
+        <option value="1287">1287 - CI Mensal Rural</option>
+        <option value="1295">1295 - CI Optante LC 123 Compl</option>
+        <option value="1805">1805 - CI c/ direito a deducao Mensal - Rural</option>
+        <option value="1902">1902 - CI Diferencas de Valores de Contribuicoes</option>
+        <option value="1910">1910 - CI MEI Complementacao Mensal</option>
+
+        <option value="1406">1406 - Fac Recolhimento Mensal 20%</option>
+        <option value="1473">1473 - Fac Recolhimento Mensal 11%</option>
+        <option value="1821">1821 - Fac Exerce Mandato Eletivo / Rec Compl</option>
+        <option value="1929">1929 - Fac Baixa Renda Mensal</option>
+        <option value="1686">1686 - Fac Optante LC 123/06 Compl</option>
+        <option value="1830">1830 - Fac Compl Pl Simplificado</option>
+        <option value="1945">1945 - Fac Baixa Renda Complemento</option>
+      </select>
+    </div>
+
+    <div class="campo">
+
+      <label for="salario">Valor da Contribuição (R$):</label>
+
+      <input type="number" id="salario" step="0.01" />
+
+      <div style="margin-top: 5px; display: flex; align-items: center; align-self: flex-start; justify-content: flex-start;">
+
+        <input type="checkbox" id="gfipCheckbox" style="margin-right: 5px;">
+
+        <label for="gfipCheckbox" style="font-weight: normal;">GFIP</label>
+
+      </div>
+
+    </div>
+</div>
+
+  <button id="preencherIntervaloBtn">Preencher Intervalo</button>
+
+  <table id="tabela">
+    <thead>
+      <tr>
+        <th><input type="checkbox" id="selecionarTodos" title="Selecionar todos"></th>
+        <th>Competência</th>
+        <th>Código de Pagamento</th>
+        <th>Valor Pago</th>
+        <th>Valor Correto</th>
+        <th>Diferença</th>
+        <th>Envio</th>
+      </tr>
+    </thead>
+    <tbody></tbody>
+  </table>
+
+  <div class="botoes-centralizados">
+    <div class="linha-botoes">
+      <button id="limparBtn">Excluir Tudo</button>
+      <button id="excluirSelecionadosBtn">Excluir Selecionados</button>
+    </div>
+    <div class="linha-botoes">
+      <button id="imprimirBtn">Imprimir Tabela</button>
+      <button id="salvarArquivoBtn">Salvar Tabela (CSV)</button>  
+    </div>
+    <input type="file" id="abrirArquivoBtn" accept=".csv" style="margin-top: 10px;" />
+  </div>
+
+  <!-- Seção de envio ao portal - REFORMULADA -->
+  <div class="secao-envio">
+    <h3>Enviar para o Portal</h3>
+    
+    <div class="aviso-importante">
+      <strong>IMPORTANTE:</strong> 
+      <ul style="margin: 5px 0; padding-left: 20px; text-align: left;">
+        <li>Certifique-se de que o Portal está <strong>aberto</strong> na página correta</li>
+        <li>O sistema enviará apenas as <strong>DIFERENÇAS</strong> calculadas</li>
+        <li>Selecione os registros na tabela antes de enviar</li>
+        <li>Cada envio é confirmado na tabela do SAL; veja o resultado na coluna <strong>Envio</strong> (passe o mouse para ver o motivo)</li>
+      </ul>
+    </div>
+
+    <button id="selecionarPendentesBtn" type="button" title="Marca as linhas que ainda não foram confirmadas no SAL (para reenviar falhas)">
+      Selecionar não confirmadas
+    </button>
+
+    <button id="enviarParaPortalBtn" title="Envia os registros selecionados para o Portal usando as diferenças calculadas">
+      Enviar Selecionados para Portal
+    </button>
+  </div>
+
+  <hr />
+  <footer>
+    Versão <strong>2.1</strong><br />
+    Dúvidas: use o <a href="https://docs.google.com/forms/d/e/1FAIpQLSdL5Wbnzg3V4DuukFbSzZMXlJhJpZ0EfkqeskDk6gIFH3y30w/viewform" target="_blank" rel="noopener noreferrer"><strong>Fale comigo</strong></a> da Bancada do Analista
+  </footer>
+
+  <script type="module" src="main.js"></script>
+
+</body>
+</html>

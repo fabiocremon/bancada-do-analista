@@ -1,0 +1,52 @@
+<header><div class="titulo"><h1>Calculadora de Complementos de Valores</h1></div><span class="selo">Versão 0.6.12 · em teste · conferir antes de usar</span>
+<div class="menu"><span id="situacao"></span><a class="b" id="bPagina" target="_blank" rel="noopener noreferrer" href="https://www.gov.br/previdencia/pt-br/assuntos/previdencia-social/legislacao/indice-de-atualizacao-dos-beneficios-pagos-com-atraso">Página de índices ↗</a><button type="button" class="b" id="bIndices">Atualizar índices</button></div></header>
+<div id="faixaIndice" class="faixaIndice oculto" role="status"><span id="faixaTexto"></span><span class="acoes"><button type="button" class="b" id="bFaixaIndices">Atualizar índices</button><button type="button" class="b" id="bFaixaFecha">Fechar</button></span></div>
+<dialog id="janela" aria-labelledby="tJanela">
+ <h2 id="tJanela">Atualizar índices</h2><p id="atual"></p>
+ <ol><li>Clique em <b>Página de índices</b> no menu.</li><li>Na lista do ano atual, clique no mês mais recente para baixar a planilha.</li><li>Clique em <b>Escolher planilha</b> e selecione o arquivo salvo, em geral na pasta <b>Downloads</b>.</li><li>Confira o resultado e clique em <b>Confirmar atualização</b>.</li></ol>
+ <p class="dica">Só os índices ficam salvos neste navegador. Isso não atualiza salário mínimo, teto, reajuste anual nem meses do 13º.</p>
+ <input type="file" id="arquivo" accept=".xlsx" class="oculto">
+ <div id="resultado" role="status"></div>
+ <div class="botoes"><button type="button" class="b pri" id="bEscolher">Escolher planilha</button><button type="button" class="b pri oculto" id="bConfirmar">Confirmar atualização</button><button type="button" class="b" id="bFechar">Fechar</button></div>
+ <div class="botoes"><button type="button" class="link oculto" id="bRestaurar">Apagar as planilhas importadas neste navegador</button></div>
+</dialog>
+<nav id="passos" aria-label="Etapas"></nav>
+<p class="soImpressao">Para imprimir a planilha, volte à calculadora e use <b>Montar PDF</b>.</p>
+<main>
+<div id="faixa" class="faixa oculto"></div>
+<section id="p1">
+ <div class="cartao solto"><div class="finalidade"><h2 tabindex="-1">Para que é o cálculo?</h2>
+  <div class="opcoes" id="gFin"><button type="button" class="opcao" data-fin="pagamento" aria-pressed="false"><b>COMPLEMENTO POSITIVO - CP</b>Valores que a pessoa não recebeu.</button><button type="button" class="opcao" data-fin="consignacao" aria-pressed="false"><b>COMPLEMENTO NEGATIVO - CN</b>Valores recebidos indevidamente.</button></div></div><div id="erroFin" role="alert"></div></div>
+ <div class="cartao"><h2 data-ajuda="O programa lê o CONBAS e o INFBEN e preenche os campos. Também é possível digitar.">Cole as telas do SIBE</h2><p class="dica">Em cada tela, selecione tudo, copie e cole aqui. Depois da leitura, o texto é apagado destas caixas.</p>
+  <div class="grade telas"><div><label>CONBAS<textarea class="tela" id="txCon" spellcheck="false" autocomplete="off"></textarea></label><div id="erroCon" role="alert"></div></div><div><label>INFBEN<textarea class="tela" id="txInf" spellcheck="false" autocomplete="off"></textarea></label><div id="erroInf" role="alert"></div></div></div>
+  <div id="erro1" role="alert"></div><div id="diag1"></div>
+  <div class="botoes"><button type="button" class="b pri" id="bLer">Ler telas</button><button type="button" class="b" id="bManual">Digitar manualmente</button><button type="button" class="b" id="bExemplo">Preencher com exemplo fictício</button></div></div>
+</section>
+<section id="p2" class="oculto">
+ <div id="resumo" class="cartao resumo oculto" tabindex="-1"></div>
+ <div id="leitura"></div>
+ <div class="cartao"><h2 tabindex="-1" data-ajuda="A espécie define as regras, a DIB os reajustes e a RMI o valor inicial. A MR base serve para conferência. A DCB vem do CONBAS.">Confira os dados do benefício</h2><p class="dica">Corrija o que for preciso.</p>
+  <h3>Identificação</h3><div class="grade ident"><label>Número do benefício<input id="nb"></label><label>Nome do segurado<input id="nome"></label><label>Espécie<input id="especie" inputmode="numeric" maxlength="2"></label></div>
+  <h3>Datas</h3><div class="grade"><label>DIB<input type="date" id="dib"></label><label>DIP<input type="date" id="dip"></label><label>DDB<input type="date" id="ddb"></label><label>DCB (opcional)<input type="date" id="dcb"></label></div>
+  <h3>Valores</h3><div class="grade"><label>RMI (R$)<input id="rmi" inputmode="decimal" placeholder="não preenchido"></label><label>MR base na tela (R$)<input id="mrBase" inputmode="decimal" placeholder="não preenchido"></label><label>Competência do último cálculo<input id="compMr" placeholder="mm/aaaa"></label></div>
+  <div class="botoes"><label class="marca"><input type="checkbox" id="acumulacao">Possui acumulação</label><label class="marca"><input type="checkbox" id="acompanhante">Tem adicional de acompanhante</label></div></div>
+ <div class="cartao" id="cRenda"><h2 data-ajuda="De qual valor a conta começa. O normal é a RMI na DIB. DIB anterior a 07/1994 exige uma renda conhecida.">Ponto de partida da renda</h2><p class="dica" id="dicaRenda">Normalmente a conta parte da RMI, na DIB. Para benefício antigo, é possível partir de uma renda já conhecida, como a MR base da tela.</p>
+  <div class="botoes" style="margin-top:0"><label class="marca"><input type="checkbox" id="usaConhecida">Partir de uma renda já conhecida</label></div>
+  <div id="gConhecida" class="oculto"><div class="grade" style="margin-top:10px"><label>Valor dessa renda (R$)<input id="vConhecida" inputmode="decimal" placeholder="não preenchido"></label><label>Mês dessa renda<input id="mConhecida" placeholder="mm/aaaa"></label></div><div class="botoes"><button type="button" class="b" id="bUsaMr">Usar a MR base da tela</button></div></div>
+  <details id="gTeto" style="margin-top:14px"><summary data-ajuda="Só para benefício limitado ao teto. Vêm no CONBAS."><b>Índices de reajuste do teto (opcional)</b></summary><p class="dica">Só para benefício limitado ao teto. Vêm no CONBAS, em "Índice de Reajuste Teto". Deixe em branco o que não houver.</p><div class="grade"><label>No primeiro reajuste<input id="tIni" placeholder="opcional (ex.: 1,0452)"></label><label>Emenda 20 (12/1998)<input id="t20" placeholder="opcional (ex.: 1,0452)"></label><label>Emenda 41 (01/2004)<input id="t41" placeholder="opcional (ex.: 1,0452)"></label></div></details></div>
+ <div class="cartao"><h2 data-ajuda="Início, fim, mês da correção e motivo. No CP, a caixa de cessação limita os avos do 13º ao fim do período.">Período a calcular</h2><div class="grade">
+  <label>Início *<input type="date" id="ini" aria-required="true"></label><label>Fim *<input type="date" id="fim" aria-required="true"></label><label>Corrigir até<select id="corr"></select></label></div>
+  <div class="botoes"><label class="marca" id="cessaL"><input type="checkbox" id="cessa">O benefício cessa no fim do período</label><label class="marca oculto" id="umDiaL"><input type="checkbox" id="umDia">Pagar 1 dia no mês que começa no dia 31</label></div>
+  <label id="gMotivoOpc" class="oculto" style="margin-top:12px">Motivo (aparece no PDF)<select id="motivoOpc"><option value="">Escolha o motivo</option><option>1 - Valor recebido ou creditado após óbito do titular</option><option>2 - Recebimento após DCB</option><option>3 - Acumulação indevida</option><option>4 - Concessão indevida</option><option value="outro">Outro (digitar)</option></select></label>
+  <label id="gMotivo" style="margin-top:12px"><span id="tMotivo">Motivo (aparece no PDF)</span><textarea id="motivo" rows="2"></textarea></label></div>
+ <div class="cartao"><div class="inclui13"><h2 id="t13">Incluir 13º?</h2><div class="simnao" role="group" aria-labelledby="t13"><button type="button" class="escolha" id="b13s" aria-pressed="true">Sim</button><button type="button" class="escolha" id="b13n" aria-pressed="false">Não</button></div><input type="checkbox" id="paga13" checked hidden><span class="dica oculto" id="sem13">Esta espécie não tem 13º (art. 22 do Decreto 6.214/2007).</span></div>
+  <div id="c13"><div class="grade" id="g13"><label id="ini13L">Contar a partir de<input type="date" id="ini13"></label><label id="ini13cnL" class="oculto">Contar os avos a partir de<input type="date" id="ini13cn"></label></div><div id="tab13" class="tab13 oculto"></div>
+  <div id="guarda13" hidden><label class="marca oculto" id="pago13L"><input type="checkbox" id="pago13"><span id="pago13T"></span></label></div></div></div>
+ <div class="cartao" id="cAvisos"><h2 tabindex="-1" data-ajuda="Erro impede o resultado. Aviso permite seguir após confirmação e sai no PDF.">Avisos</h2><div id="avisos"></div><label class="marca oculto" id="cienteL"><input type="checkbox" id="ciente">Li os avisos e confirmo os dados</label></div>
+ <div class="barra"><button type="button" class="b" id="bVolta1">Voltar</button><span id="contagem" role="status"></span><button type="button" class="link oculto" id="bIrAvisos">Ir para os avisos</button><button type="button" class="b pri fim" id="bCalc">Ver resultado</button></div>
+</section>
+<section id="p3" class="oculto"><div class="totais" id="totais"></div><div class="cartao"><h2 tabindex="-1" data-ajuda="Valores de cada competência. Clique em um mês para ver a conta.">Mês a mês</h2><p class="dica">Clique em um mês para ver a conta.</p><div class="rolar" id="tabela"></div></div>
+ <div class="barra"><button type="button" class="b" id="bVolta2">Corrigir dados</button><span id="totalBarra"></span><button type="button" class="b pri fim" id="bPdf">Montar PDF</button></div></section>
+<section id="p4" class="oculto"><div class="cartao naoimprime"><h2 tabindex="-1" data-ajuda="Imprima ou salve em PDF.">Planilha para o processo</h2><p class="dica">Clique em imprimir e escolha <b>Salvar como PDF</b>. Desmarque "Cabeçalhos e rodapés" nas opções de impressão. Se cancelar, nada é gravado.</p><div class="botoes" style="margin-top:0"><button type="button" class="b" id="bVolta3">Voltar</button><button type="button" class="b pri" id="bImprimir">Imprimir ou salvar PDF</button><button type="button" class="b" id="bNovo">Novo cálculo (apaga os dados)</button></div></div><div class="rolar"><div id="folha"></div></div></section>
+</main>
+<footer class="nota-pagina">* Os dados do segurado ficam só neste computador e somem ao fechar a página.</footer>

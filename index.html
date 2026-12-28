@@ -1,0 +1,208 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Bancada do Analista</title>
+<link rel="icon" type="image/svg+xml" href="assets/logo.svg">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--p:#2E5E3E;--pd:#21452D;--a:#7A4B2A;--soft:#E7EFE8;--bg:#F4F6F3;--card:#fff;--ink:#1B241D;--mut:#55605A;--line:#D9DED8}
+:root[data-cor=marrom]{--p:#5C3820;--pd:#432814;--a:#2E5E3E;--soft:#F1E7DC;--bg:#F7F3EE;--line:#E2D8CC}
+:root[data-cor=azul]{--p:#1F4E79;--pd:#163A5B;--a:#C08A4E;--soft:#E3ECF5;--bg:#F2F5F9;--line:#D5DEE8}
+:root[data-theme=dark]{color-scheme:dark;--bg:#121614;--card:#1B211E;--ink:#E9EEEA;--mut:#A6B0AA;--line:#2C3530;--soft:#22302A}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Manrope,system-ui,sans-serif;overflow-x:clip}
+.top{background:var(--p);color:#fff;border-bottom:5px solid var(--a)}
+.top .in{max-width:1180px;margin:auto;padding:14px 16px;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.logo{width:52px;height:52px;border-radius:12px;background:#fff;padding:2px;flex:none}
+.marca b{display:block;font-size:22px;line-height:1.1}.marca span{font-size:14px;opacity:.85}
+.temas{margin-left:auto;display:flex;gap:6px;align-items:center;font-size:14px}
+.temas button{width:34px;height:34px;border-radius:50%;border:3px solid rgba(255,255,255,.5);cursor:pointer}
+.temas button[aria-pressed=true]{border-color:#fff;outline:2px solid #fff;outline-offset:2px}
+.faixa{background:var(--soft);border-bottom:1px solid var(--line)}
+.faixa .in{max-width:1180px;margin:auto;padding:28px 16px;display:grid;gap:14px}
+h1{margin:0;font-size:clamp(28px,4.5vw,40px);line-height:1.08;color:var(--p)}
+:root[data-theme=dark] h1{color:#fff}
+.faixa p{margin:0;max-width:62ch;color:var(--mut)}
+input[type=search]{font:inherit;font-size:16px;padding:12px 14px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);max-width:480px;width:100%}
+input:focus-visible,button:focus-visible,a:focus-visible{outline:3px solid var(--a);outline-offset:2px}
+main{max-width:1180px;margin:auto;padding:24px 16px;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;display:flex;flex-direction:column;gap:8px}
+.card.dest{grid-column:1/-1;border:2px solid var(--p)}
+.card h2{margin:0;font-size:20px}
+.card p{margin:0;color:var(--mut);flex:1}
+.tags{display:flex;gap:6px;flex-wrap:wrap}
+.tag{font-size:13px;font-weight:700;padding:2px 10px;border-radius:999px;background:var(--soft);color:var(--p)}
+:root[data-theme=dark] .tag{color:#fff}
+.tag.teste{background:#FCEFD6;color:#7A4B2A}
+.obs{font-size:14px;color:var(--mut);border-left:3px solid var(--a);padding-left:10px}
+.btn{align-self:flex-start;display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:10px;background:var(--p);color:#fff;font-weight:700;text-decoration:none}
+.btn:hover{background:var(--pd)}
+.vazio{grid-column:1/-1;color:var(--mut)}
+.faq{max-width:1180px;margin:auto;padding:8px 16px 32px}
+.faq h2{font-size:26px;margin:0 0 12px;color:var(--p)}
+:root[data-theme=dark] .faq h2{color:#fff}
+.faq details{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:4px 18px;margin-bottom:10px}
+.faq summary{cursor:pointer;font-weight:700;font-size:17px;padding:12px 0;min-height:44px}
+.faq .scroll{overflow-x:auto}
+.faq table{border-collapse:collapse;width:100%;min-width:560px;font-size:15px}
+.faq th,.faq td{border-bottom:1px solid var(--line);padding:8px 10px;text-align:left}
+.faq th{background:var(--soft);color:var(--p)}
+:root[data-theme=dark] .faq th{color:#fff}
+.faq ul{padding-left:20px;color:var(--mut)}
+button.btn{border:0;font:inherit;font-weight:700;cursor:pointer}
+.ver{font-size:13px;color:var(--mut)}
+dialog#uso{border:0;border-radius:16px;padding:0;max-width:min(520px,92vw);background:var(--card);color:var(--ink);box-shadow:0 20px 60px rgba(0,0,0,.3)}dialog#uso::backdrop{background:rgba(0,0,0,.45)}
+dialog#nov{border:0;border-radius:16px;padding:0;max-width:min(460px,92vw);background:var(--card);color:var(--ink);box-shadow:0 20px 60px rgba(0,0,0,.3)}
+dialog#nov::backdrop{background:rgba(0,0,0,.45)}
+#nov .hd{background:var(--p);color:#fff;padding:16px 20px;border-bottom:4px solid var(--a)}
+#nov .hd b{display:block;font-size:20px}#nov .hd span{font-size:14px;opacity:.9}
+#nov .bd{padding:16px 20px}#nov ul{margin:0 0 16px;padding-left:20px}
+#nov .ac{display:flex;gap:10px;flex-wrap:wrap}
+#nov .sec{background:transparent;color:var(--p);border:1px solid var(--line)}
+.uso-l{align-self:flex-start;background:none;border:0;padding:6px 0;color:var(--p);font:inherit;font-size:14px;font-weight:600;text-decoration:underline;cursor:pointer;min-height:32px}
+:root[data-theme=dark] .uso-l{color:#fff}
+#uso ol{margin:0 0 14px;padding-left:22px}#uso li{margin-bottom:6px}
+#uso .print{border:2px dashed var(--line);border-radius:10px;padding:22px;text-align:center;color:var(--mut);font-size:14px;margin-bottom:14px}
+#uso .obs2{font-size:13px;color:var(--mut);margin:0 0 14px}
+.mk{border:1px solid var(--line);border-radius:10px;overflow:hidden;background:#fff;color:#1b241d;font-size:12px;text-align:left}
+.mk-bar{background:#2E5E3E;color:#fff;font-weight:700;padding:6px 10px}
+.mk-b{padding:10px;display:grid;gap:8px}.mk-2{grid-template-columns:minmax(0,34%) minmax(0,1fr)}
+.mk-side{display:grid;gap:4px;align-content:start}.mk-side span{padding:4px 6px;border-radius:6px;background:#f1f3f0}.mk-side span.on{background:#DCEBDF;font-weight:700}
+.mk-ta{border:1px dashed #b9c2bb;border-radius:6px;padding:12px;color:#55605a;background:#fafbf9}.mk-ta span{font-size:10px}.mk-ta.half{flex:1}
+.mk-row{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.mk-btn{display:inline-block;background:#2E5E3E;color:#fff;border-radius:6px;padding:4px 10px;font-weight:700;justify-self:start}.mk-btn.sec{background:#e7efe8;color:#2E5E3E}.mk-btn.sm{font-size:11px}
+.mk-chip{background:#f1f3f0;border-radius:6px;padding:3px 8px}
+.mk-opt{border:1px solid #b9c2bb;border-radius:6px;padding:6px 10px}.mk-opt.on{border-color:#2E5E3E;background:#DCEBDF;font-weight:700}
+.mk-t{border-collapse:collapse;width:100%}.mk-t th,.mk-t td{border-bottom:1px solid #e3e7e2;padding:3px 5px;text-align:left}.mk-t th{background:#f1f3f0}
+.mk-box{background:#f7f3ee;border-radius:6px;padding:6px 8px;margin-bottom:6px}.mk-txt{border:1px solid #e3e7e2;border-radius:6px;padding:8px;margin-bottom:6px}.mk-txt mark{background:#fff3b0}
+#uso .print{padding:10px}#uso .cap{display:block;font-size:12px;color:var(--mut);margin-top:6px;text-align:center}
+#ferr{position:fixed;inset:0;z-index:20;background:var(--bg);display:flex;flex-direction:column}#ferr[hidden]{display:none}
+#ferr-bar{position:sticky;top:0;display:flex;gap:6px;flex-wrap:wrap;align-items:center;background:var(--p);padding:8px 12px;border-bottom:4px solid var(--a)}
+#ferr-bar button{background:transparent;color:#fff;border:1px solid rgba(255,255,255,.35);border-radius:8px;padding:0 12px;min-height:40px;font:inherit;font-size:14px;font-weight:600;cursor:pointer}
+#ferr-bar button[aria-current=page]{background:#fff;color:var(--p)}
+#ferr-bar .lg{width:34px;height:34px;border-radius:8px;background:#fff;padding:1px;margin-right:4px}
+#ferr-c{flex:1;display:flex;flex-direction:column;min-height:0}
+.quadro{flex:1;display:flex;flex-direction:column;min-height:0}.quadro[hidden]{display:none}
+.quadro iframe{flex:1;width:100%;border:0;background:#fff;min-height:0}
+.quadro .baixar{display:flex;flex-wrap:wrap;align-items:center;gap:12px;padding:10px 16px;background:var(--soft);border-bottom:1px solid var(--line)}
+.quadro .baixar p{margin:0;flex:1 1 260px;font-size:14px;color:var(--mut)}
+#ferr-bar .nova{margin-left:auto;color:#fff;font-size:14px;font-weight:600}
+body.em-ferr{overflow:hidden}
+.fale{max-width:1180px;margin:0 auto 28px;padding:0 16px}
+.fale div{background:var(--soft);border:1px solid var(--line);border-radius:14px;padding:18px;display:flex;flex-wrap:wrap;align-items:center;gap:14px}
+.fale p{margin:0;flex:1 1 280px}
+.fale small{display:block;color:var(--mut)}
+.faq .sub{margin:4px 0 6px;font-weight:600}
+.faq ul.cols{columns:2 320px;column-gap:28px}
+.faq ul.cols li{break-inside:avoid;margin-bottom:4px}
+.faq .fonte{font-size:14px;color:var(--mut);margin:0 0 12px}
+footer{border-top:1px solid var(--line);background:var(--card)}
+footer .in{max-width:1180px;margin:auto;padding:18px 16px 30px;font-size:14px;color:var(--mut);display:grid;gap:6px}
+.esboco{font-size:13px;color:var(--mut)}
+</style></head><body>
+<header class="top"><div class="in">
+<img class="logo" src="assets/logo.svg" alt="">
+<div class="marca"><b>Bancada do Analista</b><span>Ferramentas feitas por analista, pra analista</span></div>
+<div class="temas" role="group" aria-label="Cor do tema"><span>Tema</span>
+<button data-c="verde" style="background:#2E5E3E" aria-label="Verde"></button>
+<button data-c="marrom" style="background:#5C3820" aria-label="Marrom"></button>
+<button data-c="azul" style="background:#1F4E79" aria-label="Azul"></button></div>
+</div></header>
+<section class="faixa"><div class="in">
+<h1>As ferramentas do dia a dia, sempre na versão mais nova</h1>
+<p>Abra direto daqui. Quando uma ferramenta for atualizada, a versão nova já aparece nesta página, sem precisar receber arquivo de ninguém.</p>
+<label for="busca" class="esboco">Procurar ferramenta</label>
+<input type="search" id="busca" placeholder="Ex.: exigência, consignação, tarefas">
+</div></section>
+<main id="lista"></main>
+<section class="faq" id="duvidas"><h2>Dúvidas frequentes</h2>
+<details open><summary>Aposentadoria da pessoa com deficiência (LC 142/2013): B42 e B41</summary>
+<div class="scroll"><table><thead><tr><th>Grau</th><th>B42, tempo de contribuição, mulher</th><th>B42, tempo de contribuição, homem</th><th>B41, idade, mulher</th><th>B41, idade, homem</th><th>B41, tempo de contribuição</th></tr></thead>
+<tbody><tr><td>Grave</td><td>20 anos</td><td>25 anos</td><td>55 anos</td><td>60 anos</td><td>15 anos</td></tr>
+<tr><td>Moderada</td><td>24 anos</td><td>29 anos</td><td>55 anos</td><td>60 anos</td><td>15 anos</td></tr>
+<tr><td>Leve</td><td>28 anos</td><td>33 anos</td><td>55 anos</td><td>60 anos</td><td>15 anos</td></tr></tbody></table></div>
+<ul><li>O B42 não tem idade mínima.</li><li>O B41 exige 15 anos de contribuição como pessoa com deficiência, em qualquer grau.</li><li>Nos dois, a deficiência deve estar comprovada na DER ou na data em que os requisitos foram implementados. A carência não precisa ter sido cumprida enquanto havia deficiência.</li><li>Na regra geral, a aposentadoria programada pede 62 anos (mulher) e 65 anos (homem). Para quem se filiou até 13/11/2019, a aposentadoria por idade pede 60 anos (mulher) e 65 anos (homem).</li></ul>
+<p class="fonte">Fonte: IN PRES/INSS 128/2022, arts. 311 e 314, com alterações até a IN 212/2026.</p>
+</details>
+<details><summary>Documentos para comprovar vínculo empregatício</summary>
+<p class="sub">Admissão e demissão antes da Carteira de Trabalho Digital: um destes documentos em meio físico, contemporâneo à atividade.</p>
+<ul class="cols"><li>Carteira Profissional (CP) ou Carteira de Trabalho e Previdência Social (CTPS)</li><li>Ficha ou Livro de Registro de Empregados, original ou cópia autenticada, com declaração da empresa assinada e identificada pelo responsável</li><li>Contrato individual de trabalho</li><li>Acordo coletivo de trabalho, desde que o trabalhador seja signatário e haja registro na DRT</li><li>Termo de rescisão contratual ou comprovante de recebimento do FGTS</li><li>Extrato analítico do FGTS, carimbado e assinado por empregado da Caixa, com dados do empregador, admissão, rescisão e depósitos</li><li>Recibos de pagamento contemporâneos, com identificação do empregador e do empregado</li><li>Cópia autenticada do cartão, livro ou folha de ponto, com declaração da empresa assinada e identificada</li><li>Outros documentos em meio físico contemporâneos que comprovem a atividade na empresa</li></ul>
+<p class="sub">Admissão a partir da Carteira de Trabalho Digital:</p>
+<ul><li>Sem pendência de extemporaneidade: comprovante com o número do recibo eletrônico do eSocial, com declaração do responsável (modelo do Anexo II), documento do Ministério do Trabalho e Previdência que comprove a relação de emprego e as remunerações, ou o rol do art. 19-B do RPS</li><li>Vínculo extemporâneo: declaração única do empregador e do empregado, sob as penas da lei, com os períodos trabalhados e a documentação de base, ou o rol do art. 19-B do RPS</li></ul>
+<ul><li>Sem nenhum desses documentos, podem ser aceitos declaração do empregador ou preposto, atestado de empresa ainda existente ou certidão de órgão público, com assinatura, identificação do responsável e afirmação de que os dados vêm de registros acessíveis ao INSS.</li></ul>
+<p class="fonte">Fonte: IN PRES/INSS 128/2022, arts. 46 e 48 (§ 5º), com alterações até a IN 212/2026.</p>
+</details>
+<details><summary>Documentos para comprovar união estável e dependência econômica</summary>
+<p class="sub">São exigidos no mínimo 2 documentos, do mesmo tipo ou de tipos diferentes. A lista é exemplificativa.</p>
+<ul class="cols"><li>Certidão de nascimento de filho havido em comum</li><li>Certidão de casamento religioso</li><li>Declaração do imposto de renda do segurado em que conste o interessado como dependente</li><li>Disposições testamentárias</li><li>Declaração especial feita perante tabelião</li><li>Prova de mesmo domicílio</li><li>Prova de encargos domésticos evidentes e de sociedade ou comunhão nos atos da vida civil</li><li>Procuração ou fiança reciprocamente outorgada</li><li>Conta bancária conjunta</li><li>Registro em associação de qualquer natureza em que conste o interessado como dependente do segurado</li><li>Anotação em ficha ou livro de registro de empregados</li><li>Apólice de seguro com o segurado como instituidor e o interessado como beneficiário</li><li>Ficha de tratamento em instituição de assistência médica com o segurado como responsável</li><li>Escritura de compra e venda de imóvel pelo segurado em nome do dependente</li><li>Declaração de não emancipação do dependente menor de 21 anos</li><li>Certidão de casamento emitida no exterior (art. 10)</li><li>Sentença em ação declaratória de união estável, mesmo posterior ao fato gerador (observar o marco inicial fixado pelo juízo)</li><li>Quaisquer outros que levem à convicção do fato</li></ul>
+<ul><li>Fato gerador a partir de 18/06/2019: exige início de prova material contemporânea, em período não superior a 24 meses antes do óbito ou da prisão. Não vale prova só testemunhal, salvo força maior ou caso fortuito.</li><li>Para a pensão ou o auxílio-reclusão do companheiro passar de 4 meses, ao menos uma prova deve ser de mais de 24 meses antes do óbito.</li><li>Com só um documento nos 24 meses anteriores ao fato gerador, cabe Justificação Administrativa para esse período.</li><li>Prova de mesmo domicílio não é obrigatória.</li></ul>
+<p class="fonte">Fonte: Portaria DIRBEN/INSS 991/2022 (Livro II), arts. 8º e 9º; IN PRES/INSS 128/2022, art. 180.</p>
+</details>
+<details><summary>Documentos para comprovar atividade rural do segurado especial</summary>
+<p class="sub">Servem de complemento à autodeclaração (Anexos VIII, IX ou X da IN 128) e ao cadastro, entre outros documentos:</p>
+<ul class="cols"><li>Contrato de arrendamento, parceria, meação ou comodato rural (vale a partir do registro ou do reconhecimento de firma em cartório)</li><li>DAP (Declaração de Aptidão ao Pronaf) ou documento que a substitua</li><li>Bloco de notas do produtor rural</li><li>Notas fiscais de entrada de mercadorias emitidas pela empresa adquirente, com o segurado como vendedor</li><li>Documentos fiscais de entrega de produção a cooperativa, entreposto de pescado ou outros</li><li>Comprovantes de recolhimento de contribuição sobre a comercialização da produção</li><li>Declaração de imposto de renda com renda da comercialização da produção rural</li><li>Licença de ocupação ou permissão do INCRA, ou outro documento do INCRA de assentado</li><li>Comprovante de pagamento do ITR, DIAC ou DIAT, com comprovante de envio à RFB</li><li>Certidão da FUNAI de condição de trabalhador rural do indígena</li><li>Certidão de casamento civil ou religioso, ou de união estável</li><li>Certidão de nascimento ou de batismo dos filhos</li><li>Certidão de tutela ou de curatela</li><li>Procuração</li><li>Título de eleitor, ficha de cadastro eleitoral ou certidão eleitoral</li><li>Certificado de alistamento ou de quitação com o serviço militar</li><li>Matrícula, ficha de inscrição, ata ou boletim escolar do trabalhador ou dos filhos</li><li>Ficha de associado em cooperativa</li><li>Participação em programas governamentais para a área rural</li><li>Assistência ou acompanhamento de empresa de assistência técnica e extensão rural</li><li>Escritura pública de imóvel</li><li>Recibo de contribuição federativa ou confederativa</li><li>Registro em processos administrativos ou judiciais, inclusive inquéritos, como testemunha, autor ou réu</li><li>Ficha ou registro em casas de saúde, hospitais, postos ou no programa de agentes comunitários de saúde</li><li>Carteira de vacinação e cartão da gestante</li><li>Título de propriedade de imóvel rural</li><li>Recibo de compra de implementos ou insumos agrícolas</li><li>Comprovante de empréstimo bancário para atividade rural</li><li>Ficha de inscrição ou registro em sindicato de trabalhadores rurais, colônia ou associação de pescadores ou produtores</li><li>Contribuição social ao sindicato, colônia ou associação</li><li>Publicação na imprensa ou em informativos de circulação pública</li><li>Registro em livros de entidades religiosas (batismo, crisma, casamento ou outros sacramentos)</li><li>Registro em documentos de associações de produtores, comunitárias, recreativas, desportivas ou religiosas</li><li>Título de aforamento</li><li>Ficha de atendimento médico ou odontológico</li><li>Declaração do INCRA para remanescentes de comunidades quilombolas</li></ul>
+<ul><li>Os documentos da certidão de casamento em diante (incisos XI a XXXV) só valem se indicarem a profissão ou outro elemento que mostre a atividade de segurado especial.</li><li>Para período anterior a 01/01/2023, a autodeclaração é ratificada por entidades do PRONATER ou por outros órgãos públicos.</li></ul>
+<p class="fonte">Fonte: IN PRES/INSS 128/2022, arts. 115 e 116, com alterações até a IN 212/2026.</p>
+</details>
+</section>
+<section class="fale" id="fale"><div><p><b>Achou um erro ou tem uma sugestão?</b><small>Conte qual ferramenta e o que aconteceu. Não envie CPF, NB, nome de segurado nem outro dado de segurado.</small></p><a class="btn" href="https://docs.google.com/forms/d/e/1FAIpQLSdL5Wbnzg3V4DuukFbSzZMXlJhJpZ0EfkqeskDk6gIFH3y30w/viewform" target="_blank" rel="noopener">Fale comigo</a></div></section>
+<dialog id="nov" aria-labelledby="nov-t"><div class="hd"><b id="nov-t"></b><span id="nov-v"></span></div><div class="bd"><ul id="nov-l"></ul><div class="ac"><button class="btn" id="nov-ok">Abrir</button><button class="btn sec" id="nov-x">Fechar</button></div></div></dialog>
+<dialog id="uso" aria-labelledby="uso-t"><div class="hd" style="background:var(--p);color:#fff;padding:16px 20px;border-bottom:4px solid var(--a)"><b id="uso-t" style="font-size:20px"></b></div><div class="bd" style="padding:16px 20px"><ol id="uso-l"></ol><div class="print"><div id="uso-p"></div><span class="cap">Esboço da tela, com dados fictícios</span></div><p class="obs2" id="uso-r">Rascunho: passos montados a partir do programa, ainda a conferir com quem usa.</p><button class="btn" id="uso-x">Fechar</button></div></dialog>
+<template id="mk-0"><div class="mk"><div class="mk-bar">Lança AA</div><div class="mk-b"><div class="mk-ta">Copie e cole a tela do CONREAJ aqui<br><span>CONREAJ / TXT</span></div><div class="mk-row"><span class="mk-btn">Adicionar PDF</span><span class="mk-chip">beneficio_exemplo.pdf</span></div><table class="mk-t"><tr><th>Competência</th><th>Valor</th></tr><tr><td>01/2024</td><td>R$ 706,00</td></tr><tr><td>02/2024</td><td>R$ 706,00</td></tr><tr><td>03/2024</td><td>R$ 706,00</td></tr></table><span class="mk-btn">Copiar valores</span></div></div></template>
+<template id="mk-1"><div class="mk"><div class="mk-bar">Textos de exigências e despachos</div><div class="mk-b mk-2"><div class="mk-side"><b>Modelos</b><span class="on">Exigência: documentos de vínculo</span><span>Exigência: união estável</span><span>Despacho: conclusão</span><span class="mk-btn sm">+ Novo modelo</span></div><div><div class="mk-box"><b>Dados do interessado</b><br>Nome: Maria Teste · CPF: 000.000.000-00<br>NB: 000.000.000-0 · Protocolo: 000000000</div><div class="mk-txt">Prezada Maria Teste, para dar andamento ao requerimento do NB 000.000.000-0, apresente em <mark>{{prazo_dias}}</mark> dias os documentos...</div><span class="mk-btn">Copiar texto</span></div></div></div></template>
+<template id="mk-2"><div class="mk"><div class="mk-bar">Calculadora de Complementos de Valores</div><div class="mk-b"><b>Para que é o cálculo?</b><div class="mk-row"><span class="mk-opt on">Pagamento (complemento positivo)</span><span class="mk-opt">Consignação</span></div><b>Cole as telas do SIBE</b><div class="mk-row"><div class="mk-ta half">CONBAS</div><div class="mk-ta half">INFBEN</div></div><div class="mk-row"><span class="mk-btn">Ler telas</span><span class="mk-btn sec">Digitar manualmente</span></div></div></div></template>
+<template id="mk-3"><div class="mk"><div class="mk-bar">Controle de tarefas diárias</div><div class="mk-b"><div><b>Para hoje</b><table class="mk-t"><tr><th>Tarefa</th><th>Nome</th><th>CPF</th><th>Situação</th></tr><tr><td>000000001</td><td>Maria Teste</td><td>000.000.000-00</td><td>Em exigência</td></tr><tr><td>000000002</td><td>João Exemplo</td><td>000.000.000-00</td><td>Analisar</td></tr><tr><td>000000003</td><td>Ana Fictícia</td><td>000.000.000-00</td><td>Pendente</td></tr></table><div class="mk-row"><span class="mk-btn">Concluir</span><span class="mk-btn sec">Adiar</span><span class="mk-btn sec">Exportar CSV</span></div></div></div></div></template>
+<template id="mk-4"><div class="mk"><div class="mk-bar">Calculadora de Valores em Atraso</div><div class="mk-b"><div class="mk-row"><span class="mk-chip">Período: 01/2021 a 03/2021</span><span class="mk-chip">Código: 1007</span><span class="mk-chip">Valor pago: R$ 100,00</span></div><span class="mk-btn">Preencher Intervalo</span><table class="mk-t"><tr><th>Competência</th><th>Valor pago</th><th>Valor correto</th><th>Diferença</th><th>Envio</th></tr><tr><td>01/2021</td><td>100,00</td><td>121,00</td><td>21,00</td><td>Confirmado</td></tr><tr><td>02/2021</td><td>100,00</td><td>121,00</td><td>21,00</td><td>Confirmado</td></tr><tr><td>03/2021</td><td>100,00</td><td>121,00</td><td>21,00</td><td>Já lançada</td></tr></table><span class="mk-btn">Enviar Selecionados para Portal</span></div></div></template>
+
+<div id="ferr" hidden><nav id="ferr-wrap" aria-label="Ferramentas" style="position:sticky;top:0;z-index:1"><div id="ferr-bar"></div></nav><div id="ferr-c"></div></div>
+<template id="lg-src"><img class="lg" src="assets/logo.svg" alt=""></template>
+<p id="nov-msg" class="esboco" style="max-width:1180px;margin:0 auto 12px;padding:0 16px" aria-live="polite"></p>
+<footer><div class="in">
+<span>Este não é um site oficial do INSS. As ferramentas rodam no seu próprio navegador e nenhum dado de segurado sai do seu computador.</span>
+<span class="esboco">Versão de teste: textos e novidades ainda em revisão.</span>
+</div></footer>
+<script>
+{
+const itens=[
+ {p:'lanca-aa/index.html',n:'Lança AA',f:'Ajuda no lançamento dos auxílios-acidente (B94 e B36): lança os valores nos meses de contribuição, a partir do CONREAJ e do PDF do resumo do benefício.',t:['Mais usada'],b:'Abrir',dest:1,u:['Abra pela Bancada do Analista, no cartão ou na barra do topo.','No CONREAJ, coloque 50 itens por tela, depois selecione a tela, copie e cole no campo "Copie e cole a tela do CONREAJ aqui".','Clique em Adicionar PDF e escolha o PDF do resumo do benefício (até 20 MB).','Confira o resultado e clique em Copiar valores para levar os valores ao lançamento.'],ur:1,v:'3.0',nov:['Quando a DIB é antes de 29/04/1995, você escolhe o piso: 30, 40, 50 ou 60% do salário mínimo.','Calcula também a partir da MR paga: cole a tela do INFBEN e informe a DIP.','Mostra o valor mês a mês e explica de onde vem cada valor.']},
+ {p:'textos/index.html',n:'Textos de exigência e despacho',f:'Modelos de exigências e despachos prontos para copiar e colar, na versão mais nova e completa.',t:['Textos'],b:'Abrir',u:['Abra pela Bancada do Analista, no cartão ou na barra do topo.','Escolha o modelo na lista. Preencha Nome, CPF, NB e Protocolo em Dados do interessado, e os campos em amarelo.','Clique em Copiar texto e cole no sistema. Para criar um modelo seu, use + Novo modelo e marque o que muda com {{campo}}, por exemplo {{nb}}.'],v:'',marco:'2026-11-12',nov:['Novo botão Gerenciar campos, para criar, renomear e apagar os campos dos modelos.','Os modelos vão junto no botão Sincronizar do Controle de tarefas.','Novo campo {{empresa}} para usar nos modelos.']},
+ {p:'acerto-facil/calculadora.html',n:'Acerto Fácil',f:'Calcula complemento positivo e consignação.',t:['Cálculo','Em teste'],b:'Abrir',u:['Abra a calculadora no navegador. Não precisa instalar nada.','Escolha a finalidade (pagamento, para complemento positivo, ou consignação) e cole as telas CONBAS e INFBEN nas caixas.','Confira os dados lidos e os avisos, e preencha o início e o fim do período.','Veja o resultado mês a mês, com a explicação de cada valor, e gere o PDF.'],v:'0.6.12',nov:['Ao abrir, avisa em verde, amarelo ou vermelho se o índice de correção está em dia.','A conta parte da MR base.','Os avisos do 13º ficaram mais claros.']},
+ {p:'controle-de-tarefas/index.html',n:'Controle de tarefas diárias',f:'Organiza as tarefas do dia e o que ficou pendente.',t:['Organização'],o:'Os dados ficam só no navegador do seu computador. Para não perder nada, exporte de vez em quando.',b:'Abrir',u:['Abra o controle no Chrome ou no Edge, sempre pelo mesmo endereço, porque o navegador guarda os dados por endereço.','Em Nova tarefa, cole a tela do PAT (Ctrl+A e Ctrl+C no PAT) e clique em Preencher cadastro. Data, Tarefa, CPF e Situação são obrigatórios.','O painel Para hoje mostra o que analisar. Use Concluir para fechar a tarefa ou Adiar para mudar a data.','Clique em Exportar CSV com frequência e guarde o arquivo, porque limpar o navegador apaga tudo.'],v:'1.4.1',nov:['Cada seção da tela recolhe e abre com uma setinha.','"Já concluído" não conta mais em Finalizadas hoje.','"Analisar" abre a tarefa com Situação, Vencimento e Observação em branco.']},
+ {p:'extensao-sal/documentacao/guia-instalacao.html',n:'Complementação de GPS',zip:'downloads/complementacao-de-gps-v2.1.zip',f:'Extensão de navegador para calcular a diferença por competência direto no SALWEB.',t:['Extensão para Chrome e Edge'],o:'Precisa baixar e instalar uma vez no navegador.',b:'Baixar e instalar',u:['Instale uma vez: copie a pasta da extensão, abra chrome://extensions ou edge://extensions, ligue o Modo do desenvolvedor e clique em Carregar sem compactação.','No SALWEB, abra Cálculo de Diferenças de Valor Devido na categoria do segurado (Contribuinte Individual ou Facultativo).','No ícone da extensão, informe o período, o código de pagamento e o valor pago (marque GFIP se houve serviço a empresa) e clique em Preencher Intervalo.','Marque as linhas, clique em Enviar Selecionados para Portal e confira a coluna Envio. Antes, confira a data de pagamento no SALWEB.'],v:'2.1',nov:['Não deixa lançar a mesma competência duas vezes.','Avisa quando a diferença dá zero ou negativa.','Ícones corrigidos.']}
+];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const lista=document.getElementById('lista'),busca=document.getElementById('busca');
+const draw=()=>{const q=busca.value.trim().toLowerCase();
+ const v=itens.filter(i=>!q||(i.n+' '+i.f+' '+i.t.join(' ')).toLowerCase().includes(q));
+ lista.innerHTML=v.map(i=>`<article class="card${i.dest&&!q?' dest':''}"><div class="tags">${i.t.map(t=>`<span class="tag${t==='Em teste'?' teste':''}">${esc(t)}</span>`).join('')}</div><h2>${esc(i.n)}</h2>${i.v?`<span class="ver">Versão ${esc(i.v)}</span>`:''}<p>${esc(i.f)}</p>${i.o?`<div class="obs">${esc(i.o)}</div>`:''}<button class="btn" data-i="${itens.indexOf(i)}">${esc(i.b)}</button>${i.u?`<button class="uso-l" data-u="${itens.indexOf(i)}">Como usar</button>`:''}</article>`).join('')||'<p class="vazio">Nenhuma ferramenta com esse nome.</p>'};
+busca.addEventListener('input',draw);draw();
+const dlg=document.getElementById('nov');
+const visto=n=>{try{return localStorage.getItem('visto:'+n)}catch(e){return null}};
+const marca=(n,v)=>{try{localStorage.setItem('visto:'+n,v)}catch(e){}};
+const fv=document.getElementById('ferr'),fb=document.getElementById('ferr-bar'),fc=document.getElementById('ferr-c');
+const quadros={};
+const mostra=k=>{fb.querySelectorAll('button').forEach(b=>b.setAttribute('aria-current',b.dataset.k==k?'page':'false'));
+ if(k==='inicio'){fv.hidden=true;document.body.classList.remove('em-ferr');return}
+ const i=itens[+k];fv.hidden=false;document.body.classList.add('em-ferr');
+ if(!quadros[k]){const q=document.createElement('div');q.className='quadro';
+  q.innerHTML=(i.zip?`<div class="baixar"><p>Baixe o arquivo .zip, extraia a pasta e siga o guia abaixo para instalar no Chrome ou no Edge.</p><a class="btn" href="${esc(i.zip)}" download>Baixar a extensão (.zip)</a></div>`:'')+`<iframe title="${esc(i.n)}" src="${esc(i.p)}" allow="clipboard-read; clipboard-write"></iframe>`;
+  fc.appendChild(q);quadros[k]=q}
+ Object.entries(quadros).forEach(([kk,q])=>q.hidden=kk!==String(k));
+ const nv=document.getElementById('nova-aba');if(nv)nv.href=i.p;
+ scrollTo(0,0)};
+fb.innerHTML=document.getElementById('lg-src').innerHTML+'<button data-k="inicio">Início</button>'+itens.map((i,k)=>`<button data-k="${k}">${esc(i.n)}</button>`).join('')+'<a class="nova" id="nova-aba" href="#" target="_blank" rel="noopener">Abrir em nova aba</a>';
+fb.addEventListener('click',e=>{const b=e.target.closest('button');if(b)mostra(b.dataset.k)});
+const abrir=i=>mostra(String(itens.indexOf(i)));
+let atual=null;
+const du=document.getElementById('uso');
+lista.addEventListener('click',e=>{const l=e.target.closest('button.uso-l');if(!l||!du.showModal)return;const i=itens[+l.dataset.u];document.getElementById('uso-t').textContent='Como usar: '+i.n;document.getElementById('uso-l').innerHTML=i.u.map(x=>`<li>${esc(x)}</li>`).join('');document.getElementById('uso-r').hidden=!i.ur;const t=document.getElementById('mk-'+l.dataset.u);document.getElementById('uso-p').innerHTML=t?t.innerHTML:'';du.showModal();});
+document.getElementById('uso-x').addEventListener('click',()=>du.close());
+lista.addEventListener('click',e=>{const b=e.target.closest('button.btn');if(!b)return;const i=itens[+b.dataset.i];atual=i;document.getElementById('nov-msg').textContent='';
+ if(visto(i.n)!==(i.v||i.marco)&&i.nov&&dlg.showModal){document.getElementById('nov-t').textContent=i.n;document.getElementById('nov-v').textContent=(i.v?'Novidades da versão '+i.v:'Novidades');document.getElementById('nov-l').innerHTML=i.nov.map(x=>`<li>${esc(x)}</li>`).join('');document.getElementById('nov-ok').textContent=i.b;dlg.showModal();marca(i.n,i.v||i.marco);}
+ else abrir(i);});
+document.getElementById('nov-ok').addEventListener('click',()=>{dlg.close();if(atual)abrir(atual)});
+document.getElementById('nov-x').addEventListener('click',()=>dlg.close());
+const set=c=>{document.documentElement.dataset.cor=c;document.querySelectorAll('.temas button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.c===c));try{localStorage.setItem('cor',c)}catch(e){}};
+document.querySelectorAll('.temas button').forEach(b=>b.addEventListener('click',()=>set(b.dataset.c)));
+let c='verde';try{c=localStorage.getItem('cor')||'verde'}catch(e){}set(c);
+}
+</script>
+</body></html>
