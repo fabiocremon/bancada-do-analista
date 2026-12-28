@@ -7,7 +7,7 @@ As entradas mais recentes ficam no topo.
 
 ## 2026-10-15 — Repositório no GitHub
 
-- Criado pelo autor: `https://github.com/fabiocremon/Calcula_diferenca_competencia` (**privado**).
+- Criado pelo autor: o repositório de origem da extensão (**privado**).
 - Remoto `origin` adicionado e branch `main` enviada com todo o histórico (11 commits, até a versão 2.1). Nenhum dado de segurado nos arquivos (verificado por busca de NIT, CPF e nomes). O ZIP de `dist/` não é versionado.
 - "About": a descrição escrita pelo autor foi mantida e foram acrescentados os tópicos `chrome-extension`, `edge-extension`, `manifest-v3`, `javascript`, `inss`, `previdencia-social` e `calculadora`.
 - `CLAUDE.md` atualizado (seção Controle de versão).

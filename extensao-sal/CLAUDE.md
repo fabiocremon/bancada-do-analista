@@ -72,4 +72,4 @@ Ver `documentacao/REGRAS-DE-NEGOCIO.md` (percentuais por código, GFIP e limite 
 
 ## Controle de versão
 
-Repositório git com remoto no GitHub (**privado**): `https://github.com/fabiocremon/Calcula_diferenca_competencia`, branch `main`. O push usa as credenciais já salvas no Git desta máquina; a CLI `gh` não está logada. Commits e pushes só quando o autor pedir. O repositório não deve ficar público sem revisão: os arquivos citam o endereço interno do SAL (`vip-psalweb.prevnet`) e o e-mail institucional.
+Repositório git com remoto no GitHub (**privado**): o repositório de origem da extensão, branch `main`. O push usa as credenciais já salvas no Git desta máquina; a CLI `gh` não está logada. Commits e pushes só quando o autor pedir. O repositório não deve ficar público sem revisão: os arquivos citam o endereço interno do SAL (`vip-psalweb.prevnet`) e o e-mail institucional.

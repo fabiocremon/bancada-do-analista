@@ -123,9 +123,6 @@ body.menu-estreito #menu button .ico { transform: rotate(180deg); }
   #barra-sel { left: 0; }
 }
 
-
-/* LançaB94 incorporado (quadro ocupa toda a área ao lado do menu) */
-@media (max-width: 800px) { 
 /* seta para recolher/expandir cada seção (canto direito da faixa azul) */
 .seta-secao { position: absolute; top: 0; right: 0; height: 46px; width: 48px; padding: 0; background: none; color: #fff; display: flex; align-items: center; justify-content: center; border-radius: 0; }
 .seta-secao:hover { background: rgba(255,255,255,.18); }
