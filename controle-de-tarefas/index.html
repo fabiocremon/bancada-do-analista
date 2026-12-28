@@ -198,6 +198,27 @@
   </div>
 </dialog>
 
+<dialog id="dlg-inicio" class="balao" aria-labelledby="inicio-t">
+  <h2 id="inicio-t">Não perca suas tarefas</h2>
+  <p>Por enquanto, suas tarefas ficam guardadas só neste navegador. Se o histórico for limpo ou se você trocar de computador, elas se perdem.</p>
+  <div id="inicio-com">
+    <p>O <b>arquivo de sincronização</b> guarda uma cópia das tarefas fora do navegador. O Controle grava nele sozinho a cada alteração, e você pode abrir o mesmo arquivo em outro computador para continuar de onde parou.</p>
+    <p class="sinc-aviso">O arquivo leva nome, CPF e NB dos segurados. Guarde numa pasta que só você usa. <a href="../index.html#duvida-onedrive" target="_blank" rel="noopener">Como guardar no OneDrive</a></p>
+    <div class="acoes-form">
+      <button type="button" id="inicio-novo">Criar arquivo novo</button>
+      <button type="button" id="inicio-existente">Já tenho um arquivo</button>
+      <button type="button" id="inicio-depois" class="sec">Agora não</button>
+    </div>
+  </div>
+  <div id="inicio-sem" hidden>
+    <p>Este navegador não deixa o Controle gravar num arquivo. Para não perder nada, clique em <b>Exportar CSV</b> de vez em quando e guarde o arquivo. No Chrome ou no Edge, a sincronização funciona sozinha.</p>
+    <div class="acoes-form">
+      <button type="button" id="inicio-csv">Exportar CSV agora</button>
+      <button type="button" id="inicio-depois2" class="sec">Agora não</button>
+    </div>
+  </div>
+</dialog>
+
 <dialog id="dlg-adiar">
   <form method="dialog" id="form-adiar">
     <p>Analisar a partir de:</p>

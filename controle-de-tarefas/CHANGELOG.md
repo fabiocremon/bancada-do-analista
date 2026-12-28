@@ -1,5 +1,10 @@
 # Histórico de alterações
 
+## 2026-12-28 (aviso do arquivo de sincronização)
+
+- Ao abrir o Controle sem arquivo de sincronização vinculado, aparece o aviso **"Não perca suas tarefas"**, explicando o que é o arquivo, com os botões **Criar arquivo novo**, **Já tenho um arquivo** e **Agora não**. "Agora não" só fecha: o aviso volta na próxima vez que o Controle for aberto. Depois de vincular um arquivo, ele não aparece mais.
+- No Firefox e no Safari, que não gravam em arquivo, o aviso oferece **Exportar CSV agora**.
+
 ## Versão 1.4.1 (2026-11-23)
 
 Resumo: o botão "Já concluído" do painel "Para hoje" deixou de contar em "Finalizadas hoje"; cada seção da tela de tarefas ganhou uma setinha para recolher e expandir; e a faixa do "Para hoje" ficou no mesmo azul das outras. As entradas detalhadas estão abaixo.

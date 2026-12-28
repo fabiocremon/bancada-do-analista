@@ -239,17 +239,30 @@
     return true;
   }
 
+  function fecharDialogos() {
+    ['dlg-sinc', 'dlg-inicio'].forEach(id => { const d = q(id); if (d && d.open) d.close(); });
+  }
+
+  // aviso de boas-vindas: aparece a cada abertura enquanto não houver arquivo vinculado ("Agora não" só fecha)
+  function avisoInicio() {
+    const d = q('dlg-inicio');
+    if (!d || !d.showModal || d.open) return;
+    q('inicio-com').hidden = !suporta;
+    q('inicio-sem').hidden = suporta;
+    d.showModal();
+  }
+
   async function escolherExistente() {
     try {
       const [h] = await window.showOpenFilePicker({ types: TIPOS_ARQ });
-      if (await vincular(h)) { q('dlg-sinc').close(); await sincronizar(true); }
+      if (await vincular(h)) { fecharDialogos(); await sincronizar(true); }
     } catch (e) { /* cancelado */ }
   }
 
   async function criarNovo() {
     try {
       const h = await window.showSaveFilePicker({ suggestedName: ARQUIVO_SUGERIDO, types: TIPOS_ARQ });
-      if (await vincular(h)) { q('dlg-sinc').close(); await sincronizar(true); }
+      if (await vincular(h)) { fecharDialogos(); await sincronizar(true); }
     } catch (e) { /* cancelado */ }
   }
 
@@ -339,11 +352,16 @@
     q('sinc-novo').addEventListener('click', criarNovo);
     q('sinc-desvincular').addEventListener('click', desvincular);
     q('sinc-fechar').addEventListener('click', () => q('dlg-sinc').close());
+    q('inicio-novo').addEventListener('click', criarNovo);
+    q('inicio-existente').addEventListener('click', escolherExistente);
+    q('inicio-depois').addEventListener('click', () => q('dlg-inicio').close());
+    q('inicio-depois2').addEventListener('click', () => q('dlg-inicio').close());
+    q('inicio-csv').addEventListener('click', () => { q('dlg-inicio').close(); q('btn-exportar').click(); });
     atualizarInfo();
-    if (!suporta) { status('Sincronização só no Chrome/Edge'); return; }
+    if (!suporta) { status('Sincronização só no Chrome/Edge'); avisoInicio(); return; }
     try { handle = (await lerVinculo()) || null; } catch (e) { handle = null; }
     atualizarInfo();
-    if (!handle) { status('Sem arquivo vinculado'); return; }
+    if (!handle) { status('Sem arquivo vinculado'); avisoInicio(); return; }
     sincronizar(false);
     // o OneDrive atualiza o arquivo em segundo plano: ao voltar para a janela, confere de novo
     window.addEventListener('focus', () => {

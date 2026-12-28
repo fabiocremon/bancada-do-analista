@@ -58,6 +58,14 @@ h1{margin:0;font-size:clamp(32px,4.4vw,50px);line-height:1.05;color:var(--p)}
 .lk a svg{flex:none;color:var(--p)}
 .lk .nm{flex:1;font-weight:500;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .lk .rd{flex:none;font-size:12px;color:var(--mut);background:var(--bg);border-radius:999px;padding:1px 8px}
+.duvidas{padding-bottom:8px}
+.duv{background:#fff;border-radius:24px;padding:clamp(18px,3vw,28px)}
+.duv h2{margin:0 0 10px;font-size:24px;color:var(--p)}
+.duv details{border-top:1px solid var(--line)}
+.duv summary{cursor:pointer;font-weight:600;font-size:17px;padding:12px 0;min-height:44px}
+.duv ol{margin:0 0 10px;padding-left:22px;display:flex;flex-direction:column;gap:6px;color:#3D4640}
+.duv p{margin:0 0 12px;color:#3D4640}
+.duv .obs{font-size:14px;color:var(--mut);background:var(--bg);border-radius:10px;padding:8px 12px}
 .fale{margin-top:12px;margin-bottom:32px}
 .fale div{background:var(--pd);color:#fff;border-radius:24px;padding:22px;display:flex;flex-wrap:wrap;gap:14px;align-items:center}
 .fale p{margin:0;flex:1 1 300px}.fale b{font-size:20px}.fale span{font-size:15px;opacity:.85}
@@ -97,7 +105,7 @@ body.em-ferr{overflow:hidden}
 <header class="in topo">
 <img class="logo" src="assets/logo.svg" alt="">
 <div class="marca"><b>Bancada do Analista</b><span>Ferramentas feitas por analistas para analistas</span></div>
-<nav aria-label="Seções"><a href="#links">Links úteis</a><a href="#fale">Fale comigo</a>
+<nav aria-label="Seções"><a href="#links">Links úteis</a><a href="#duvidas">Dúvidas</a><a href="#fale">Fale comigo</a>
 <div class="temas" role="group" aria-label="Cor do tema">
 <button data-c="verde" style="background:#2E5E3E;color:#2E5E3E" aria-label="Verde"></button>
 <button data-c="marrom" style="background:#5C3820;color:#5C3820" aria-label="Marrom"></button>
@@ -113,6 +121,19 @@ body.em-ferr{overflow:hidden}
 <aside class="nov"><h2>Novidades desta ferramenta</h2><ul id="nov-sel"></ul><button type="button" id="nov-todas">Novidades de todas</button></aside>
 </section>
 <section class="in links" id="links" aria-labelledby="links-t"><div class="lk"><h2 id="links-t">Links úteis</h2><p>Sistemas e páginas do dia a dia. Os marcados com "rede do INSS" só abrem no computador do trabalho ou com a VPN conectada.</p><ul id="links-l"></ul></div></section>
+<section class="in duvidas" id="duvidas" aria-labelledby="duv-t"><div class="duv"><h2 id="duv-t">Dúvidas</h2>
+<details id="duvida-onedrive"><summary>Como guardar o arquivo de sincronização do Controle no OneDrive do trabalho</summary>
+<p>O arquivo de sincronização guarda uma cópia das suas tarefas fora do navegador e deixa você usar o mesmo Controle em mais de um computador. No Windows:</p>
+<ol>
+<li>Abra o aplicativo OneDrive (o ícone de nuvem perto do relógio, ou procure "OneDrive" no menu Iniciar).</li>
+<li>Entre com a sua conta do trabalho. Se já usa o OneDrive pessoal, vá em Configurações, Conta, Adicionar uma conta.</li>
+<li>Abra o Explorador de Arquivos e confira se aparece a pasta "OneDrive - INSS" no lado esquerdo.</li>
+<li>No Controle, clique em Criar arquivo novo no aviso (ou em Sincronizar e Criar novo arquivo) e salve o arquivo numa pasta dentro de "OneDrive - INSS".</li>
+<li>No outro computador, faça os passos 1 a 3, abra o Controle e clique em Já tenho um arquivo (ou em Sincronizar e Escolher arquivo existente), escolhendo o mesmo arquivo.</li>
+</ol>
+<p class="obs">O arquivo leva nome, CPF e NB de segurados. Por isso, deixe ele no OneDrive do trabalho, e não numa pasta pessoal ou num pen drive. Evite mexer no Controle nos dois computadores ao mesmo tempo, porque o OneDrive pode criar uma cópia em conflito.</p>
+</details>
+</div></section>
 <section class="in fale" id="fale"><div><p><b>Achou um erro ou tem uma sugestão?</b><br><span>Conte qual ferramenta e o que aconteceu. Não envie CPF, NB, nome de segurado nem outro dado de segurado.</span></p><a href="https://docs.google.com/forms/d/e/1FAIpQLSdL5Wbnzg3V4DuukFbSzZMXlJhJpZ0EfkqeskDk6gIFH3y30w/viewform" target="_blank" rel="noopener">Fale comigo</a></div></section>
 </main>
 <footer class="in"><span>Este não é um site oficial do INSS. As ferramentas rodam no seu próprio navegador e nenhum dado de segurado sai do seu computador.</span></footer>
@@ -180,6 +201,8 @@ const set=c=>{document.documentElement.dataset.cor=c;document.querySelectorAll('
 document.querySelectorAll('.temas button').forEach(b=>b.addEventListener('click',()=>set(b.dataset.c)));
 let c='verde';try{c=localStorage.getItem('cor')||'verde'}catch(e){}set(c);
 desenhaDock();
+const abreDuvida=()=>{const d=location.hash&&document.getElementById(location.hash.slice(1));if(d&&d.tagName==='DETAILS'){d.open=true;d.scrollIntoView()}};
+addEventListener('hashchange',abreDuvida);abreDuvida();
 }
 </script>
 </body></html>

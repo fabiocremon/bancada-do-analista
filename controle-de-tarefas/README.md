@@ -27,6 +27,8 @@ A lista "Fila", no topo, escolhe em qual fila você trabalha (GT, PGB, PGD). Cad
 
 ## Sincronizar entre computadores (serviço e casa)
 
+Ao abrir o programa sem arquivo vinculado, aparece o aviso **"Não perca suas tarefas"** com os botões **Criar arquivo novo**, **Já tenho um arquivo** e **Agora não** (que só adia: o aviso volta na próxima abertura). No Firefox e no Safari o aviso oferece **Exportar CSV agora**. O caminho pelo botão **Sincronizar** continua igual:
+
 1. No primeiro computador, clique em **Sincronizar** e em **Criar novo arquivo**. Salve o arquivo `tarefas-sincronizacao.json` numa pasta do **OneDrive do INSS**.
 2. No outro computador (com o OneDrive sincronizado), clique em **Sincronizar** e em **Escolher arquivo existente**, e selecione o mesmo arquivo.
 3. Depois disso o programa sincroniza sozinho ao abrir, logo após cada alteração e ao voltar para a janela. O botão **Sincronizar** força na hora. Se o navegador pedir permissão ao abrir, clique em **Sincronizar** e permita.
