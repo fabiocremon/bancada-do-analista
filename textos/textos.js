@@ -1,6 +1,6 @@
 /* Textos de exigências e despachos (página própria da Bancada do Analista; antes ficava dentro do Controle de tarefas diárias).
    Código isolado em uma função própria para não misturar nomes com o app.js.
-   Só os modelos são guardados (localStorage e arquivo .json); dados digitados nos campos ficam na memória. */
+   Só os modelos são guardados (localStorage e o arquivo .json escolhido pela pessoa); dados digitados nos campos ficam na memória. */
 (function(){
 /* ===== estrutura da tela (montada ao iniciar; os ids levam o prefixo tx-) ===== */
 const MARCACAO = `
@@ -92,6 +92,7 @@ function salvarModelos(){
   }
   const ok = gravar(CHAVE, estado.modelos);
   if (window.Sinc) window.Sinc.agendar();
+  agendarGravacaoArquivo();
   return ok;
 }
 function carregarCampos(){
@@ -102,6 +103,7 @@ function carregarCampos(){
 function salvarCampos(){
   const ok = gravar(CHAVE_CAMPOS, {lista: estado.campos, em: Date.now()});
   if (window.Sinc) window.Sinc.agendar();
+  agendarGravacaoArquivo();
   return ok;
 }
 const todosCampos = () => CAMPOS_FIXOS.concat(estado.campos);
@@ -110,7 +112,7 @@ function nomeDeCampo(s){
   return String(s || '').trim().toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '')
     .replace(/[^a-z0-9_]+/g, '_').replace(/^_+|_+$/g, '');
 }
-function salvarEspecies(){ const ok = gravar(CHAVE_ESP, estado.especies); if (window.Sinc) window.Sinc.agendar(); return ok; }
+function salvarEspecies(){ const ok = gravar(CHAVE_ESP, estado.especies); if (window.Sinc) window.Sinc.agendar(); agendarGravacaoArquivo(); return ok; }
 
 /* ===== utilidades ===== */
 function h(tag, attrs, ...filhos){
@@ -728,8 +730,9 @@ function salvarRascunho(){
   r.atualizadoEm = agora();
   if (!r.id){ r.id = novoId(); r.criadoEm = r.atualizadoEm; estado.modelos.push(r); }
   else estado.modelos = estado.modelos.map(m => m.id === r.id ? r : m);
-  if (salvarModelos()) avisar('Modelo salvo.');
+  const ok = salvarModelos();
   estado.selId = r.id; estado.modo = 'usar'; estado.rascunho = null; renderTudo();
+  if (ok){ avisar(arq.ok ? 'Modelo salvo (também no arquivo ' + arq.handle.name + ').' : 'Modelo salvo neste navegador.'); renderArquivo(); perguntarOndeGuardar(); }
 }
 function cancelarEdicao(){
   if (estado.rascunho && !confirm('Descartar as alterações?')) return;
@@ -784,11 +787,17 @@ function normalizarModelo(m){
     criadoEm: m.criadoEm || agora(), atualizadoEm: m.atualizadoEm || agora()};
 }
 
-/* ===== arquivo compartilhado (ex.: pasta do OneDrive) =====
-   DESATIVADO: substituído pelo botão Sincronizar (sincronizar.js). O código abaixo não é mais chamado. */
-const arq = {handle: null, ok: false, ultimaMod: 0, timer: null};
-const suportaArquivo = 'showOpenFilePicker' in window && 'indexedDB' in window;
+/* ===== arquivo .json dos modelos (para não perder o que foi criado) =====
+   Os modelos ficam no navegador (localStorage) e também num arquivo .json escolhido pela pessoa.
+   No primeiro modelo salvo sem arquivo, aparece a pergunta de onde guardar. O vínculo com o arquivo
+   fica no IndexedDB; ao reabrir, se o navegador pedir permissão de novo, aparece "Reconectar".
+   Navegadores sem a API de arquivos (Firefox, Safari): o aviso sugere Exportar backup.
+   Convive com o Sincronizar do Controle de tarefas: os dois mesclam pelo modelo alterado por último. */
+const arq = {handle: null, ok: false, ultimaMod: 0, timer: null, perguntou: false};
+const suportaArquivo = 'showOpenFilePicker' in window && 'showSaveFilePicker' in window && 'indexedDB' in window;
 const TIPOS_ARQ = [{description: 'Arquivo de modelos (JSON)', accept: {'application/json': ['.json']}}];
+const CHAVE_ADIADO = 'exigdesp.v1.arquivoAdiado';   // "Agora não": volta a perguntar na próxima vez que abrir a página
+const tsModelo = m => Date.parse(m && m.atualizadoEm) || 0;
 
 function abrirBanco(){
   return new Promise((res, rej) => {
@@ -808,114 +817,187 @@ const guardarVinculo = h_ => bancoPedido('readwrite', s => s.put(h_, 'arquivo'))
 const lerVinculo = () => bancoPedido('readonly', s => s.get('arquivo'));
 const apagarVinculo = () => bancoPedido('readwrite', s => s.delete('arquivo'));
 
+// o que está no navegador, no mesmo formato do arquivo
+function dadosLocais(){
+  return {modelos: estado.modelos, removidos: ler(CHAVE_REM, {}), especies: estado.especies,
+    campos: ler(CHAVE_CAMPOS, null)};
+}
+// lê o arquivo; devolve null se estiver vazio. Recusa o arquivo do Sincronizar do Controle (tem as tarefas).
 async function lerArquivo(){
   const f = await arq.handle.getFile(); arq.ultimaMod = f.lastModified;
   const txt = await f.text();
   if (!txt.trim()) return null;
   const d = JSON.parse(txt);
+  if (d && !Array.isArray(d) && (d.filas || d.tarefas)) throw new Error('controle');
   const lista = Array.isArray(d) ? d : d.modelos;
   if (!Array.isArray(lista) || lista.some(m => typeof m.titulo !== 'string' || typeof m.texto !== 'string')) throw new Error('formato');
-  return {modelos: lista.map(normalizarModelo), especies: Array.isArray(d.especies) ? d.especies : []};
+  const campos = Array.isArray(d.campos) ? {lista: d.campos, em: 0} : (d.campos && Array.isArray(d.campos.lista) ? d.campos : null);
+  return {modelos: lista.map(normalizarModelo), removidos: d.removidos && typeof d.removidos === 'object' ? d.removidos : {},
+    especies: Array.isArray(d.especies) ? d.especies.filter(e => e && e.codigo) : [], campos};
+}
+// junta navegador e arquivo: vale o modelo alterado por último; excluído depois da última alteração não volta
+function mesclar(a, b){
+  const removidos = {...a.removidos};
+  for (const [k, v] of Object.entries(b.removidos || {})) removidos[k] = Math.max(removidos[k] || 0, v);
+  const mapa = new Map();
+  for (const m of a.modelos.concat(b.modelos)){ const x = mapa.get(m.id); if (!x || tsModelo(m) > tsModelo(x)) mapa.set(m.id, m); }
+  const modelos = [...mapa.values()].filter(m => !(removidos[m.id] && removidos[m.id] >= tsModelo(m)));
+  const esp = new Map();
+  for (const e of a.especies.concat(b.especies)) if (!esp.has(e.codigo)) esp.set(e.codigo, {codigo: e.codigo, nome: e.nome || e.codigo});
+  const ca = a.campos, cb = b.campos;
+  const campos = ca && cb ? ((cb.em || 0) > (ca.em || 0) ? cb : ca) : (ca || cb || null);
+  return {modelos, removidos, especies: [...esp.values()], campos};
 }
 function agendarGravacaoArquivo(){
   if (!arq.handle || !arq.ok) return;
   clearTimeout(arq.timer); arq.timer = setTimeout(gravarArquivo, 300);
 }
 async function gravarArquivo(){
-  if (!arq.handle || !arq.ok) return;
+  if (!arq.handle || !arq.ok) return false;
   try {
     const w = await arq.handle.createWritable();
-    await w.write(JSON.stringify({versao:1, especies: estado.especies, modelos: estado.modelos}, null, 2));
+    await w.write(JSON.stringify({aplicativo: 'Textos de exigências e despachos', versao: 1, salvoEm: agora(), ...dadosLocais()}, null, 2));
     await w.close();
     arq.ultimaMod = (await arq.handle.getFile()).lastModified;
+    return true;
   } catch(e){
     arq.ok = false; renderArquivo();
-    avisar('Não foi possível gravar no arquivo. Os modelos ficaram salvos só neste navegador.');
+    avisar('Não foi possível gravar no arquivo. Os modelos ficaram salvos só neste navegador: clique em Reconectar.');
+    return false;
   }
 }
-function aplicarDadosArquivo(d){
+// grava o resultado da mescla no navegador (sem disparar outra gravação) e redesenha
+function aplicarDados(d){
   estado.modelos = d.modelos; estado.especies = d.especies;
-  gravar(CHAVE, estado.modelos); gravar(CHAVE_ESP, estado.especies);
-  if (!estado.modelos.some(m => m.id === estado.selId)){ estado.selId = null; estado.modo = 'usar'; estado.rascunho = null; }
+  gravar(CHAVE, estado.modelos); gravar(CHAVE_REM, d.removidos); gravar(CHAVE_ESP, estado.especies);
+  if (d.campos){ gravar(CHAVE_CAMPOS, d.campos); estado.campos = carregarCampos(); }
+  if (estado.modo !== 'editar' && !estado.modelos.some(m => m.id === estado.selId)){ estado.selId = null; estado.rascunho = null; }
   renderTudo();
 }
-async function conciliar(d){
-  if (!d){ await gravarArquivo(); return 'gravado'; }
-  const igual = JSON.stringify(d.modelos) === JSON.stringify(estado.modelos);
-  if (igual) return 'igual';
-  if (!estado.modelos.length){ aplicarDadosArquivo(d); return 'lido'; }
-  const usarArquivo = confirm(`O arquivo tem ${d.modelos.length} modelo(s) e este navegador tem ${estado.modelos.length}.\n\n`
-    + 'OK = usar o conteúdo do arquivo (substitui o que está neste navegador).\n'
-    + 'Cancelar = manter o que está neste navegador (substitui o conteúdo do arquivo).');
-  if (usarArquivo){ aplicarDadosArquivo(d); return 'lido'; }
-  await gravarArquivo(); return 'gravado';
+// lê o arquivo, junta com o navegador e deixa os dois iguais
+async function conciliar(){
+  const d = await lerArquivo();
+  const local = dadosLocais();
+  const res = d ? mesclar(local, d) : local;
+  const antes = JSON.stringify([local.modelos, local.especies, local.campos]);
+  if (JSON.stringify([res.modelos, res.especies, res.campos]) !== antes || JSON.stringify(res.removidos) !== JSON.stringify(local.removidos)) aplicarDados(res);
+  await gravarArquivo();
+  return {doArquivo: d ? d.modelos.length : 0, total: res.modelos.length};
+}
+function erroArquivo(e){
+  if (e && e.message === 'controle') return 'Esse é o arquivo do Sincronizar do Controle de tarefas. Escolha ou crie outro arquivo só para os modelos.';
+  if (e && (e.message === 'formato' || e instanceof SyntaxError)) return 'Esse arquivo não é um arquivo de modelos válido.';
+  return 'Não foi possível ler o arquivo. Ele pode ter sido movido ou apagado.';
 }
 async function vincular(handle){
   try {
-    if (await handle.requestPermission({mode:'readwrite'}) !== 'granted') return avisar('Sem permissão para usar o arquivo.');
-    arq.handle = handle; arq.ok = true;
-    let d;
-    try { d = await lerArquivo(); }
-    catch(e){ arq.handle = null; arq.ok = false; renderArquivo(); return avisar('Esse arquivo não é um arquivo de modelos válido.'); }
-    await guardarVinculo(handle);
-    await conciliar(d);
-    renderArquivo(); avisar('Arquivo vinculado: ' + handle.name);
-  } catch(e){ avisar('Não foi possível vincular o arquivo.'); }
+    if (await handle.requestPermission({mode:'readwrite'}) !== 'granted'){ avisar('Sem permissão para usar o arquivo.'); return false; }
+  } catch(e){ avisar('Sem permissão para usar o arquivo.'); return false; }
+  const anterior = arq.handle;
+  arq.handle = handle; arq.ok = true;
+  try {
+    const r = await conciliar();
+    try { await guardarVinculo(handle); } catch(e){}
+    renderArquivo();
+    avisar(`Modelos guardados em ${handle.name}` + (r.doArquivo ? ` (${r.total} no total).` : '.'));
+    return true;
+  } catch(e){
+    arq.handle = anterior; arq.ok = false; renderArquivo(); avisar(erroArquivo(e)); return false;
+  }
 }
 async function escolherArquivo(){
-  try { const [hd] = await window.showOpenFilePicker({types: TIPOS_ARQ}); await vincular(hd); }
-  catch(e){ /* cancelado pelo usuário */ }
+  let hd;
+  try { [hd] = await window.showOpenFilePicker({types: TIPOS_ARQ}); } catch(e){ return false; }   // cancelado
+  return vincular(hd);
 }
 async function criarArquivo(){
-  try { await vincular(await window.showSaveFilePicker({suggestedName: 'modelos-exigencias.json', types: TIPOS_ARQ})); }
-  catch(e){ /* cancelado pelo usuário */ }
+  let hd;
+  try { hd = await window.showSaveFilePicker({suggestedName: 'meus-modelos-exigencias.json', types: TIPOS_ARQ}); } catch(e){ return false; }
+  return vincular(hd);
 }
 async function desvincular(){
-  if (!confirm('Desvincular o arquivo? Os modelos continuam neste navegador, mas deixam de ser sincronizados.')) return;
+  if (!confirm('Parar de guardar no arquivo? Os modelos continuam neste navegador e o arquivo não é apagado, mas as próximas alterações não vão mais para ele.')) return;
   arq.handle = null; arq.ok = false;
   try { await apagarVinculo(); } catch(e){}
-  renderArquivo(); avisar('Arquivo desvinculado.');
+  renderArquivo(); avisar('Os modelos não estão mais sendo guardados em arquivo.');
 }
 async function reconectar(){
+  if (!arq.handle) return false;
   try {
-    if (await arq.handle.requestPermission({mode:'readwrite'}) !== 'granted') return avisar('Sem permissão para usar o arquivo.');
-    arq.ok = true; await conciliar(await lerArquivo()); renderArquivo();
-  } catch(e){ arq.ok = false; renderArquivo(); avisar('Não foi possível ler o arquivo. Ele pode ter sido movido ou apagado.'); }
+    if (await arq.handle.requestPermission({mode:'readwrite'}) !== 'granted'){ avisar('Sem permissão para usar o arquivo.'); return false; }
+    arq.ok = true; await conciliar(); renderArquivo(); avisar('Reconectado a ' + arq.handle.name + '.');
+    return true;
+  } catch(e){ arq.ok = false; renderArquivo(); avisar(erroArquivo(e)); return false; }
 }
+// ao abrir a página: se o navegador ainda dá permissão, junta com o arquivo; senão mostra "Reconectar"
 async function restaurarVinculo(){
-  if (!suportaArquivo) return;
+  if (!suportaArquivo) { renderArquivo(); return; }
   try {
     arq.handle = (await lerVinculo()) || null;
-    if (arq.handle && await arq.handle.queryPermission({mode:'readwrite'}) === 'granted'){
-      arq.ok = true;
-      const d = await lerArquivo();
-      if (d) aplicarDadosArquivo(d); else await gravarArquivo();
-    }
+    if (arq.handle && await arq.handle.queryPermission({mode:'readwrite'}) === 'granted'){ arq.ok = true; await conciliar(); }
   } catch(e){ arq.ok = false; }
   renderArquivo();
 }
-// OneDrive atualiza o arquivo em segundo plano: ao voltar para a janela, relê se mudou
+// o arquivo pode mudar por fora (outro computador, OneDrive): ao voltar para a janela, relê se mudou
 async function verificarMudancaArquivo(){
   if (!arq.ok || estado.modo === 'editar') return;
   try {
     const f = await arq.handle.getFile();
     if (f.lastModified <= arq.ultimaMod) return;
-    const d = await lerArquivo();
-    if (d){ aplicarDadosArquivo(d); avisar('Modelos atualizados a partir do arquivo.'); }
+    await conciliar();
   } catch(e){ /* tenta de novo na próxima vez */ }
 }
+
+// aviso depois de salvar um modelo enquanto nada está guardado em arquivo
+function perguntarOndeGuardar(){
+  if (arq.ok || arq.perguntou) return;
+  try { if (sessionStorage.getItem(CHAVE_ADIADO)) return; } catch(e){}
+  arq.perguntou = true;
+  const dlg = h('dialog', {class:'tx-dlg tx-dlg-arq'});
+  const fechar = () => dlg.close();
+  const adiar = () => { try { sessionStorage.setItem(CHAVE_ADIADO, '1'); } catch(e){} fechar(); };
+  const acao = fn => async () => { if (await fn()) fechar(); };
+  let titulo, texto, botoes;
+  if (!suportaArquivo){
+    titulo = 'Não perca seus modelos';
+    texto = [h('p', {}, 'Por enquanto seus modelos estão guardados só neste navegador. Se o histórico for limpo ou se você trocar de computador, eles se perdem.'),
+      h('p', {}, 'Este navegador não deixa o site gravar direto num arquivo. Use Exportar backup para baixar o arquivo .json dos modelos e guarde numa pasta sua; faça isso de novo sempre que criar ou mudar modelos. No Chrome ou no Edge, os modelos são gravados no arquivo sozinhos.')];
+    botoes = [h('button', {type:'button', class:'pri', onclick: () => { exportarBackup(); fechar(); }}, 'Exportar backup agora'),
+      h('button', {type:'button', onclick: adiar}, 'Agora não')];
+  } else if (arq.handle){
+    titulo = 'Reconectar ao arquivo dos modelos';
+    texto = [h('p', {}, `Seus modelos são guardados no arquivo ${arq.handle.name}, mas o navegador pediu permissão de novo para usar esse arquivo.`),
+      h('p', {}, 'Clique em Reconectar e permita o acesso. Enquanto isso, o modelo ficou salvo neste navegador.')];
+    botoes = [h('button', {type:'button', class:'pri', onclick: acao(reconectar)}, `Reconectar a ${arq.handle.name}`),
+      h('button', {type:'button', onclick: adiar}, 'Agora não')];
+  } else {
+    titulo = 'Onde você quer guardar seus modelos?';
+    texto = [h('p', {}, 'Para não perder o que você criar, escolha um arquivo .json numa pasta sua (de preferência uma pasta com cópia, como o OneDrive). Daqui em diante, cada modelo salvo vai também para esse arquivo.'),
+      h('p', {}, 'Se você já tem um arquivo de modelos (de outro computador ou de um backup), escolha ele: os modelos dos dois lados são juntados.'),
+      h('p', {class:'dica'}, 'O arquivo guarda só os modelos, nunca o que você digita em Nome, CPF, NB e Protocolo. Não use o arquivo do Sincronizar do Controle de tarefas.')];
+    botoes = [h('button', {type:'button', class:'pri', onclick: acao(criarArquivo)}, 'Criar arquivo novo'),
+      h('button', {type:'button', onclick: acao(escolherArquivo)}, 'Usar um arquivo que já tenho'),
+      h('button', {type:'button', onclick: adiar}, 'Agora não')];
+  }
+  dlg.append(h('h2', {}, titulo), h('div', {class:'tx-corpo'}, ...texto, h('div', {class:'barra'}, ...botoes)));
+  dlg.addEventListener('close', () => dlg.remove());
+  document.body.append(dlg);
+  dlg.showModal();
+}
+
 function renderArquivo(){
   const area = $('arqArea'); area.replaceChildren();
   if (!suportaArquivo) return;
   if (!arq.handle){
-    area.append(h('button', {type:'button', onclick: escolherArquivo, title:'Escolha o arquivo de modelos que está na pasta do OneDrive'}, 'Abrir arquivo de modelos'),
-      h('button', {type:'button', onclick: criarArquivo, title:'Cria um arquivo novo; escolha a pasta do OneDrive'}, 'Criar arquivo de modelos'));
+    area.append(h('button', {type:'button', class: estado.modelos.length ? 'alerta' : '', onclick: criarArquivo,
+        title:'Cria um arquivo .json para guardar os modelos (escolha uma pasta sua, de preferência com cópia, como o OneDrive)'}, 'Guardar em arquivo'),
+      h('button', {type:'button', onclick: escolherArquivo, title:'Usa um arquivo de modelos que você já tem'}, 'Abrir arquivo de modelos'));
   } else if (!arq.ok){
-    area.append(h('button', {type:'button', class:'alerta', onclick: reconectar}, `Reconectar a ${arq.handle.name}`),
-      h('button', {type:'button', onclick: desvincular}, 'Desvincular'));
+    area.append(h('button', {type:'button', class:'alerta', onclick: reconectar, title:'O navegador pede permissão de novo ao reabrir a página'}, `Reconectar a ${arq.handle.name}`),
+      h('button', {type:'button', onclick: desvincular}, 'Parar de usar o arquivo'));
   } else {
-    area.append(h('span', {class:'status'}, `Sincronizado com: ${arq.handle.name}`),
-      h('button', {type:'button', onclick: desvincular}, 'Desvincular'));
+    area.append(h('span', {class:'status', title:'Cada modelo salvo vai também para este arquivo'}, `Guardado em: ${arq.handle.name}`),
+      h('button', {type:'button', onclick: desvincular}, 'Parar de usar o arquivo'));
   }
 }
 
@@ -959,8 +1041,16 @@ function iniciar(){
     }
   });
   renderTudo();
-  // O vínculo próprio com arquivo (bloco "arquivo compartilhado") foi trocado pelo botão
-  // Sincronizar do Controle de tarefas (sincronizar.js), que leva tarefas e modelos no mesmo arquivo.
+  // arquivo .json dos modelos: refaz o vínculo salvo e relê o arquivo ao voltar para a janela
+  restaurarVinculo();
+  window.addEventListener('focus', verificarMudancaArquivo);
+  document.addEventListener('visibilitychange', () => { if (!document.hidden) verificarMudancaArquivo(); });
+  // o Sincronizar do Controle de tarefas (outra aba ou quadro da Bancada) mudou os modelos neste navegador
+  window.addEventListener('storage', e => {
+    if (e.key && !e.key.startsWith('exigdesp.v1.')) return;
+    if (e.key === CHAVE_ADIADO) return;
+    recarregar(); agendarGravacaoArquivo();
+  });
 }
 iniciar();
 })();
