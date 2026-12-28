@@ -3,9 +3,12 @@
 <link rel="icon" type="image/svg+xml" href="assets/logo.svg">
 <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light;--p:#2E5E3E;--pd:#21452D;--a:#7A4B2A;--soft:#E7EFE8;--bg:#F4F6F3;--card:#fff;--ink:#1B241D;--mut:#55605A;--line:#C6D3C9}
+:root{color-scheme:light;--t4:#4F7D5A;--t5:#8A5A35;--p:#2E5E3E;--pd:#21452D;--a:#7A4B2A;--soft:#E7EFE8;--bg:#F4F6F3;--card:#fff;--ink:#1B241D;--mut:#55605A;--line:#C6D3C9}
 :root[data-cor=marrom]{--p:#5C3820;--pd:#432814;--a:#2E5E3E;--soft:#F1E7DC;--bg:#F7F3EE;--line:#D9CCBC}
 :root[data-cor=azul]{--p:#1F4E79;--pd:#163A5B;--a:#C08A4E;--soft:#E3ECF5;--bg:#F2F5F9;--line:#C5D1E3}
+:root[data-cor=rosa]{--p:#A3245E;--pd:#7A1A46;--a:#6B3A8C;--soft:#F8E6EE;--bg:#FBF4F7;--line:#E5C3D2;--t4:#C0407A;--t5:#8A5A35}
+:root[data-cor=vermelho]{--p:#A8201A;--pd:#7F1712;--a:#5C3820;--soft:#F8E3E1;--bg:#FBF4F3;--line:#E5C1BC;--t4:#C8473B;--t5:#8A5A35}
+:root[data-cor=laranja]{--p:#A54B14;--pd:#7E390F;--a:#1F4E79;--soft:#FBEADF;--bg:#FCF6F1;--line:#E8CBB6;--t4:#C2662A;--t5:#5C3820}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Outfit,system-ui,sans-serif;overflow-x:clip}
 a,button,input{font:inherit}
@@ -114,7 +117,10 @@ body.em-ferr{overflow:hidden}
 <div class="tema-bx"><span class="tema-tx">Deixe a Bancada com a sua cara</span><div class="temas" role="group" aria-label="Cor do tema">
 <button data-c="verde" style="background:#2E5E3E;color:#2E5E3E" aria-label="Verde"></button>
 <button data-c="marrom" style="background:#5C3820;color:#5C3820" aria-label="Marrom"></button>
-<button data-c="azul" style="background:#1F4E79;color:#1F4E79" aria-label="Azul"></button></div></div></nav>
+<button data-c="azul" style="background:#1F4E79;color:#1F4E79" aria-label="Azul"></button>
+<button data-c="rosa" style="background:#A3245E;color:#A3245E" aria-label="Rosa"></button>
+<button data-c="vermelho" style="background:#A8201A;color:#A8201A" aria-label="Vermelho"></button>
+<button data-c="laranja" style="background:#A54B14;color:#A54B14" aria-label="Laranja"></button></div></div></nav>
 </header>
 <main>
 <section class="in inicio">
@@ -163,7 +169,7 @@ const links=[{"n": "BGINSS", "u": "http://v321p774.inss.prevnet/ibi_apps/signin"
 const desenhaLinks=()=>{const v=links;
  $('links-l').innerHTML=v.map(l=>`<li><a href="${esc(l.u)}" target="_blank" rel="noopener"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg><span class="nm" title="${esc(l.n)}">${esc(l.n)}</span>${l.r?'<span class="rd">rede do INSS</span>':''}</a></li>`).join('')||'<li class="vazio">Nenhum link com esse nome.</li>'};
 const icones=['M4 19h16M6 15l4-4 3 3 5-6M15 8h3v3','M7 3h7l4 4v14H7zM14 3v4h4M10 12h5M10 16h5','M6 3h12v18H6zM9 7h6M9 11h.01M12 11h.01M15 11h.01M9 15h.01M12 15h.01M15 15h.01M9 18h6','M10 6h10M10 12h10M10 18h10M3.5 6l1.5 1.5L7.5 5M3.5 12l1.5 1.5 2.5-2.5M3.5 18l1.5 1.5 2.5-2.5','M10 4a2 2 0 0 1 4 0v2h4v4h-2a2 2 0 0 0 0 4h2v4h-4v-2a2 2 0 0 0-4 0v2H6v-4h2a2 2 0 0 0 0-4H6V6h4z'];
-const tons=['var(--p)','var(--a)','var(--pd)','#4F7D5A','#8A5A35'];
+const tons=['var(--p)','var(--a)','var(--pd)','var(--t4)','var(--t5)'];
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const $=id=>document.getElementById(id);
 const dock=$('dock'),det=$('det');
@@ -204,7 +210,7 @@ $('nov-x').addEventListener('click',()=>dlg.close());
 $('nov-todas').addEventListener('click',()=>{if(!dlg.showModal)return;atual=null;$('nov-t').textContent='Novidades';$('nov-v').textContent='O que mudou em cada ferramenta';$('nov-l').innerHTML=itens.map(i=>`<li><b>${esc(i.n)}${i.v?' '+esc(i.v):''}:</b> ${esc((i.nov||[])[0]||'')}</li>`).join('');$('nov-ok').hidden=true;dlg.showModal()});
 const set=c=>{document.documentElement.dataset.cor=c;document.querySelectorAll('.temas button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.c===c));try{localStorage.setItem('cor',c)}catch(e){}};
 document.querySelectorAll('.temas button').forEach(b=>b.addEventListener('click',()=>set(b.dataset.c)));
-let c='verde';try{c=localStorage.getItem('cor')||'verde'}catch(e){}set(c);
+let c='verde';try{c=localStorage.getItem('cor')||'verde'}catch(e){}if(!['verde','marrom','azul','rosa','vermelho','laranja'].includes(c))c='verde';set(c);
 desenhaDock();
 const abreDuvida=()=>{const d=location.hash&&document.getElementById(location.hash.slice(1));if(d&&d.tagName==='DETAILS'){d.open=true;d.scrollIntoView()}};
 addEventListener('hashchange',abreDuvida);abreDuvida();
