@@ -218,7 +218,10 @@ document.querySelectorAll('.temas button').forEach(b=>b.addEventListener('click'
 let c='verde';try{c=localStorage.getItem('cor')||'verde'}catch(e){}if(!['verde','marrom','azul','rosa','vermelho','laranja'].includes(c))c='verde';set(c);
 desenhaDock();
 const abreDuvida=()=>{const d=location.hash&&document.getElementById(location.hash.slice(1));if(d&&d.tagName==='DETAILS'){d.open=true;d.scrollIntoView()}};
-addEventListener('hashchange',abreDuvida);abreDuvida();
+const limpaEndereco=()=>{if(location.hash&&history.replaceState)history.replaceState(null,'',location.pathname+location.search)};
+const vaiPara=id=>{const d=document.getElementById(id);if(!d)return false;if(d.tagName==='DETAILS')d.open=true;d.scrollIntoView({behavior:'smooth'});return true};
+document.addEventListener('click',e=>{const a=e.target.closest&&e.target.closest('a[href^="#"]');if(!a)return;const id=a.getAttribute('href').slice(1);if(id&&vaiPara(id)){e.preventDefault();limpaEndereco()}});
+addEventListener('hashchange',()=>{abreDuvida();limpaEndereco()});abreDuvida();limpaEndereco();
 }
 </script>
 </body></html>
