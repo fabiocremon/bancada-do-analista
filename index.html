@@ -55,6 +55,7 @@ h1{margin:0;font-size:clamp(32px,4.4vw,50px);line-height:1.05;color:var(--p)}
 .nov{flex:1 1 280px;background:var(--soft);border-radius:24px;padding:clamp(18px,3vw,28px);align-self:flex-start}
 .nov h2{margin:0 0 10px;font-size:20px;color:var(--p)}
 .nov ul{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:8px}
+.dt{display:inline-block;margin-right:6px;padding:1px 7px;border-radius:999px;background:var(--line);color:var(--pd);font-size:12px;font-weight:600;white-space:nowrap}
 .nov button{margin-top:14px;min-height:40px;padding:0 14px;border:1px solid var(--p);border-radius:999px;background:transparent;color:var(--p);font-weight:600;cursor:pointer}
 .links{padding-bottom:8px}
 .lk{background:#fff;border-radius:24px;padding:clamp(18px,3vw,28px)}
@@ -181,9 +182,13 @@ const desenhaDock=()=>{const v=visiveis();if(v.length&&!v.includes(sel))sel=v[0]
  desenhaPainel();desenhaLinks()};
 const desenhaPainel=()=>{const i=itens[sel],t=$('mk-'+sel);
  det.innerHTML=`<span class="meta">${esc([ver(i)].concat(i.t).join(' · '))}</span><h2>${esc(i.n)}</h2><p>${esc(i.f)}</p>${i.o?`<p class="obs">${esc(i.o)}</p>`:''}<div class="acoes"><button type="button" class="btn" id="abrir">${esc(i.b)}</button><a class="lnk" href="${esc(i.p)}" target="_blank" rel="noopener">Abrir em nova aba</a></div><h3>Como usar</h3><ol>${i.u.map(x=>`<li>${esc(x)}</li>`).join('')}</ol>${i.ur?'<p class="rasc">Rascunho: passos montados a partir do programa, ainda a conferir com quem usa.</p>':''}${t?`<div class="print">${t.innerHTML}<span class="cap">Esboço da tela, com dados fictícios</span></div>`:''}`;
- $('nov-sel').innerHTML=(i.nov||[]).map(x=>`<li>${esc(x)}</li>`).join('');
+ $('nov-sel').innerHTML=novs(i).map(liNov).join('');
  $('abrir').addEventListener('click',()=>tentaAbrir(i))};
 dock.addEventListener('click',e=>{const b=e.target.closest('button[data-k]');if(!b)return;sel=+b.dataset.k;dock.querySelectorAll('button[data-k]').forEach(x=>x.setAttribute('aria-pressed',x===b));desenhaPainel()});
+const INICIO='28/12/2026';
+// Cada novidade pode ser texto (data de início) ou {d:'dd/mm/aaaa',t:'texto'}
+const novs=i=>(i.nov||[]).map(x=>typeof x==='string'?{d:INICIO,t:x}:x);
+const liNov=x=>`<li><span class="dt">${esc(x.d)}</span> ${esc(x.t)}</li>`;
 const dlg=$('nov');
 const visto=n=>{try{return localStorage.getItem('visto:'+n)}catch(e){return null}};
 const marca=(n,v)=>{try{localStorage.setItem('visto:'+n,v)}catch(e){}};
@@ -203,11 +208,11 @@ fb.addEventListener('click',e=>{const b=e.target.closest('button');if(b)mostra(b
 const abrir=i=>mostra(String(itens.indexOf(i)));
 let atual=null;
 const tentaAbrir=i=>{atual=i;
- if(visto(i.n)!==(i.v||i.marco)&&i.nov&&dlg.showModal){$('nov-t').textContent=i.n;$('nov-v').textContent=(i.v?'Novidades da versão '+i.v:'Novidades');$('nov-l').innerHTML=i.nov.map(x=>`<li>${esc(x)}</li>`).join('');$('nov-ok').textContent=i.b;$('nov-ok').hidden=false;dlg.showModal();marca(i.n,i.v||i.marco);}
+ if(visto(i.n)!==(i.v||i.marco)&&i.nov&&dlg.showModal){$('nov-t').textContent=i.n;$('nov-v').textContent=(i.v?'Novidades da versão '+i.v:'Novidades');$('nov-l').innerHTML=novs(i).map(liNov).join('');$('nov-ok').textContent=i.b;$('nov-ok').hidden=false;dlg.showModal();marca(i.n,i.v||i.marco);}
  else abrir(i)};
 $('nov-ok').addEventListener('click',()=>{dlg.close();if(atual)abrir(atual)});
 $('nov-x').addEventListener('click',()=>dlg.close());
-$('nov-todas').addEventListener('click',()=>{if(!dlg.showModal)return;atual=null;$('nov-t').textContent='Novidades';$('nov-v').textContent='O que mudou em cada ferramenta';$('nov-l').innerHTML=itens.map(i=>`<li><b>${esc(i.n)}${i.v?' '+esc(i.v):''}:</b> ${esc((i.nov||[])[0]||'')}</li>`).join('');$('nov-ok').hidden=true;dlg.showModal()});
+$('nov-todas').addEventListener('click',()=>{if(!dlg.showModal)return;atual=null;$('nov-t').textContent='Novidades';$('nov-v').textContent='O que mudou em cada ferramenta';$('nov-l').innerHTML=itens.map(i=>`<li><b>${esc(i.n)}${i.v?' '+esc(i.v):''}:</b> ${(n=>n?'<span class="dt">'+esc(n.d)+'</span> '+esc(n.t):'')(novs(i)[0])}</li>`).join('');$('nov-ok').hidden=true;dlg.showModal()});
 const set=c=>{document.documentElement.dataset.cor=c;document.querySelectorAll('.temas button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.c===c));try{localStorage.setItem('cor',c)}catch(e){}};
 document.querySelectorAll('.temas button').forEach(b=>b.addEventListener('click',()=>set(b.dataset.c)));
 let c='verde';try{c=localStorage.getItem('cor')||'verde'}catch(e){}if(!['verde','marrom','azul','rosa','vermelho','laranja'].includes(c))c='verde';set(c);
