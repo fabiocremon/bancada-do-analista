@@ -14,9 +14,10 @@ assert '</script' not in js
 html = f'''<!DOCTYPE html>
 <html lang="pt-BR"><head><meta charset="utf-8">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; form-action 'none'; base-uri 'none'">
-<meta name="viewport" content="width=device-width, initial-scale=1"><title>Calculadora de Complementos de Valores</title>
+<meta name="viewport" content="width=device-width, initial-scale=1"><title>Acerto Fácil</title>
 <style>
-{r('estilo.css')}</style></head><body>
+{r('estilo.css')}</style>
+{r('tema.html')}</head><body>
 {r('corpo.html')}<script>
 {js}</script></body></html>'''
 saida = Path(sys.argv[1]) if len(sys.argv) > 1 else aqui.parent / 'calculadora.html'

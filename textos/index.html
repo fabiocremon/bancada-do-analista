@@ -6,6 +6,14 @@
 <title>Textos de exigências e despachos</title>
 <link rel="stylesheet" href="base.css">
 <link rel="stylesheet" href="textos.css">
+<!-- tema da Bancada -->
+<script>/* tema da Bancada do Analista: segue a cor escolhida na Bancada (chave 'cor'); sem escolha, verde */(function(){var ok={verde:1,marrom:1,azul:1};function ler(){try{var c=localStorage.getItem('cor');return ok[c]?c:'verde'}catch(e){return 'verde'}}function aplicar(){document.documentElement.setAttribute('data-cor',ler())}aplicar();window.addEventListener('storage',function(e){if(e.key==='cor'||e.key===null)aplicar()});})();</script>
+<style>
+:root[data-cor=verde]{--azul-escuro:#21452D;--azul:#2E5E3E;--azul-claro:#E7EFE8;--fundo-pagina:#DCE6DE;--borda:#C6D3C9}
+:root[data-cor=marrom]{--azul-escuro:#432814;--azul:#5C3820;--azul-claro:#F1E7DC;--fundo-pagina:#EADFD2;--borda:#D9CCBC}
+:root[data-cor=azul]{--azul-escuro:#163A5B;--azul:#1F4E79;--azul-claro:#E3ECF5;--fundo-pagina:#D9E4F3;--borda:#C5D1E3}
+</style>
+<!-- fim do tema da Bancada -->
 </head>
 <body class="ver-textos">
 <div id="vista-textos"></div>

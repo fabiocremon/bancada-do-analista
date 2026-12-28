@@ -1,6 +1,6 @@
 # Recriando Taubaté
 
-**Calculadora de Complementos de Valores**: valores atualizados mês a mês de benefícios previdenciários, para **complemento positivo** (pagamento) ou **complemento negativo** (consignação). Releitura, escrita do zero, da Calculadora de PABs de Taubaté.
+**Acerto Fácil** (antes "Calculadora de Complementos de Valores"): valores atualizados mês a mês de benefícios previdenciários, para **complemento positivo** (pagamento) ou **complemento negativo** (consignação). Releitura, escrita do zero, da Calculadora de PABs de Taubaté.
 
 **Versão 0.6.12, em teste. Conferir os resultados antes de usar.**
 

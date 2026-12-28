@@ -481,7 +481,7 @@ function folha() {
     ...(of ? [`Fator: tabela oficial de benefícios pagos com atraso (art. 175 do Decreto 3.048/99), referência ${cBR(corr)}, ${esc(of.portaria)}; usada a linha do mês seguinte à competência.`,
         `Arquivo: ${esc(of.arquivo || '—')}${of.sha ? ' (SHA-256 ' + esc(of.sha) + ')' : ''}.`]
       : [`Fator calculado pelos índices mensais do segundo mês seguinte à competência (sem planilha oficial de ${cBR(corr)}). Último índice: ${esc(u[0])} — ${esc(u[1])}.`]),
-    `Salário mínimo, teto e reajustes: tabelas SHA-256 ${TABELAS.sha}. Calculadora de Complementos de Valores, versão 0.6.12 (em teste).`];
+    `Salário mínimo, teto e reajustes: tabelas SHA-256 ${TABELAS.sha}. Acerto Fácil, versão 0.6.12 (em teste).`];
   const longa = r.linhas.length > LINHAS_UMA_PAGINA;
   $('estiloPagina').textContent = r.linhas.length > 12 ? '@page{@bottom-right{content:"Página " counter(page) " de " counter(pages);font:8px sans-serif}}' : '';
   const idPagina = longa ? `<tr class="idp"><th colspan="10">NB ${v('especie')}/${v('nb')||'—'} · ${v('nome')||'—'} · período ${dBR(ini)} a ${dBR(fim)}</th></tr>` : '';

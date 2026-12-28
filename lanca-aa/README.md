@@ -1,4 +1,4 @@
-# LançaB94
+# Lança AA (antes LançaB94)
 
 Página própria da Bancada do Analista: abra o `index.html` desta pasta (antes era o `lancab94.html` dentro do Controle de tarefas diárias). Versão 3.0, montada em 28/12/2026 a partir do código do repositório LancaB94 (`pnpm build`).
 

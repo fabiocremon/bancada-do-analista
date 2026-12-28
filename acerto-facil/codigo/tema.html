@@ -1,0 +1,8 @@
+<!-- tema da Bancada -->
+<script>/* tema da Bancada do Analista: segue a cor escolhida na Bancada (chave 'cor'); sem escolha, verde */(function(){var ok={verde:1,marrom:1,azul:1};function ler(){try{var c=localStorage.getItem('cor');return ok[c]?c:'verde'}catch(e){return 'verde'}}function aplicar(){document.documentElement.setAttribute('data-cor',ler())}aplicar();window.addEventListener('storage',function(e){if(e.key==='cor'||e.key===null)aplicar()});})();</script>
+<style>
+:root[data-cor=verde]{--azul:#21452D;--azul2:#2E5E3E;--sel:#E7EFE8;--fundo:#F4F6F3;--linha:#C6D3C9}
+:root[data-cor=marrom]{--azul:#432814;--azul2:#5C3820;--sel:#F1E7DC;--fundo:#F7F3EE;--linha:#D9CCBC}
+:root[data-cor=azul]{--azul:#163A5B;--azul2:#1F4E79;--sel:#E3ECF5;--fundo:#F2F5F9;--linha:#C5D1E3}
+</style>
+<!-- fim do tema da Bancada -->

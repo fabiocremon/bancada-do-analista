@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="pt-BR"><head><meta charset="utf-8">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; form-action 'none'; base-uri 'none'">
-<meta name="viewport" content="width=device-width, initial-scale=1"><title>Calculadora de Complementos de Valores</title>
+<meta name="viewport" content="width=device-width, initial-scale=1"><title>Acerto Fácil</title>
 <style>
 :root{--azul:#0f3050;--azul2:#175a96;--fundo:#f4f6f8;--linha:#d5dee6;--campo:#768795;--texto:#17232e;--suave:#4a5b6a;--aviso:#714600;--avisof:#fff4d6;--avisoc:#9a6200;--erro:#98141f;--errof:#fdecee;--erroc:#b3202e;--ok:#14573a;--okf:#e6f4ec;--sel:#e5f0fa;--foco:#b45f00}
 *{box-sizing:border-box}html{scroll-padding:16px 0 90px}body{margin:0;font:15px/1.5 "Segoe UI Variable Text","Segoe UI",system-ui,sans-serif;background:var(--fundo);color:var(--texto)}
@@ -61,8 +61,17 @@ dialog{width:min(600px,94vw);border:0;border-radius:8px;padding:22px;color:var(-
 /* situação do índice de correção (topo) e faixa de lembrete */
 #situacao{border-radius:20px;padding:2px 12px;font-weight:600;opacity:1}.menu #situacao{opacity:1}#situacao.sit-ok{background:var(--okf);color:var(--ok)}#situacao.sit-aviso{background:var(--avisof);color:var(--aviso)}#situacao.sit-atrasado{background:var(--errof);color:var(--erro)}
 .faixaIndice{display:flex;align-items:center;gap:8px 16px;flex-wrap:wrap;background:var(--errof);color:var(--erro);border-bottom:3px solid var(--erroc);padding:8px 16px;font-size:14px}.faixaIndice .acoes{margin-left:auto;display:flex;gap:8px}.faixaIndice .b{min-height:34px;padding:3px 12px}
-</style></head><body>
-<header><div class="titulo"><h1>Calculadora de Complementos de Valores</h1></div><span class="selo">Versão 0.6.12 · em teste · conferir antes de usar</span>
+</style>
+<!-- tema da Bancada -->
+<script>/* tema da Bancada do Analista: segue a cor escolhida na Bancada (chave 'cor'); sem escolha, verde */(function(){var ok={verde:1,marrom:1,azul:1};function ler(){try{var c=localStorage.getItem('cor');return ok[c]?c:'verde'}catch(e){return 'verde'}}function aplicar(){document.documentElement.setAttribute('data-cor',ler())}aplicar();window.addEventListener('storage',function(e){if(e.key==='cor'||e.key===null)aplicar()});})();</script>
+<style>
+:root[data-cor=verde]{--azul:#21452D;--azul2:#2E5E3E;--sel:#E7EFE8;--fundo:#F4F6F3;--linha:#C6D3C9}
+:root[data-cor=marrom]{--azul:#432814;--azul2:#5C3820;--sel:#F1E7DC;--fundo:#F7F3EE;--linha:#D9CCBC}
+:root[data-cor=azul]{--azul:#163A5B;--azul2:#1F4E79;--sel:#E3ECF5;--fundo:#F2F5F9;--linha:#C5D1E3}
+</style>
+<!-- fim do tema da Bancada -->
+</head><body>
+<header><div class="titulo"><h1>Acerto Fácil</h1></div><span class="selo">Versão 0.6.12 · em teste · conferir antes de usar</span>
 <div class="menu"><span id="situacao"></span><a class="b" id="bPagina" target="_blank" rel="noopener noreferrer" href="https://www.gov.br/previdencia/pt-br/assuntos/previdencia-social/legislacao/indice-de-atualizacao-dos-beneficios-pagos-com-atraso">Página de índices ↗</a><button type="button" class="b" id="bIndices">Atualizar índices</button></div></header>
 <div id="faixaIndice" class="faixaIndice oculto" role="status"><span id="faixaTexto"></span><span class="acoes"><button type="button" class="b" id="bFaixaIndices">Atualizar índices</button><button type="button" class="b" id="bFaixaFecha">Fechar</button></span></div>
 <dialog id="janela" aria-labelledby="tJanela">
@@ -1034,7 +1043,7 @@ function folha() {
     ...(of ? [`Fator: tabela oficial de benefícios pagos com atraso (art. 175 do Decreto 3.048/99), referência ${cBR(corr)}, ${esc(of.portaria)}; usada a linha do mês seguinte à competência.`,
         `Arquivo: ${esc(of.arquivo || '—')}${of.sha ? ' (SHA-256 ' + esc(of.sha) + ')' : ''}.`]
       : [`Fator calculado pelos índices mensais do segundo mês seguinte à competência (sem planilha oficial de ${cBR(corr)}). Último índice: ${esc(u[0])} — ${esc(u[1])}.`]),
-    `Salário mínimo, teto e reajustes: tabelas SHA-256 ${TABELAS.sha}. Calculadora de Complementos de Valores, versão 0.6.12 (em teste).`];
+    `Salário mínimo, teto e reajustes: tabelas SHA-256 ${TABELAS.sha}. Acerto Fácil, versão 0.6.12 (em teste).`];
   const longa = r.linhas.length > LINHAS_UMA_PAGINA;
   $('estiloPagina').textContent = r.linhas.length > 12 ? '@page{@bottom-right{content:"Página " counter(page) " de " counter(pages);font:8px sans-serif}}' : '';
   const idPagina = longa ? `<tr class="idp"><th colspan="10">NB ${v('especie')}/${v('nb')||'—'} · ${v('nome')||'—'} · período ${dBR(ini)} a ${dBR(fim)}</th></tr>` : '';
